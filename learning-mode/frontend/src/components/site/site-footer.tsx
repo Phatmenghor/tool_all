@@ -22,7 +22,7 @@ export function SiteFooter({ labels }: { labels: Labels }) {
   const link =
     "inline-flex h-[var(--control-md)] coarse:min-h-[var(--touch-target)] items-center text-muted-foreground transition-colors hover:text-foreground";
   return (
-    <footer id="site-footer" tabIndex={-1} className="mt-16 border-t border-border bg-surface-1">
+    <footer id="site-footer" tabIndex={-1} className="dn-footer mt-16 border-t border-border bg-surface-1">
       <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
         <div>
           <BrandLogo />

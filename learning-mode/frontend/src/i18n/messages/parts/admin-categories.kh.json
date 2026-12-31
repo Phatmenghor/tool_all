@@ -1,18 +1,15 @@
 {
   "entities": {
-    "subcategory": "ប្រភេទរង",
-    "group": "ក្រុម"
+    "subcategory": "ប្រភេទរង"
   },
   "admin": {
     "categories": {
       "parent": "ប្រភេទ",
       "parentRequired": "សូមជ្រើសរើសប្រភេទ។",
       "subcategories": "ប្រភេទរង",
-      "groups": "ក្រុម",
       "counts": "{{tools}} ដំណើរការ / {{planned}} គ្រោងទុក",
       "countsHint": "ឧបករណ៍ដែលដំណើរការ / ឧបករណ៍ទាំងអស់ក្នុងថ្នាំងនេះ និងខាងក្រោម",
       "addSubcategory": "បន្ថែមប្រភេទរង",
-      "addGroup": "បន្ថែមក្រុម",
       "pickParent": "ជ្រើសរើសឪពុកថ្មី",
       "loadFailed": "មិនអាចផ្ទុកប្រភេទបានទេ",
       "insideOf": "នៅក្នុង {{name}}",
@@ -21,15 +18,13 @@
     "toolStudio": {
       "general": {
         "subcategory": "ប្រភេទរង",
-        "selectSubcategory": "ជ្រើសរើសប្រភេទរង",
-        "group": "ក្រុម",
-        "noGroup": "គ្មានក្រុម"
+        "selectSubcategory": "ជ្រើសរើសប្រភេទរង"
       },
       "links": {
         "title": "បង្ហាញនៅក្នុងផងដែរ",
         "hint": "ឧបករណ៍បង្ហាញក្នុងថ្នាំងទាំងនេះដោយមិនស្ទួន។",
         "none": "មិនបានភ្ជាប់ទៅកន្លែងផ្សេងទេ",
-        "pick": "ជ្រើសរើសប្រភេទ ប្រភេទរង ឬក្រុម",
+        "pick": "ជ្រើសរើសប្រភេទ ឬប្រភេទរង",
         "add": "បន្ថែមតំណ",
         "remove": "ដកតំណទៅ {{name}}",
         "added": "បានបន្ថែមតំណ",

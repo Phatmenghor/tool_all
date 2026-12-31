@@ -12,13 +12,13 @@ export function ToolCard({ tool }: { tool: ToolSummary }) {
   const { Icon } = toolVisual(tool.slug);
   const description = tool.shortDescription?.replaceAll("`", "");
   return (
-    <div className="ui-card-link group relative flex h-full min-w-0 flex-col gap-3 p-5 sm:min-h-[11.5rem] sm:p-6 lg:p-7">
+    <div className="ui-card-link dn-card-tool group relative flex h-full min-w-0 flex-col gap-3 p-5 sm:min-h-[11.5rem] sm:p-6 lg:p-7">
       <div className="flex min-w-0 items-center gap-3">
         <ToolIconBadge
           icon={Icon}
           family={tool.slug}
           path={tool.path || tool.categorySlug}
-          className="size-[3.25rem] rounded-2xl sm:size-14 [&_svg]:size-[1.625rem] sm:[&_svg]:size-7"
+          className="dn-badge size-[3.25rem] rounded-2xl sm:size-14 [&_svg]:size-[1.625rem] sm:[&_svg]:size-7"
         />
         <ToolTitle title={tool.name} as="h3" className="title-tool-card flex-1">
           {/* The link covers the card, so its tooltip is where the clamped description can be read in full. */}

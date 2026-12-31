@@ -4,8 +4,8 @@ export type ToolStatus = "PLANNED" | "DESIGNED" | "IN_PROGRESS" | "IMPLEMENTED" 
 
 export type CategoryStatus = "PLANNED" | "ACTIVE" | "DISABLED";
 
-/** 0 = category, 1 = subcategory, 2 = group. */
-type CategoryLevel = 0 | 1 | 2;
+/** 0 = category, 1 = subcategory. */
+type CategoryLevel = 0 | 1;
 
 export interface CategorySummary {
   id: string;
@@ -55,9 +55,7 @@ export interface ToolSummary {
   categoryIcon?: string | null;
   subcategorySlug?: string | null;
   subcategoryName?: string | null;
-  groupSlug?: string | null;
-  groupName?: string | null;
-  /** Primary node path, e.g. developer-tools/nginx-tools/configuration. */
+  /** Primary node path, e.g. developer-tools/nginx-tools. */
   path?: string | null;
   shortDescription?: string | null;
   strategy?: string;

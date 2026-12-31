@@ -58,7 +58,7 @@ export interface AppComboboxProps {
 
 const SEARCH_THRESHOLD = 8;
 const OPTION_ROW =
-  "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50";
+  "flex min-h-11 menu-item-h w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50";
 
 export function AppCombobox({
   id,

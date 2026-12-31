@@ -209,7 +209,6 @@
     "noCategoryFound": "No category found",
     "searchTools": "Search tools",
     "clearSearch": "Clear search",
-    "allGroups": "All groups",
     "noToolsFound": "No tools found",
     "toolCount": "{{count}} tools",
     "toolCountOne": "1 tool",
@@ -943,7 +942,9 @@
       "allCategories": "All categories",
       "email": "Email",
       "cancel": "Cancel",
-      "done": "Done"
+      "done": "Done",
+      "any": "Any",
+      "subcategory": "Subcategory"
     },
     "roles": {
       "title": "Roles",
@@ -1189,41 +1190,6 @@
       "new": "new",
       "stackedAria": "Stacked bar chart, {{n}} days",
       "days": "days"
-    },
-    "testing": {
-      "done": {
-        "column": "Testing",
-        "auto": "Auto testing done",
-        "manual": "Manual testing done",
-        "runAuto": "Run auto test",
-        "markManual": "Mark manual testing done",
-        "hasFailure": "This tool has a recorded test failure, so it cannot be marked done from the list.",
-        "retestPending": "Saved, but a retest is still pending for this tool."
-      },
-      "any": "Any",
-      "windows": {
-        "notice": "This is a Windows computer. Backend (Java) tests are banned here because of antivirus; they run on the MacBook and their results are imported. Tools that need the backend server are marked \"Not tested on Windows\".",
-        "notTested": "Not tested on Windows"
-      },
-      "passAllConfirm": "Confirm that you personally tested this tool and every applicable check passed.",
-      "iVerified": "I verified this",
-      "saved": "Testing status saved",
-      "saveFailed": "Could not save the testing status",
-      "queued": "Automated test queued",
-      "field": {
-        "reason": "Reason or remarks",
-        "priority": "Priority",
-        "subcategory": "Subcategory"
-      },
-      "errors": {
-        "remarksRequired": "Write a reason of at least 5 characters."
-      },
-      "level": {
-        "LOW": "Low",
-        "MEDIUM": "Medium",
-        "HIGH": "High",
-        "CRITICAL": "Critical"
-      }
     }
   },
   "pdfMeta": {

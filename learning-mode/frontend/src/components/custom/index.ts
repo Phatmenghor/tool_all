@@ -17,6 +17,7 @@ export { AppTabs, AppTabPanels, type AppTabsProps, type AppTabItem } from "./app
 export { AppSegmentBar, type AppSegmentBarProps } from "./app-segment-bar";
 export { AppBadge } from "./app-badge";
 export { AppMultiSelect, type AppMultiSelectProps } from "./app-multi-select";
+export { AppRemoteMultiSelect, type AppRemoteMultiSelectProps } from "./app-remote-multi-select";
 export { AppCheckboxField, type AppCheckboxFieldProps } from "./app-checkbox-field";
 export { AppDatePicker, type AppDatePickerProps } from "./app-date-picker";
 export { AppDownloadMenu, type AppDownloadMenuProps, type ExportFormat } from "./app-download-menu";

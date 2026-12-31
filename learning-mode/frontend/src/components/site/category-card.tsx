@@ -16,13 +16,13 @@ export function CategoryCard({ category, showChildren = true }: { category: Cate
   return (
     <Link
       href={ROUTES.PUBLIC.CATEGORY(category.path || category.slug)}
-      className="ui-card-link ui-card-category group relative flex h-full min-h-44 flex-col gap-3 p-5 sm:min-h-[13.75rem] sm:p-7"
+      className="ui-card-link ui-card-category dn-card-cat group relative flex h-full min-h-44 flex-col gap-3 p-5 sm:min-h-[13.75rem] sm:p-7"
     >
       <div className="flex items-center justify-between gap-3">
         <CategoryIconBadge
           name={category.icon}
           path={category.path || category.slug}
-          className="grid size-14 shrink-0 place-items-center rounded-2xl sm:size-[3.75rem]"
+          className="dn-badge grid size-14 shrink-0 place-items-center rounded-2xl sm:size-[3.75rem]"
           iconClassName="size-6 sm:size-7"
         />
         <ArrowRight

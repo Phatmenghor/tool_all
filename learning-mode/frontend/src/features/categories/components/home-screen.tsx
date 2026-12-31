@@ -19,7 +19,7 @@ export async function HomeScreen() {
   const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
 
   return (
-    <div className="space-y-10 lg:space-y-14">
+    <div className="dn-stack space-y-10 lg:space-y-14">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -31,12 +31,14 @@ export async function HomeScreen() {
       />
 
       {/* Hero: open layout, no container box */}
-      <section className="grid items-center gap-8 lg:-mt-2 lg:grid-cols-12 lg:gap-10">
+      <section className="dn-hero grid items-center gap-8 lg:-mt-2 lg:grid-cols-12 lg:gap-10">
         <div className="space-y-5 lg:col-span-7">
           <h1 className="title-hero text-balance">
             {t("hero.titlePrefix")} <span className="text-brandc">{t("hero.titleHighlight")}</span>
           </h1>
-          <p className="max-w-[54ch] text-lg leading-relaxed text-description lg:text-xl lg:leading-relaxed">{t("hero.subtitle")}</p>
+          <p className="dn-lead max-w-[54ch] text-lg leading-relaxed text-description lg:text-xl lg:leading-relaxed">
+            {t("hero.subtitle")}
+          </p>
           <div className="max-w-2xl">
             <SearchBox size="lg" placeholder={t("hero.searchPlaceholder")} />
           </div>

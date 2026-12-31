@@ -3,41 +3,40 @@
 /** Page for the admin/tools route. */
 import { useEffect, useState } from "react";
 import { useRouter } from "@/hooks/use-router";
-import { Bot, CheckCheck } from "lucide-react";
 import { toolsTableColumns } from "@/components/tables";
-import { ActionButton } from "@/components/button/action-button";
 import { AppButton } from "@/components/custom";
-import { testingQuery } from "../testing/testing-filters";
-import { TestingQuickDialog } from "../testing/testing-quick-dialog";
-import { useIsWindowsClient, WindowsTestingNotice } from "../testing/testing-platform";
-import {
-  isManualDone,
-  rememberScroll,
-  TestingCell,
-  testingChoice,
-  testingChoiceFilters,
-  useRestoreScroll,
-  useTestingStatusActions,
-  visibleFilters,
-  type TestingChoice,
-} from "../testing/testing-status";
-import type { ToolRow } from "../testing/testing.model";
+import { rememberScroll, useRestoreScroll } from "../scroll-restore";
 import { getToolStatusFilter, getToolStrategyFilter } from "@/constants/filters";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
-import { DataTableWithPagination, type TableColumn } from "@/components/shared/common/data-table";
+import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { showToast } from "@/components/shared/common/show-toast";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useCrudListPage } from "@/redux/store/use-crud-list-page";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { useAdminToolsState } from "@/features/categories/tooladmin/store/selectors/tooladmin-selectors";
-import { TOOL_DEFAULT_FILTERS, toolsActions } from "@/features/categories/tooladmin/store/slice/tooladmin-slices";
+import { TOOL_DEFAULT_FILTERS, toolsActions, type ToolFilters } from "@/features/categories/tooladmin/store/slice/tooladmin-slices";
 import { deleteAdminToolService, fetchAdminToolsService } from "@/features/categories/tooladmin/store/thunks/tooladmin-thunks";
 import { fetchAdminCategoryTreeService } from "@/features/categories/admin/store/thunks/admin-thunks";
 import { ToolSummary } from "@/features/categories";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
+
+/** "ALL" and blank filters are left out of the request. */
+function toolsQuery(f: ToolFilters, search: string, sort?: { sortBy: string; sortDirection: string }) {
+  const pick = (v: string) => (v === "ALL" || v.trim() === "" ? undefined : v);
+  return {
+    search: search || undefined,
+    pageNo: f.pageNo,
+    pageSize: f.pageSize,
+    categorySlug: pick(f.categorySlug),
+    subcategorySlug: pick(f.subcategorySlug),
+    status: pick(f.status),
+    strategy: pick(f.strategy),
+    ...sort,
+  };
+}
 
 /** The tools screen (rendered by its route). */
 export function ToolsScreen() {
@@ -45,7 +44,6 @@ export function ToolsScreen() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { data, content, isLoading, error, filters, pagination } = useAdminToolsState();
-  const rows = content as ToolRow[];
   const categories = useAppSelector((s) => s.admin.tree);
   const [deleting, setDeleting] = useState<ToolSummary | null>(null);
 
@@ -62,7 +60,7 @@ export function ToolsScreen() {
     dispatch,
     setPageNo: toolsActions.setPageNo,
     hydrateFilters: toolsActions.hydrateFilters,
-    fetchList: (f, search, sort) => dispatch(fetchAdminToolsService(testingQuery(visibleFilters(f), search, sort))),
+    fetchList: (f, search, sort) => dispatch(fetchAdminToolsService(toolsQuery(f, search, sort))),
     itemLabel: (t) => t.name,
     entityName: t("entities.toolTitle"),
   });
@@ -71,10 +69,9 @@ export function ToolsScreen() {
     rememberScroll();
     router.push(ROUTES.DASHBOARD.TOOL_EDIT(t.slug));
   };
-  const testing = useTestingStatusActions();
-  useRestoreScroll(isLoading, rows.length);
+  useRestoreScroll(isLoading, content.length);
 
-  const base = toolsTableColumns({
+  const columns = toolsTableColumns({
     t,
     onEdit: openFullEdit,
     onDelete: setDeleting,
@@ -82,32 +79,7 @@ export function ToolsScreen() {
       rememberScroll();
       router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug));
     },
-  }) as TableColumn<ToolRow>[];
-  const windows = useIsWindowsClient();
-  const actions = base[base.length - 1];
-  const columns: TableColumn<ToolRow>[] = [
-    ...base.slice(0, -1),
-    { key: "testing", label: t("admin.testing.done.column"), render: (row) => <TestingCell row={row} windows={windows} /> },
-    {
-      ...actions,
-      render: (row, index) => (
-        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-          {actions.render?.(row, index)}
-          <ActionButton
-            icon={<Bot className="h-4 w-4" />}
-            tooltip={t("admin.testing.done.runAuto")}
-            onClick={() => void testing.runAutoTest(row)}
-          />
-          <ActionButton
-            icon={<CheckCheck className="h-4 w-4" />}
-            tooltip={t("admin.testing.done.markManual")}
-            disabled={isManualDone(row)}
-            onClick={() => void testing.markManualDone(row)}
-          />
-        </div>
-      ),
-    },
-  ];
+  });
   const subcategories = categories.find((c) => c.slug === filters.categorySlug)?.children ?? [];
 
   return (
@@ -130,10 +102,10 @@ export function ToolsScreen() {
               ]}
             />
             <CustomSelect
-              label={t("admin.testing.field.subcategory")}
+              label={t("admin.common.subcategory")}
               value={filters.subcategorySlug}
               onValueChange={(v) => dispatch(toolsActions.setFilters({ subcategorySlug: v }))}
-              options={[{ value: "ALL", label: t("admin.testing.any") }, ...subcategories.map((s) => ({ value: s.slug, label: s.name }))]}
+              options={[{ value: "ALL", label: t("admin.common.any") }, ...subcategories.map((s) => ({ value: s.slug, label: s.name }))]}
             />
             <CustomSelect
               label={t("admin.common.status")}
@@ -147,20 +119,9 @@ export function ToolsScreen() {
               onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
               options={getToolStrategyFilter(t)}
             />
-            <CustomSelect
-              label={t("admin.testing.done.column")}
-              value={testingChoice(filters)}
-              onValueChange={(v) => dispatch(toolsActions.setFilters(testingChoiceFilters(v as TestingChoice)))}
-              options={[
-                { value: "ALL", label: t("admin.testing.any") },
-                { value: "AUTO", label: t("admin.testing.done.auto") },
-                { value: "MANUAL", label: t("admin.testing.done.manual") },
-              ]}
-            />
           </>
         }
       />
-      <WindowsTestingNotice windows={windows} />
       {error && !isLoading && (
         <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
           {error}
@@ -171,28 +132,9 @@ export function ToolsScreen() {
       )}
       <DataTableWithPagination
         tableTitle={t("admin.tools.tableTitle")}
-        detailHide={[
-          "code",
-          "categorySlug",
-          "categoryIcon",
-          "usable",
-          "toolStatus",
-          "version",
-          "toolId",
-          "automatedStatus",
-          "manualStatus",
-          "overallStatus",
-          "retestRequired",
-          "retestReason",
-          "lastTestedAt",
-          "testedBy",
-          "issueType",
-          "severity",
-          "remarks",
-          "priority",
-        ]}
+        detailHide={["code", "categorySlug", "categoryIcon", "usable"]}
         totalElements={data?.totalElements}
-        data={rows}
+        data={content}
         columns={columns}
         loading={isLoading}
         emptyMessage={t("admin.tools.empty")}
@@ -207,7 +149,6 @@ export function ToolsScreen() {
         onEditRow={openFullEdit}
         {...page.sortProps}
       />
-      <TestingQuickDialog request={testing.quick} onClose={testing.closeQuick} />
       <DeleteConfirmationModal
         isOpen={!!deleting}
         onClose={() => setDeleting(null)}

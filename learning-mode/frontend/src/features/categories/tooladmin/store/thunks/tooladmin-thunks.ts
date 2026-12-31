@@ -1,11 +1,10 @@
 /* Admin tools (staff-only endpoints): Redux thunks over the tools admin service. */
 import { createApiThunk } from "@/utils/axios/apiWrapper";
 import type { Paged, ToolSummary } from "@/features/categories";
-import { deleteAdminTool, updateAdminTool } from "../../services/tools-admin.service";
-import { fetchTestingTools } from "../../testing/testing.service";
+import { deleteAdminTool, fetchAdminTools, updateAdminTool } from "../../services/tools-admin.service";
 import type { ToolPayload, ToolsQuery } from "../models/tools-admin";
 
-export const fetchAdminToolsService = createApiThunk<Paged<ToolSummary>, ToolsQuery>("admin/tools/fetchAll", fetchTestingTools);
+export const fetchAdminToolsService = createApiThunk<Paged<ToolSummary>, ToolsQuery>("admin/tools/fetchAll", fetchAdminTools);
 
 export const updateAdminToolService = createApiThunk<ToolSummary, { id: string; update: ToolPayload }>(
   "admin/tools/update",

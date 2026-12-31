@@ -11,7 +11,7 @@ export interface AuthCardProps {
   title: string;
   /** Large copy beside the card, shown from 1024px: headline, one sentence and an optional feature row. */
   hero: AuthHeroProps;
-  /** The two-column screens (register): 660px instead of 496px. */
+  /** The two-column screens (register): 608px instead of 480px. */
   wide?: boolean;
   children: ReactNode;
   footer?: ReactNode;
@@ -23,7 +23,7 @@ export function AuthCard({ title, hero, wide = false, children, footer }: AuthCa
     <FadeIn className={cn("auth-stage", wide && "auth-stage-wide")}>
       <AuthHero {...hero} />
       <div className="auth-card w-full">
-        <h1 className="break-words text-[1.75rem] font-[650] leading-snug tracking-tight text-title sm:text-[1.875rem]">{title}</h1>
+        <h1 className="break-words text-[1.5rem] font-[650] leading-snug tracking-tight text-title sm:text-[1.625rem]">{title}</h1>
         <div className="auth-body">
           {children}
           {footer && <div className="auth-footer text-center text-[0.9375rem]">{footer}</div>}

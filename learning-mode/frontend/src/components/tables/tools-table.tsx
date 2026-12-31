@@ -78,7 +78,7 @@ export const toolsTableColumns = (h: {
   {
     key: "category",
     label: h.t("admin.common.category"),
-    render: (t) => <span className="text-sm">{[t.categoryName, t.subcategoryName, t.groupName].filter(Boolean).join(" / ")}</span>,
+    render: (t) => <span className="text-sm">{[t.categoryName, t.subcategoryName].filter(Boolean).join(" / ")}</span>,
   },
   { key: "strategy", label: h.t("admin.tools.runtime"), render: (t) => <ToolRuntimePill strategy={t.strategy} /> },
   {

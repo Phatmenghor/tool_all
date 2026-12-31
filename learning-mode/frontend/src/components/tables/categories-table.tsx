@@ -1,4 +1,4 @@
-/** Categories table component (tables area): one column set for categories, subcategories and groups. */
+/** Categories table component (tables area): one column set for categories and subcategories. */
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { AppLink } from "@/components/custom/app-link";
@@ -12,7 +12,7 @@ import { getStatusColor } from "@/utils/styles/enum-style";
 interface Options {
   /** Translator passed in by the screen (column factories are not components). */
   t: (key: string, values?: Record<string, string | number>) => string;
-  /** 0 = categories, 1 = subcategories, 2 = groups (which have no children). */
+  /** 0 = categories, 1 = subcategories (which have no children). */
   level: number;
   /** Adds a parent column with this name per row (the list of every subcategory). */
   parentName?: (c: CategorySummary) => string;
@@ -23,7 +23,7 @@ interface Options {
 }
 
 export const categoriesTableColumns = ({ t, level, parentName, handlers }: Options): TableColumn<CategorySummary>[] => {
-  const hasChildren = level < 2;
+  const hasChildren = level < 1;
   const childLabel = t("admin.categories.subcategories");
   const parent: TableColumn<CategorySummary>[] = parentName
     ? [{ key: "parent", label: t("admin.categories.parent"), render: (c) => <span className="text-sm">{parentName(c)}</span> }]

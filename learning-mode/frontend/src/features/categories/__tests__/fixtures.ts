@@ -15,28 +15,6 @@ export function node(over: Partial<CategoryNode> & Pick<CategoryNode, "id" | "sl
   };
 }
 
-export const GROUP_CONFIG = node({
-  id: "g1",
-  slug: "configuration",
-  path: "developer-tools/nginx-tools/configuration",
-  level: 2,
-  name: "Configuration",
-  implementedTools: 2,
-  toolCount: 2,
-  parentSlug: "nginx-tools",
-  parentId: "s1",
-});
-export const GROUP_SECURITY = node({
-  id: "g2",
-  slug: "security",
-  path: "developer-tools/nginx-tools/security",
-  level: 2,
-  name: "Security",
-  implementedTools: 1,
-  toolCount: 1,
-  parentSlug: "nginx-tools",
-  parentId: "s1",
-});
 export const SUB_NGINX = node({
   id: "s1",
   slug: "nginx-tools",
@@ -44,10 +22,8 @@ export const SUB_NGINX = node({
   level: 1,
   name: "Nginx Tools",
   implementedTools: 3,
-  childCount: 2,
   parentSlug: "developer-tools",
   parentId: "c1",
-  children: [GROUP_CONFIG, GROUP_SECURITY],
 });
 export const SUB_JSON = node({
   id: "s2",
@@ -113,9 +89,9 @@ export function tool(slug: string, name: string, over: Partial<ToolSummary> = {}
 }
 
 export const NGINX_TOOLS: ToolSummary[] = [
-  tool("nginx-config-generator", "Nginx Config Generator", { groupSlug: "configuration", groupName: "Configuration", popular: true }),
-  tool("nginx-config-validator", "Nginx Config Validator", { groupSlug: "configuration", groupName: "Configuration", featured: true }),
-  tool("nginx-header-checker", "Security Header Checker", { groupSlug: "security", groupName: "Security" }),
+  tool("nginx-config-generator", "Nginx Config Generator", { popular: true }),
+  tool("nginx-config-validator", "Nginx Config Validator", { featured: true }),
+  tool("nginx-header-checker", "Security Header Checker"),
 ];
 
 const page = (content: ToolSummary[]) => ({
@@ -130,7 +106,7 @@ const page = (content: ToolSummary[]) => ({
   hasPrevious: false,
 });
 
-/** Node response of the Nginx subcategory (two groups). */
+/** Node response of the Nginx subcategory. */
 export function nginxNodeData(tools: ToolSummary[] = NGINX_TOOLS): CategoryNodeData {
   const { children, ...summary } = SUB_NGINX;
   void children;
@@ -140,7 +116,7 @@ export function nginxNodeData(tools: ToolSummary[] = NGINX_TOOLS): CategoryNodeD
       { name: "Developer Tools", slug: "developer-tools", path: "developer-tools", level: 0 },
       { name: "Nginx Tools", slug: "nginx-tools", path: "developer-tools/nginx-tools", level: 1 },
     ],
-    children: [GROUP_CONFIG, GROUP_SECURITY],
+    children: [],
     tools: page(tools),
     featuredTools: tools.filter((t) => t.featured),
     popularTools: tools.filter((t) => t.popular),

@@ -1,6 +1,6 @@
 "use client";
 
-/* Admin Tool Studio: Header (EN + KH name & short description) + placement (subcategory / group / links), slug and status. */
+/* Admin Tool Studio: Header (EN + KH name & short description) + placement (subcategory / links), slug and status. */
 import { useEffect, useState } from "react";
 import { FormSection, SelectInput, TextInput, slugify } from "@/components/admin/entity-fields";
 import { AppButton, AppCard, AppCardContent } from "@/components/custom";
@@ -13,8 +13,6 @@ import { Pair, TOOL_STATUSES, errMsg, studioApi } from "./studio-common";
 
 export interface ToolHeaderGeneral {
   subcategoryId: string;
-  /** Empty = no group. */
-  groupId: string;
   slug: string;
   status: string;
 }
@@ -32,7 +30,6 @@ interface Props {
 }
 
 /** Select value standing for "no group" (the select cannot hold an empty value). */
-const NO_GROUP = "__none__";
 
 const normTr = (x?: ToolTranslation): ToolTranslation => ({
   name: x?.name ?? "",
@@ -66,17 +63,10 @@ export function TextTab({ toolId, translations, onChanged, general, tree = [], l
   };
 
   const subOptions = subcategoryOptions(tree).map(({ value, label }) => ({ value, label }));
-  const groupOptions = (subcategoryOptions(tree).find((o) => o.value === gen?.subcategoryId)?.node.children ?? []).map((g) => ({
-    value: g.id,
-    label: g.name,
-  }));
   const generalChanged = !!(
     gen &&
     general &&
-    (gen.subcategoryId !== general.subcategoryId ||
-      gen.groupId !== general.groupId ||
-      gen.slug.trim() !== general.slug ||
-      gen.status !== general.status)
+    (gen.subcategoryId !== general.subcategoryId || gen.slug.trim() !== general.slug || gen.status !== general.status)
   );
 
   const save = async () => {
@@ -156,17 +146,9 @@ export function TextTab({ toolId, translations, onChanged, general, tree = [], l
               label={t("admin.toolStudio.general.subcategory")}
               required
               value={gen.subcategoryId}
-              onChange={(v) => setGen({ ...gen, subcategoryId: v, groupId: "" })}
+              onChange={(v) => setGen({ ...gen, subcategoryId: v })}
               options={subOptions}
               placeholder={t("admin.toolStudio.general.selectSubcategory")}
-            />
-            <SelectInput
-              id="gen-group"
-              label={t("admin.toolStudio.general.group")}
-              value={gen.groupId || NO_GROUP}
-              onChange={(v) => setGen({ ...gen, groupId: v === NO_GROUP ? "" : v })}
-              options={[{ value: NO_GROUP, label: t("admin.toolStudio.general.noGroup") }, ...groupOptions]}
-              disabled={groupOptions.length === 0}
             />
             <TextInput
               id="gen-slug"

@@ -1,4 +1,4 @@
-/* Category / subcategory / group page: tree navigation, search and filters, child cards, popular rows and tool sections. */
+/* Category / subcategory page: tree navigation, search and filters, child cards, popular rows and tool sections. */
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -22,7 +22,6 @@ import { fetchAllNodeTools, fetchCategoryNode } from "../services/public-categor
 import { CategoryTreeNav } from "./category-tree-nav";
 import { NodeHeader } from "./node-header";
 import { ChildGrid, ToolRow } from "./node-overview";
-import { GroupIndex, ToolSections, type ToolSection } from "./tool-sections";
 import type { CategoryNode, CategoryNodeData, ToolSummary } from "@/features/categories";
 
 type KindFilter = "all" | ToolKind;
@@ -38,7 +37,7 @@ export interface NodeViewProps {
 export function NodeView({ initial, tree, tone }: NodeViewProps) {
   const { t, locale } = useI18n();
   const node = initial.node;
-  const flat = node.level === 0; // categories load server batches on scroll; deeper nodes load everything and group it locally
+  const flat = node.level === 0; // categories load server batches on scroll; subcategories load everything
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<KindFilter>("all");
   const [onlyFeatured, setOnlyFeatured] = useState(false);
@@ -109,18 +108,6 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
 
   const tools = useMemo(() => data.tools.content.filter((x) => kind === "all" || toolKind(x) === kind), [data, kind]);
   const flatTools = list.items;
-  const sections = useMemo<ToolSection[]>(() => {
-    if (flat || data.children.length === 0 || data.children[0].level !== 2) return [];
-    const known = new Set(data.children.map((g) => g.slug));
-    const list = data.children.map((g) => ({
-      key: g.slug,
-      name: g.name,
-      total: g.implementedTools,
-      tools: tools.filter((x) => x.groupSlug === g.slug),
-    }));
-    const rest = tools.filter((x) => !x.groupSlug || !known.has(x.groupSlug));
-    return rest.length ? [...list, { key: "other", name: t("category.otherTools"), total: rest.length, tools: rest }] : list;
-  }, [flat, data, tools, t]);
 
   const toolsLabel = t("category.tools");
   const kinds: { value: KindFilter; label: string }[] = [
@@ -129,16 +116,9 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     { value: "analyzer", label: t("category.kind.analyzer") },
     { value: "checker", label: t("category.kind.checker") },
   ];
-  const filtered = !overview || kind !== "all";
   const showKinds = !flat && data.tools.totalElements > 12;
 
   const treeNav = (onNavigate?: () => void) => <CategoryTreeNav tree={tree} activePath={node.path} onNavigate={onNavigate} />;
-  const reset = () => {
-    setQuery("");
-    setKind("all");
-    setOnlyFeatured(false);
-    setOnlyPopular(false);
-  };
 
   let body;
   if (failed) {
@@ -157,7 +137,7 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     body = <ToolGridSkeleton count={flat ? 6 : 9} />;
   } else if (flat && overview) {
     body = (
-      <div className="space-y-12 lg:space-y-16">
+      <div className="dn-stack space-y-12 lg:space-y-16">
         {data.children.length > 0 ? (
           <section aria-label={t("category.subcategories")} className="space-y-5">
             <h2 className="title-section">{t("category.subcategories")}</h2>
@@ -192,31 +172,14 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     );
   } else {
     body = (
-      <div className="space-y-12 lg:space-y-16">
+      <div className="dn-stack space-y-12 lg:space-y-16">
         {overview && kind === "all" && (
           <>
             <ToolRow title={t("category.popular")} tools={data.popularTools} testId="popular-row" />
             <ToolRow title={t("category.featured")} tools={data.featuredTools} testId="featured-row" />
           </>
         )}
-        {sections.length > 0 ? (
-          <>
-            <GroupIndex sections={sections.filter((s) => !filtered || s.tools.length > 0)} />
-            {tools.length === 0 ? (
-              <EmptyState
-                variant="search"
-                title={t("category.noMatch")}
-                description={t("category.noMatchHint")}
-                onRetry={reset}
-                retryLabel={t("category.clearFilters")}
-              />
-            ) : (
-              <ToolSections sections={sections} hideEmpty={filtered} />
-            )}
-          </>
-        ) : (
-          <ToolGrid tools={tools} className={LAZY_CARDS} emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
-        )}
+        <ToolGrid tools={tools} className={LAZY_CARDS} emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
       </div>
     );
   }

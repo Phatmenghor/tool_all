@@ -161,6 +161,7 @@ export function RecordDetailModal({
   auditKeys = AUDIT_KEYS,
   extra,
   fields,
+  headerActions,
 }: {
   data: unknown;
   title: string;
@@ -170,6 +171,8 @@ export function RecordDetailModal({
   auditKeys?: string[];
   /** Page-specific section shown after Information (e.g. a history table). */ extra?: ReactNode;
   fields?: DetailFields;
+  /** Controls shown in the dialog header (e.g. a language switch). */
+  headerActions?: ReactNode;
 }) {
   const { t } = useOptionalI18n();
   if (!data || typeof data !== "object") return null;
@@ -188,6 +191,7 @@ export function RecordDetailModal({
       title={title}
       size={extra && detailSizeFor(info) === "2xl" ? "3xl" : detailSizeFor(info)}
       onEdit={onEdit}
+      headerActions={headerActions}
     >
       <div className="space-y-4">
         <DetailSection title={t("table.information")} columns={2}>
@@ -221,6 +225,7 @@ export function RowDetail({
   hide,
   auditKeys,
   labels,
+  headerActions,
 }: {
   data: unknown;
   title?: string;
@@ -230,6 +235,8 @@ export function RowDetail({
   auditKeys?: string[];
   /** Field labels (usually the table's column labels) shown in the dialog. */
   labels?: Record<string, string>;
+  /** Controls shown in the dialog header (e.g. a language switch). */
+  headerActions?: ReactNode;
 }) {
   const { t } = useOptionalI18n();
   const [open, setOpen] = useState(false);
@@ -243,6 +250,7 @@ export function RowDetail({
           hide={hide}
           auditKeys={auditKeys}
           fields={labels ? { labels } : undefined}
+          headerActions={headerActions}
           title={title ?? t("table.details")}
           onClose={() => setOpen(false)}
           onEdit={

@@ -20,7 +20,7 @@ export function CategoryBrowser({ tree, totalTools }: { tree: readonly CategoryN
   const shown = useMemo(() => filterTree(tree, query), [tree, query]);
   const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
   return (
-    <div className="space-y-10">
+    <div className="dn-stack space-y-10">
       <Breadcrumbs
         label={t("category.breadcrumb")}
         items={[

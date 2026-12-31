@@ -1,6 +1,6 @@
 import { CategoryChildrenScreen } from "@/features/categories/admin/components/category-children-screen";
 
-/** Route /admin/categories/[id]: the children of one category or subcategory. */
+/** Route /admin/categories/[id]: the subcategories of one category. */
 export default function AdminCategoryChildrenPage() {
   return <CategoryChildrenScreen />;
 }

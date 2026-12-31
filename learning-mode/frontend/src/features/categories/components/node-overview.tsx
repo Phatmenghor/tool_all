@@ -23,7 +23,7 @@ function ChildCard({ node }: { node: CategorySummary }) {
         <CategoryIconBadge
           name={node.icon}
           path={node.path || node.slug}
-          className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
+          className="dn-badge grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
           iconClassName="size-6 sm:size-7"
         />
         <span className="min-w-0 flex-1">

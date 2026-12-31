@@ -134,12 +134,12 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
 
       <ToolDetailsSection locale={locale} definition={definition} content={content} />
 
-      <div className="pt-8 lg:pt-12">
+      <div className="pt-6 lg:pt-8 min-[1920px]:pt-12">
         <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="space-y-5 pt-8 lg:pt-12">
+        <section aria-labelledby="related" className="space-y-4 pt-6 lg:pt-8 min-[1920px]:space-y-5 min-[1920px]:pt-12">
           <h2 id="related" className="title-section">
             {t("tool.related")}
           </h2>

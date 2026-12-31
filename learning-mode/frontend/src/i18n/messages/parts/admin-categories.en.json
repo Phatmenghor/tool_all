@@ -1,18 +1,15 @@
 {
   "entities": {
-    "subcategory": "subcategory",
-    "group": "group"
+    "subcategory": "subcategory"
   },
   "admin": {
     "categories": {
       "parent": "Category",
       "parentRequired": "Pick a category.",
       "subcategories": "Subcategories",
-      "groups": "Groups",
       "counts": "{{tools}} live / {{planned}} planned",
       "countsHint": "Live tools / all tools in this node and below",
       "addSubcategory": "Add subcategory",
-      "addGroup": "Add group",
       "pickParent": "Pick the new parent",
       "loadFailed": "Could not load the categories",
       "insideOf": "Inside {{name}}",
@@ -21,15 +18,13 @@
     "toolStudio": {
       "general": {
         "subcategory": "Subcategory",
-        "selectSubcategory": "Select a subcategory",
-        "group": "Group",
-        "noGroup": "No group"
+        "selectSubcategory": "Select a subcategory"
       },
       "links": {
         "title": "Also shown in",
         "hint": "The tool appears in these nodes without being duplicated.",
         "none": "Not linked anywhere else",
-        "pick": "Pick a category, subcategory or group",
+        "pick": "Pick a category or subcategory",
         "add": "Add link",
         "remove": "Remove link to {{name}}",
         "added": "Link added",

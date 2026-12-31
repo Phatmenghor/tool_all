@@ -20,6 +20,8 @@ export interface DetailModalProps {
   leading?: ReactNode;
   /** Badge shown next to the title (status, mode ...). */
   badge?: ReactNode;
+  /** Controls in the header row, next to the close button (e.g. DetailLocaleSwitch). */
+  headerActions?: ReactNode;
   size?: AppModalSize;
   children: ReactNode;
   /** Extra footer buttons (rendered before Close). */
@@ -42,6 +44,7 @@ export function DetailModal({
   description,
   leading,
   badge,
+  headerActions,
   size = "lg",
   children,
   actions,
@@ -65,6 +68,7 @@ export function DetailModal({
           )
         }
         badge={badge}
+        actions={headerActions}
       />
       <AppModalBody flush={flush}>{children}</AppModalBody>
       <AppModalFooter>

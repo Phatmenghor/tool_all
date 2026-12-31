@@ -123,7 +123,7 @@ describe("Admin Tool Studio managers", () => {
           en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" },
           kh: {},
         }}
-        general={{ subcategoryId: "s1", groupId: "", slug: "json-formatter", status: "READY" }}
+        general={{ subcategoryId: "s1", slug: "json-formatter", status: "READY" }}
         tree={[
           { id: "c1", name: "Dev Tools", slug: "dev-tools", children: [{ id: "s1", name: "JSON", slug: "json", children: [] }] } as never,
         ]}
@@ -168,7 +168,7 @@ describe("no raw <select> in the studio forms", () => {
       <TextTab
         toolId="T"
         translations={{ en: { name: "T" }, kh: {} }}
-        general={{ subcategoryId: "s1", groupId: "", slug: "t", status: "READY" }}
+        general={{ subcategoryId: "s1", slug: "t", status: "READY" }}
         tree={[{ id: "c1", name: "Cat", slug: "cat", children: [{ id: "s1", name: "Sub", slug: "sub", children: [] }] } as never]}
         onSaveGeneral={async () => {}}
         onChanged={vi.fn()}

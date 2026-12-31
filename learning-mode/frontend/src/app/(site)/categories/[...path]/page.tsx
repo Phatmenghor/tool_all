@@ -1,4 +1,4 @@
-/** Page for a category, subcategory or group: /categories/<category>[/<subcategory>[/<group>]]. */
+/** Page for a category or subcategory: /categories/<category>[/<subcategory>]. */
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
 import { NodeView } from "@/features/categories/components/node-view";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title, description, alternates: { canonical }, openGraph: { title, description, url: absoluteUrl(canonical) } };
 }
 
-/** Route component: category, subcategory or group page. */
+/** Route component: category or subcategory page. */
 export default async function CategoryNodePage({ params }: Params) {
   const { path } = await params;
   const [{ t }, data, tree] = await Promise.all([getT(), loadNode(path), categoryServerService.getTree().catch(() => [])]);

@@ -1,4 +1,4 @@
-/* The children of one node: subcategories of a category, or groups of a subcategory. */
+/* The subcategories of one category. */
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -13,11 +13,9 @@ import { CategoryList } from "./category-list";
 interface Loaded {
   id: string;
   parent: CategoryDetail | null;
-  /** The parent's own parent (only for a subcategory), for the trail. */
-  grand: CategoryDetail | null;
 }
 
-/** Loads the node named in the route, then lists its children. */
+/** Loads the category named in the route, then lists its subcategories. */
 export function CategoryChildrenScreen() {
   const { id } = useParams<{ id: string }>();
   const { t } = useOptionalI18n();
@@ -26,10 +24,10 @@ export function CategoryChildrenScreen() {
   const load = useCallback(async () => {
     try {
       const parent = await fetchAdminCategory(id);
-      const grand = parent.parentId ? await fetchAdminCategory(parent.parentId) : null;
-      setLoaded({ id, parent, grand });
+      // a subcategory has no children of its own
+      setLoaded({ id, parent: parent.level === 0 ? parent : null });
     } catch {
-      setLoaded({ id, parent: null, grand: null });
+      setLoaded({ id, parent: null });
     }
   }, [id]);
 
@@ -47,5 +45,5 @@ export function CategoryChildrenScreen() {
     );
   }
   if (!loaded.parent) return <EmptyState variant="error" title={t("admin.categories.loadFailed")} onRetry={() => void load()} />;
-  return <CategoryList key={id} parent={loaded.parent} grand={loaded.grand} />;
+  return <CategoryList key={id} parent={loaded.parent} />;
 }

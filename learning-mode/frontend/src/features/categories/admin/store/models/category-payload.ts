@@ -35,7 +35,6 @@ export interface CategoryDetail extends CategorySummary {
 export interface ToolPlacementBody {
   toolId: string;
   subcategoryId: string;
-  groupId?: string | null;
 }
 
 /** Nodes a tool is linked into. */

@@ -20,17 +20,15 @@ beforeEach(() => {
   window.scrollTo = vi.fn() as never;
 });
 
-describe("NodeView for a subcategory with groups (Nginx)", () => {
-  it("shows breadcrumbs, group sections with counts, the sticky group index and popular/featured rows", () => {
+describe("NodeView for a subcategory (Nginx)", () => {
+  it("shows breadcrumbs, the tools and the popular/featured rows", () => {
     render(wrap(<NodeView initial={nginxNodeData()} tree={TREE} tone="developer-tools" />));
     const trail = screen.getByRole("navigation", { name: "Breadcrumb" });
     expect(within(trail).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(within(trail).getByRole("link", { name: "Developer Tools" })).toHaveAttribute("href", "/categories/developer-tools");
     expect(screen.getByRole("heading", { level: 1, name: "Nginx Tools" })).toBeInTheDocument();
-    const index = screen.getByTestId("group-index");
-    expect(within(index).getByTestId("group-chip-configuration")).toHaveTextContent("Configuration");
-    expect(within(index).getByTestId("group-chip-security")).toHaveTextContent("1");
-    expect(screen.getByRole("heading", { name: /Configuration/ })).toBeInTheDocument();
+    expect(screen.queryByTestId("group-index")).not.toBeInTheDocument();
+    expect(screen.getByText("Security Header Checker")).toBeInTheDocument();
     expect(screen.getByTestId("popular-row")).toHaveTextContent("Nginx Config Generator");
     expect(screen.getByTestId("featured-row")).toHaveTextContent("Nginx Config Validator");
     expect(screen.getByTestId("related-nodes")).toHaveTextContent("JSON Tools");
@@ -38,16 +36,12 @@ describe("NodeView for a subcategory with groups (Nginx)", () => {
 
   it("shows the type tabs for long lists and filters generators", () => {
     const many = Array.from({ length: 14 }, (_, i) =>
-      i === 0
-        ? NGINX_TOOLS[0]
-        : { ...NGINX_TOOLS[2], id: `c${i}`, slug: `nginx-check-${i}`, name: `Header Checker ${i}`, groupSlug: "security" },
+      i === 0 ? NGINX_TOOLS[0] : { ...NGINX_TOOLS[2], id: `c${i}`, slug: `nginx-check-${i}`, name: `Header Checker ${i}` },
     );
     render(wrap(<NodeView initial={nginxNodeData(many)} tree={TREE} tone="developer-tools" />));
     fireEvent.click(screen.getByRole("tab", { name: "Generators" }));
     expect(screen.getByText("Nginx Config Generator")).toBeInTheDocument();
     expect(screen.queryByText("Header Checker 1")).not.toBeInTheDocument();
-    // the group without a generator disappears from the index and the page
-    expect(screen.queryByTestId("group-chip-security")).not.toBeInTheDocument();
   });
 
   it("searches through the API and shows an error state with retry", async () => {
@@ -68,7 +62,7 @@ describe("NodeView for a subcategory with groups (Nginx)", () => {
   it("loads the remaining pages when the first page is incomplete", async () => {
     const first = nginxNodeData();
     first.tools = { ...first.tools, totalElements: 4, totalPages: 2 };
-    const second = nginxNodeData([{ ...NGINX_TOOLS[2], id: "x", slug: "nginx-extra", name: "Extra Tool", groupSlug: "security" }]);
+    const second = nginxNodeData([{ ...NGINX_TOOLS[2], id: "x", slug: "nginx-extra", name: "Extra Tool" }]);
     second.tools = { ...second.tools, pageNo: 2, totalElements: 4, totalPages: 2 };
     postMock.mockResolvedValue({ data: { data: first } });
     postMock.mockResolvedValueOnce({ data: { data: first } }).mockResolvedValueOnce({ data: { data: second } });

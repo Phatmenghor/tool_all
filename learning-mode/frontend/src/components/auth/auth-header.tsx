@@ -12,9 +12,9 @@ export function AuthHeader() {
     <header className="auth-header mx-auto flex w-full max-w-[93.75rem] items-center justify-between gap-2">
       <Link href="/" title={t("nav.home")} className="inline-flex min-h-11 min-w-0 items-center rounded-lg">
         <BrandLogo
-          className="gap-2 min-[360px]:gap-2.5 md:gap-3"
-          markClassName="size-10 md:size-11"
-          wordmarkClassName="text-lg font-bold min-[360px]:text-[1.375rem] md:text-[1.625rem]"
+          className="gap-2 min-[360px]:gap-2.5 md:gap-2.5"
+          markClassName="size-9 md:size-9"
+          wordmarkClassName="text-lg font-bold min-[360px]:text-xl md:text-[1.375rem]"
         />
       </Link>
       <AuthPreferences />

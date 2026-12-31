@@ -22,7 +22,7 @@ export const ROUTES = {
     FAVORITES: "/favorites",
     PROFILE: "/profile",
     CATEGORIES: "/categories",
-    /** Page of a category, subcategory or group: a path of slugs ("developer-tools/nginx-tools") or its segments. */
+    /** Page of a category or subcategory: a path of slugs ("developer-tools/nginx-tools") or its segments. */
     CATEGORY: (path: string | readonly string[]) => `/categories/${typeof path === "string" ? path : path.join("/")}`,
     /** All-tools explorer filtered by a category / subcategory slug. */
     TOOLS_IN: (slug: string) => `/tools?category=${slug}`,

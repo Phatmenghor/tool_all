@@ -132,7 +132,7 @@ export function SearchBox({
           maxLength={100}
           className={cn(
             "cursor-text rounded-full pr-12",
-            large ? "h-[3.5rem] pl-12 text-base shadow-md md:h-16 md:text-lg" : "h-11 pl-11 text-sm",
+            large ? "dn-search-lg h-[3.5rem] pl-12 text-base shadow-md md:h-16 md:text-lg" : "h-11 pl-11 text-sm",
           )}
         />
         {q && (
@@ -151,7 +151,7 @@ export function SearchBox({
         )}
       </div>
       {large && (
-        <AppButton type="submit" size="lg" className="h-[3.5rem] shrink-0 rounded-full px-5 text-base sm:px-7 md:h-16">
+        <AppButton type="submit" size="lg" className="dn-search-lg h-[3.5rem] shrink-0 rounded-full px-5 text-base sm:px-7 md:h-16">
           {t("common.search")}
         </AppButton>
       )}

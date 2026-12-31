@@ -3,7 +3,6 @@ export interface ToolSearchBody {
   search?: string;
   categorySlug?: string;
   subcategorySlug?: string;
-  groupSlug?: string;
   featured?: boolean;
   popular?: boolean;
   strategy?: string;

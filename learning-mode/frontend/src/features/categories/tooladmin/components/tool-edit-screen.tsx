@@ -123,10 +123,8 @@ export function ToolEditScreen() {
   const { detail } = preview;
   const { tool } = detail;
   const placedSub = tree.flatMap((c) => c.children).find((s) => s.slug === tool.subcategorySlug);
-  const placedGroup = placedSub?.children.find((g) => g.slug === tool.groupSlug);
   const generalDraft: ToolHeaderGeneral = {
     subcategoryId: placedSub?.id ?? "",
-    groupId: placedGroup?.id ?? "",
     slug: tool.slug,
     status: tool.status,
   };
@@ -185,8 +183,8 @@ export function ToolEditScreen() {
             links={detail.links ?? []}
             onChanged={load}
             onSaveGeneral={async (next) => {
-              if (next.subcategoryId !== generalDraft.subcategoryId || next.groupId !== generalDraft.groupId) {
-                await moveToolPlacement({ toolId: tool.id, subcategoryId: next.subcategoryId, groupId: next.groupId || null });
+              if (next.subcategoryId !== generalDraft.subcategoryId) {
+                await moveToolPlacement({ toolId: tool.id, subcategoryId: next.subcategoryId });
               }
               await dispatch(updateAdminToolService({ id: tool.id, update: { slug: next.slug.trim(), status: next.status } })).unwrap();
               if (next.slug.trim() !== tool.slug) router.replace(ROUTES.DASHBOARD.TOOL_EDIT(next.slug.trim()));

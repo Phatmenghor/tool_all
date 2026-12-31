@@ -22,7 +22,12 @@ function ThemedToasters() {
   const { resolvedTheme } = useTheme();
   return (
     <>
-      <Toaster theme={resolvedTheme} richColors closeButton toastOptions={{ style: { borderRadius: "var(--r-toast)" } }} />
+      <Toaster
+        theme={resolvedTheme}
+        richColors
+        closeButton
+        toastOptions={{ className: "toast-compact", style: { borderRadius: "var(--r-toast)" } }}
+      />
       <ToastContainer
         position="top-right"
         autoClose={4000}

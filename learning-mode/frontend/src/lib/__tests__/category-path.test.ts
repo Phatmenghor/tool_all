@@ -17,10 +17,8 @@ describe("toolKind", () => {
 });
 
 describe("toolBackPath", () => {
-  it("goes back to the subcategory, never to the group", () => {
-    expect(toolBackPath({ path: "developer-tools/nginx-tools/configuration", categorySlug: "developer-tools" })).toBe(
-      "developer-tools/nginx-tools",
-    );
+  it("goes back to the subcategory", () => {
+    expect(toolBackPath({ path: "developer-tools/nginx-tools", categorySlug: "developer-tools" })).toBe("developer-tools/nginx-tools");
   });
   it("falls back to subcategory and category slugs", () => {
     expect(toolBackPath({ categorySlug: "a", subcategorySlug: "b" })).toBe("a/b");
@@ -30,7 +28,7 @@ describe("toolBackPath", () => {
 
 describe("tree helpers", () => {
   it("finds a node by path", () => {
-    expect(findNode(TREE, "developer-tools/nginx-tools/configuration")?.name).toBe("Configuration");
+    expect(findNode(TREE, "developer-tools/nginx-tools")?.name).toBe("Nginx Tools");
     expect(findNode(TREE, "developer-tools/missing")).toBeUndefined();
   });
   it("keeps matches with their ancestors", () => {

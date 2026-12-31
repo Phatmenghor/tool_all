@@ -86,7 +86,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
 
   if (!sheet) {
     return (
-      <p className="rounded-2xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+      <p className="rounded-2xl border border-border/60 bg-background p-5 text-center text-sm text-muted-foreground">
         {t("toolUi.noSheets")}
       </p>
     );
@@ -226,7 +226,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
 
   if (slides.length === 0) {
     return (
-      <p className="rounded-2xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+      <p className="rounded-2xl border border-border/60 bg-background p-5 text-center text-sm text-muted-foreground">
         {t("toolUi.noSlides")}
       </p>
     );

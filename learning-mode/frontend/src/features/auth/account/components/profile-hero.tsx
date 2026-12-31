@@ -31,7 +31,10 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
     <div className={className}>
       {/* cover photo */}
       <div
-        className={cn("relative h-40 w-full overflow-hidden bg-secondary sm:h-72", rounded === "all" ? "rounded-2xl" : "sm:rounded-b-2xl")}
+        className={cn(
+          "relative h-32 w-full overflow-hidden bg-secondary sm:h-48 lg:h-52",
+          rounded === "all" ? "rounded-2xl" : "sm:rounded-b-2xl",
+        )}
       >
         <AppImage
           src={currentUser.coverUrl}
@@ -55,13 +58,13 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
       </div>
 
       {/* avatar + name */}
-      <header className="-mt-12 flex flex-col items-center gap-3 px-4 text-center sm:-mt-16 sm:flex-row sm:items-end sm:gap-5 sm:text-left">
+      <header className="-mt-12 flex flex-col items-center gap-3 px-4 text-center sm:-mt-12 sm:flex-row sm:items-end sm:gap-5 sm:text-left">
         <div className="relative shrink-0">
           <ProfileAvatar
             name={name}
             src={currentUser.avatarUrl}
             size="md"
-            className="h-28 w-28 ring-4 ring-background sm:h-40 sm:w-40 [&_span]:text-4xl sm:[&_span]:text-6xl"
+            className="h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl sm:[&_span]:text-4xl"
           />
           <AppIconButton
             bare

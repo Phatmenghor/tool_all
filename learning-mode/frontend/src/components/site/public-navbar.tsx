@@ -38,7 +38,7 @@ const noopSub = () => () => {};
 const NAV_LINK =
   "inline-flex h-[var(--control-md)] items-center gap-2 rounded-nav-item px-3.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-muted hover:text-title aria-[current=page]:bg-selected aria-[current=page]:text-selected-foreground coarse:min-h-[var(--touch-target)]";
 /* Header icon buttons: 40px on phones, 44px from sm and on touch screens. */
-const ICON_BUTTON = "size-10 shrink-0 rounded-full coarse:size-[var(--touch-target)] sm:size-11";
+const ICON_BUTTON = "dn-icon-btn size-10 shrink-0 rounded-full coarse:size-[var(--touch-target)] sm:size-11";
 /* Grouped rows of the mobile menu. */
 const GROUP = "overflow-hidden rounded-panel border border-border bg-card";
 const ROW =

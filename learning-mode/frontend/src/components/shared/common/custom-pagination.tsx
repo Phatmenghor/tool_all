@@ -106,7 +106,9 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
   }
 
   return (
-    <div className={`flex flex-wrap items-center justify-center gap-1 py-4 sm:justify-end sm:gap-2 sm:px-4 ${className}`}>
+    <div
+      className={`flex flex-wrap items-center justify-center gap-1 py-4 sm:justify-end sm:gap-2 sm:px-4 lg:py-3 min-[1920px]:py-4 ${className}`}
+    >
       {/* Previous Button */}
       <AppButton
         bare

@@ -29,7 +29,7 @@ export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabe
         <CategoryIconBadge
           name={node.icon}
           path={node.path || node.slug}
-          className="grid size-14 shrink-0 place-items-center rounded-2xl sm:size-16"
+          className="dn-badge grid size-14 shrink-0 place-items-center rounded-2xl sm:size-16"
           iconClassName="size-7 sm:size-8"
         />
         <div className="min-w-0">

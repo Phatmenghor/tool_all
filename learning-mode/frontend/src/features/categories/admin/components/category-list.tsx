@@ -1,11 +1,12 @@
-/* One Users-style table: the categories, the children of `parent`, or every subcategory. Writes patch the loaded rows. */
+/* One Users-style table: the categories, the subcategories of `parent`, or every subcategory. Writes patch the loaded rows. */
 "use client";
 
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
-import { CustomSelect } from "@/components/shared/common/custom-select";
+import { AppRemoteMultiSelect } from "@/components/custom";
+import { useDetailLocale } from "@/components/shared/common/detail-locale-switch";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { categoriesTableColumns } from "@/components/tables/categories-table";
@@ -15,8 +16,15 @@ import type { CategorySummary } from "@/features/categories";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { CATEGORIES_LIST_ENDPOINT, createCategory, deleteCategory, updateCategory } from "../services/categories-admin.service";
-import type { CategoryPayload } from "../store/models/category-payload";
+import {
+  CATEGORIES_LIST_ENDPOINT,
+  createCategory,
+  deleteCategory,
+  fetchAdminCategory,
+  fetchCategoryPage,
+  updateCategory,
+} from "../services/categories-admin.service";
+import type { CategoryDetail, CategoryPayload } from "../store/models/category-payload";
 import { fetchAdminCategoryTreeService } from "../store/thunks/admin-thunks";
 import { CategoryFormModal } from "./category-form-modal";
 
@@ -34,16 +42,17 @@ const full = (row: CategorySummary): CategorySummary => ({
 
 // "featured" and "sortOrder" are no longer used: hidden in case a server still sends them
 const DETAIL_HIDE = ["id", "parentId", "parentSlug", "level", "featured", "sortOrder"];
-const PARENT_FILTER = { parentId: "ALL" };
+const PARENT_FILTER = { parentIds: "" };
+/** Several parents travel in the filter as one comma-separated string. */
+const splitIds = (v: string): string[] => v.split(",").filter(Boolean);
 
 interface Props {
   parent?: CategorySummary;
-  grand?: CategorySummary | null;
   /** Every subcategory, with a parent column and filter. */
   allSubcategories?: boolean;
 }
 
-export function CategoryList({ parent, grand, allSubcategories = false }: Props) {
+export function CategoryList({ parent, allSubcategories = false }: Props) {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const tree = useAppSelector((s) => s.admin.tree);
@@ -60,6 +69,7 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
       ...p,
       ...(!p.sortBy && { sortBy: "createdAt", sortDirection: "DESC" }),
       ...(parentId ? { parentId } : { level: allSubcategories ? 1 : 0 }),
+      ...(typeof p.parentIds === "string" && { parentIds: splitIds(p.parentIds) }),
     }),
     [parentId, allSubcategories],
   );
@@ -69,7 +79,39 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
     filters: allSubcategories ? PARENT_FILTER : undefined,
     mapParams,
   });
-  const parentFilter = list.filters.parentId ?? "ALL";
+  const parentIds = splitIds(list.filters.parentIds ?? "");
+  const [detailLocale, localeSwitch] = useDetailLocale();
+  const [detail, setDetail] = useState<CategoryDetail | null>(null);
+  const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
+  useEffect(() => {
+    setDetail(null);
+    if (!viewId) return;
+    let live = true;
+    fetchAdminCategory(viewId).then(
+      (d) => live && setDetail(d),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [viewId]);
+  /** The open record with its texts in the language chosen in the dialog header. */
+  const inLocale = useCallback(
+    (c: CategorySummary): CategorySummary => {
+      const tr = detail?.id === c.id ? detail.translations?.[detailLocale] : undefined;
+      return tr
+        ? {
+            ...c,
+            name: tr.name || c.name,
+            description: tr.description,
+            seoTitle: tr.seoTitle,
+            seoDescription: tr.seoDescription,
+            introContent: tr.introContent,
+          }
+        : c;
+    },
+    [detail, detailLocale],
+  );
 
   // kept while the dialog is open: patching the row after a save must not reload the form
   const editing = useMemo(
@@ -97,16 +139,12 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
     if (id) return list.updateItem(full(await updateCategory(id, payload)));
     const row = full(await createCategory(payload));
     // a subcategory of another category does not belong in a filtered list
-    if (parentFilter === "ALL" || row.parentId === parentFilter) list.addItem(row);
+    if (!parentIds.length || (row.parentId && parentIds.includes(row.parentId))) list.addItem(row);
   };
 
-  const tableTitle = t(level === 0 ? "admin.categories.title" : level === 1 ? "admin.categories.subcategories" : "admin.categories.groups");
+  const tableTitle = t(level === 0 ? "admin.categories.title" : "admin.categories.subcategories");
   const title = parent ? parent.name : tableTitle;
-  const newLabel = t(
-    level === 0 ? "admin.categories.create" : level === 1 ? "admin.categories.addSubcategory" : "admin.categories.addGroup",
-  );
-  // a group has no children, so its own page offers nothing to create
-  const canCreate = level <= 2;
+  const newLabel = t(level === 0 ? "admin.categories.create" : "admin.categories.addSubcategory");
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
@@ -116,30 +154,29 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
         searchValue={list.search}
         searchPlaceholder={t("admin.categories.search")}
         onSearchChange={(e) => list.setSearch(e.target.value)}
-        buttonText={canCreate ? t("admin.common.new") : undefined}
+        buttonText={t("admin.common.new")}
         buttonTooltip={newLabel}
         buttonIcon={<Plus className="h-3 w-3" />}
         openModal={() => list.openAction("create")}
         {...list.headerProps}
         customSelect={
           allSubcategories ? (
-            <CustomSelect
-              label={t("admin.categories.parent")}
-              value={parentFilter}
-              onValueChange={(v) => list.setFilter("parentId", v)}
-              options={[{ value: "ALL", label: t("admin.common.allCategories") }, ...tree.map((c) => ({ value: c.id, label: c.name }))]}
+            <AppRemoteMultiSelect
+              aria-label={t("admin.categories.parent")}
+              placeholder={t("admin.common.allCategories")}
+              value={parentIds}
+              onChange={(v) => list.setFilter("parentIds", v.join(","))}
+              initialLabels={Object.fromEntries(tree.map((c) => [c.id, c.name]))}
+              loadOptions={async (query, page, size) => {
+                const r = await fetchCategoryPage({ search: query, pageNo: page + 1, pageSize: size, level: 0 });
+                return { options: r.content.map((c) => ({ value: c.id, label: c.name })), hasMore: r.pageNo < r.totalPages };
+              }}
             />
           ) : undefined
         }
       >
         {parent && (
-          <Breadcrumbs
-            items={[
-              { name: t("admin.categories.title"), href: ROUTES.DASHBOARD.CATEGORIES },
-              ...(grand ? [{ name: grand.name, href: ROUTES.DASHBOARD.CATEGORY(grand.id) }] : []),
-              { name: parent.name },
-            ]}
-          />
+          <Breadcrumbs items={[{ name: t("admin.categories.title"), href: ROUTES.DASHBOARD.CATEGORIES }, { name: parent.name }]} />
         )}
       </CardHeaderSection>
 
@@ -157,6 +194,8 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
         onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
         detailHide={DETAIL_HIDE}
+        detailItem={inLocale}
+        detailHeaderActions={() => localeSwitch}
         viewKey={list.ui.action === "view" ? (list.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(c) => list.openAction("edit", c.id)}
@@ -168,7 +207,7 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
         node={editing}
         parent={editing ? null : (parent ?? null)}
         parentOptions={allSubcategories ? tree : undefined}
-        defaultParentId={parentFilter === "ALL" ? "" : parentFilter}
+        defaultParentId={parentIds.length === 1 ? parentIds[0] : ""}
         onClose={list.closeAction}
         onSave={save}
       />

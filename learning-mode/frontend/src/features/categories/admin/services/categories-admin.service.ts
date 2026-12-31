@@ -36,3 +36,7 @@ export const linkTool = (toolId: string, nodeId: string) => post<ToolLinks>(A.CA
 
 /** Removes a link. */
 export const unlinkTool = (toolId: string, nodeId: string) => post<ToolLinks>(A.CATEGORY_TOOLS_UNLINK, { toolId, nodeId });
+
+/** One page of categories or subcategories (the same endpoint the admin tables use), for remote pickers. */
+export const fetchCategoryPage = (body: { search?: string; pageNo: number; pageSize: number; level?: number; parentId?: string }) =>
+  post<{ content: CategorySummary[]; pageNo: number; totalPages: number }>(CATEGORIES_LIST_ENDPOINT, body);

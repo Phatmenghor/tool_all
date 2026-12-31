@@ -40,7 +40,7 @@ describe("CategoryTreeNav", () => {
   it("opens only the branch of the active node and marks it current", () => {
     render(wrap(<CategoryTreeNav tree={TREE} activePath="developer-tools/nginx-tools" />));
     expect(screen.getByTestId("tree-link-nginx-tools")).toHaveAttribute("aria-current", "page");
-    expect(screen.getByTestId("tree-link-configuration")).toBeInTheDocument();
+    expect(screen.getByTestId("tree-link-json-tools")).toBeInTheDocument();
     expect(screen.queryByTestId("tree-link-pdf-tools")).not.toBeInTheDocument();
   });
 });

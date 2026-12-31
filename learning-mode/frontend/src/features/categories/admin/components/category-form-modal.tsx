@@ -1,4 +1,4 @@
-/* Create / edit a category, subcategory or group: slug, icon, status and English / Khmer texts. */
+/* Create / edit a category or subcategory: slug, icon, status and English / Khmer texts. */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -41,9 +41,9 @@ export interface CategoryFormModalProps {
   onSave: (id: string | null, payload: CategoryPayload) => Promise<void>;
 }
 
-const levelKey = (level: number) => (level === 0 ? "category" : level === 1 ? "subcategory" : "group");
+const levelKey = (level: number) => (level === 0 ? "category" : "subcategory");
 
-/** Modal form shared by the three levels; the title and labels follow the level. */
+/** Modal form shared by both levels; the title and labels follow the level. */
 export function CategoryFormModal({ open, node, parent, parentOptions, defaultParentId = "", onClose, onSave }: CategoryFormModalProps) {
   const { t } = useOptionalI18n();
   const isCreate = !node;

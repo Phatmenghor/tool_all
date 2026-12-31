@@ -6,7 +6,7 @@ import { AppSkeleton, CategoryGridSkeleton, HeroSkeleton, ToolGridSkeleton } fro
 export default async function HomeLoading() {
   const { t } = await getT();
   return (
-    <div className="space-y-10 lg:space-y-14" aria-busy="true" aria-label={t("loading.home")}>
+    <div className="dn-stack space-y-10 lg:space-y-14" aria-busy="true" aria-label={t("loading.home")}>
       <HeroSkeleton />
 
       {/* categories, popular tools, all tools */}

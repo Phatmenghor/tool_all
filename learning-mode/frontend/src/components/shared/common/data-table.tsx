@@ -58,6 +58,10 @@ interface DataTableWithPaginationProps<T = unknown> {
   detailAudit?: string[];
   /** Extra section in the controlled detail dialog, built from the open row (e.g. its history). */
   detailExtra?: (item: T) => ReactNode;
+  /** Controls in the controlled detail dialog's header, built from the open row (e.g. a language switch). */
+  /** Replaces the record shown in the controlled detail dialog (e.g. its text in another language). */
+  detailItem?: (item: T) => T;
+  detailHeaderActions?: (item: T) => ReactNode;
   /** Custom rendering / labels / ordering for the controlled detail dialog's Information section. */
   detailFields?: DetailFields;
   loading?: boolean;
@@ -97,6 +101,8 @@ export function DataTableWithPagination<T = unknown>({
   detailHide,
   detailAudit,
   detailExtra,
+  detailHeaderActions,
+  detailItem,
   detailFields,
   loading = false,
   emptyMessage,
@@ -264,7 +270,7 @@ export function DataTableWithPagination<T = unknown>({
       <AppTableHeaderCell
         key={column.key}
         className={cn(
-          "whitespace-nowrap border-b border-border/70 bg-muted/40 px-4 py-3 text-left text-xs font-medium text-muted-foreground",
+          "whitespace-nowrap border-b border-border/70 bg-muted/40 px-4 py-3 text-left text-xs font-medium text-muted-foreground lg:py-2.5 min-[1920px]:py-3",
           column.isPinnedRight && "sticky right-0 z-10 bg-muted/80 backdrop-blur-sm",
           column.className,
         )}
@@ -312,7 +318,7 @@ export function DataTableWithPagination<T = unknown>({
                   {columns.map((column) => (
                     <AppTableCell
                       key={column.key}
-                      className="px-4 py-3"
+                      className="px-4 py-3 lg:py-2.5 min-[1920px]:py-3"
                       style={{
                         ...(column.width && { width: column.width }),
                         ...(column.maxWidth && { maxWidth: column.maxWidth }),
@@ -411,7 +417,7 @@ export function DataTableWithPagination<T = unknown>({
                         <AppTableCell
                           key={column.key}
                           className={cn(
-                            "px-4 py-3",
+                            "px-4 py-3 lg:py-2.5 min-[1920px]:py-3",
                             column.isPinnedRight && "sticky right-0 bg-card/95 backdrop-blur-sm",
                             column.className,
                           )}
@@ -509,13 +515,14 @@ export function DataTableWithPagination<T = unknown>({
           const i = tableData.findIndex((r, idx) => String(getRowKey(r, idx)) === viewKey);
           return i >= 0 ? (
             <RecordDetailModal
-              data={tableData[i]}
+              data={detailItem ? detailItem(tableData[i]) : tableData[i]}
               hide={detailHide}
               auditKeys={detailAudit}
               title={tableTitle ? t("table.detailsOf", { title: tableTitle }) : t("table.details")}
               onClose={() => onViewKeyChange(null)}
               onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined}
               extra={detailExtra?.(tableData[i])}
+              headerActions={detailHeaderActions?.(tableData[i])}
               fields={{ ...detailFields, labels: { ...columnLabels, ...detailFields?.labels } }}
             />
           ) : null;

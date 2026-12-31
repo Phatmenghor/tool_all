@@ -109,7 +109,7 @@ export function UploadDropArea({
     <div
       {...common}
       className={cn(
-        "group relative flex cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:px-6 sm:py-12",
+        "group relative flex cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:px-6 sm:py-10 min-[1920px]:sm:py-12",
         dragging
           ? "border-primary bg-primary/10 ring-4 ring-primary/10"
           : "border-border bg-card hover:border-primary/50 hover:bg-muted/50",

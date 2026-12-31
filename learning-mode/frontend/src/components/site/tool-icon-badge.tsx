@@ -29,7 +29,7 @@ export function ToolIconBadge({
     <span
       aria-hidden="true"
       data-category-tone={categoryTone(path)}
-      className={cn("grid size-11 shrink-0 place-items-center rounded-xl sm:size-12", className)}
+      className={cn("dn-badge-sm grid size-11 shrink-0 place-items-center rounded-xl sm:size-12", className)}
     >
       <Glyph className="size-6" strokeWidth={1.75} />
     </span>

@@ -1,4 +1,4 @@
-/* Left navigation tree of the category pages: categories, the open category's subcategories and the open subcategory's groups. */
+/* Left navigation tree of the category pages: categories and the open category's subcategories. */
 "use client";
 
 import { useMemo, useState } from "react";
@@ -85,15 +85,6 @@ export function CategoryTreeNav({ tree, activePath = "", onNavigate, className }
                   {c.children.map((s) => (
                     <li key={s.id}>
                       <Row node={s} depth={1} active={activePath === s.path} onNavigate={onNavigate} />
-                      {open(s) && s.children.length > 0 && (
-                        <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-border/60 pl-2">
-                          {s.children.map((g) => (
-                            <li key={g.id}>
-                              <Row node={g} depth={2} active={activePath === g.path} onNavigate={onNavigate} />
-                            </li>
-                          ))}
-                        </ul>
-                      )}
                     </li>
                   ))}
                 </ul>

@@ -616,7 +616,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && loaded?.kind === "zip" && (
         <div className="space-y-4">
           {loaded.entries.length === 0 ? (
-            <p className="rounded-2xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-border/60 bg-background p-5 text-center text-sm text-muted-foreground">
               {t("toolUi.zipEmpty")}
             </p>
           ) : (
@@ -732,7 +732,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             {t(loaded.slides.length === 1 ? "filePreview.slideCountOne" : "filePreview.slideCount", { n: loaded.slides.length })}
           </p>
           {loaded.slides.length === 0 && (
-            <p className="rounded-2xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-border/60 bg-background p-5 text-center text-sm text-muted-foreground">
               {t("toolUi.noSlides")}
             </p>
           )}
