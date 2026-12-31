@@ -243,11 +243,11 @@ test("requests are classified into a type and the lightest sufficient mode", () 
 });
 
 test("QUICK is one task and one worker; ADVANCED chains the stages with an independent review and test gate", () => {
-  const quick = planRequest("Fix the typo in the footer text", { owns: ["learning-mode/frontend/src/components/footer.tsx"] });
+  const quick = planRequest("Fix the typo in the footer text", { owns: ["shadowtools/frontend/src/components/footer.tsx"] });
   assert.equal(quick.mode, "QUICK");
   assert.deepEqual(quick.stages, ["development"]);
   assert.deepEqual(quick.tasks[0].spec.gates, [], "small tasks use self-review with a targeted check");
-  const adv = planRequest("Add a new migration for tool usage statistics", { owns: ["learning-mode/backend/src/main"] });
+  const adv = planRequest("Add a new migration for tool usage statistics", { owns: ["shadowtools/backend/src/main"] });
   assert.equal(adv.mode, "ADVANCED");
   assert.deepEqual(adv.stages, ["analysis", "development", "testing", "delivery"]);
   const { queue } = make();

@@ -21,7 +21,7 @@ test("doctor passes on this repository", () => {
 });
 
 test("plan picks the mode, creates the stage chain and tasks can be filtered", () => {
-  const p = json("plan", "Add a new migration for tool usage statistics", "--owns", "learning-mode/backend/src/main");
+  const p = json("plan", "Add a new migration for tool usage statistics", "--owns", "shadowtools/backend/src/main");
   assert.equal(p.type, "database");
   assert.equal(p.mode, "ADVANCED");
   assert.equal(p.tasks[0].status, "READY");
@@ -38,7 +38,7 @@ test("plan picks the mode, creates the stage chain and tasks can be filtered", (
 test("claim, checkpoint, ownership refusal and submit through the command", () => {
   const first = json("task", "claim", "next", "--as", "claude");
   assert.match(first.id, /(analysis|development)$/);
-  run("task", "add", "Another change in the same folder", "--id", "X1", "--owns", "learning-mode/frontend/src/tools/json/a.ts", "--cap", "frontend");
+  run("task", "add", "Another change in the same folder", "--id", "X1", "--owns", "shadowtools/frontend/src/tools/json/a.ts", "--cap", "frontend");
   const dev = json("tasks", "--status", "pending")[0];
   assert.ok(dev);
   const cp = run("task", "checkpoint", first.id, "read the formatter", "--as", "claude");

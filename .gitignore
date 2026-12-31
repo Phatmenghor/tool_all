@@ -53,15 +53,15 @@ backup/
 testing/**/outputs/
 tmp/
 *.tmp
-!/learning-mode/testing/fixtures/**/*.sql
+!/shadowtools/testing/fixtures/**/*.sql
 
 # Movie / shared storage
 movie/backend/storage/
 resource-storage/storage/
 
 # Source folders that share a name with the data/ and logs/ rules above
-!learning-mode/frontend/src/**/data/
-!learning-mode/frontend/src/**/logs/
+!shadowtools/frontend/src/**/data/
+!shadowtools/frontend/src/**/logs/
 target-cli/
 # Antivirus (bank PC) flags native binaries and compiled classes: never commit them
 *.exe

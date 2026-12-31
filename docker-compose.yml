@@ -4,7 +4,7 @@
 # Every app uses the same database user (DB_USERNAME / DB_PASSWORD in .env) on its own database.
 services:
   free-api:
-    build: ./learning-mode/free-api
+    build: ./shadowtools/free-api
     profiles: ["free-api"]
     mem_limit: 768m
     cpus: 1.0
@@ -31,7 +31,7 @@ services:
       start_period: 40s
 
   backend:
-    build: ./learning-mode/backend
+    build: ./shadowtools/backend
     restart: unless-stopped
     environment:
       FREE_BRIDGE: ${FREE_BRIDGE:-}
@@ -68,14 +68,14 @@ services:
 
   frontend:
     build:
-      context: ./learning-mode/frontend
+      context: ./shadowtools/frontend
       secrets: [extra_ca]
       args:
         # Browser-side URL of the API (what visitors' browsers call), not the docker-internal name.
         NEXT_PUBLIC_FREE_API_URL: ${NEXT_PUBLIC_FREE_API_URL:-http://localhost:8082}
         NEXT_PUBLIC_API_BASE_URL: ${PUBLIC_API_URL:-http://localhost:8081}
         NEXT_PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3000}
-        NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-Learning Mode}
+        NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-ShadowTools}
         NEXT_PUBLIC_MEDIA_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8390}
         NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     restart: unless-stopped

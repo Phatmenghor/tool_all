@@ -4,7 +4,7 @@
 set -euo pipefail
 DB="${1:-shadowtools}"
 CONTAINER="${POSTGRES_CONTAINER:-shadow-services-postgres-1}"
-MIGRATION="$(dirname "$0")/../../learning-mode/backend/src/main/resources/db/migration/V51__category_data.sql"
+MIGRATION="$(dirname "$0")/../../shadowtools/backend/src/main/resources/db/migration/V51__category_data.sql"
 psql_run() { docker exec "$CONTAINER" psql -U postgres -d "$DB" "$@"; }
 
 echo "== Flyway: latest migration applied"

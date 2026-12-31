@@ -1,0 +1,381 @@
+[
+  {
+    "code": "sec_001",
+    "slug": "aes-gcm-text-encryptor",
+    "categoryCode": "cat_security",
+    "name": "AES-GCM Text Encryptor",
+    "khName": "ឧបករណ៍អ៊ិនគ្រីបអក្សរ AES-GCM",
+    "shortDescription": "Encrypt or decrypt text with a password using AES-256-GCM and PBKDF2-HMAC-SHA256, with built-in tamper detection.",
+    "khShortDesc": "អ៊ិនគ្រីប ឬឌិគ្រីបអក្សរដោយប្រើពាក្យសម្ងាត់ជាមួយ AES-256-GCM និង PBKDF2-HMAC-SHA256 ព្រមទាំងការរកឃើញការកែប្រែ។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "aes-gcm-text-encryptor",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "encrypt",
+          "options": [
+            {
+              "value": "encrypt",
+              "label": "Encrypt"
+            },
+            {
+              "value": "decrypt",
+              "label": "Decrypt"
+            }
+          ]
+        },
+        {
+          "name": "text",
+          "label": "Text (plain text to encrypt, or encrypted text to decrypt)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Meet me at the usual place at 6 pm.",
+          "example": "Meet me at the usual place at 6 pm."
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "text",
+          "required": false,
+          "default": "correct horse battery staple",
+          "placeholder": "A long password",
+          "example": "correct horse battery staple"
+        },
+        {
+          "name": "iterations",
+          "label": "PBKDF2 iterations",
+          "type": "number",
+          "min": 100000,
+          "max": 1000000,
+          "default": 600000,
+          "help": "More iterations make guessing slower. 600,000 is the current OWASP advice."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_002",
+    "slug": "encrypted-file-vault",
+    "categoryCode": "cat_security",
+    "name": "Encrypted File Vault",
+    "khName": "ឧបករណ៍ Vault អ៊ិនគ្រីបឯកសារ",
+    "shortDescription": "Lock any file with a password into a .vault file using AES-256-GCM, or unlock a .vault file you made earlier.",
+    "khShortDesc": "ចាក់សោឯកសារណាមួយដោយពាក្យសម្ងាត់ទៅជាឯកសារ .vault ដោយប្រើ AES-256-GCM ឬដោះសោឯកសារ .vault ដែលអ្នកបានបង្កើតពីមុន។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "encrypted-file-vault",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "File to lock or unlock",
+        "accept": [
+          ".txt",
+          ".pdf",
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".gif",
+          ".webp",
+          ".docx",
+          ".xlsx",
+          ".pptx",
+          ".csv",
+          ".json",
+          ".zip",
+          ".md",
+          ".mp3",
+          ".mp4",
+          ".wav",
+          ".vault"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "encrypt",
+          "options": [
+            {
+              "value": "encrypt",
+              "label": "Lock (encrypt)"
+            },
+            {
+              "value": "decrypt",
+              "label": "Unlock (decrypt)"
+            }
+          ]
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "text",
+          "required": false,
+          "default": "correct horse battery staple",
+          "placeholder": "A long password",
+          "example": "correct horse battery staple"
+        },
+        {
+          "name": "iterations",
+          "label": "PBKDF2 iterations",
+          "type": "number",
+          "min": 100000,
+          "max": 1000000,
+          "default": 600000
+        }
+      ],
+      "output": "json|vault"
+    }
+  },
+  {
+    "code": "sec_004",
+    "slug": "ssh-keypair-generator",
+    "categoryCode": "cat_security",
+    "name": "SSH Key Pair Generator",
+    "khName": "ឧបករណ៍បង្កើតគូសោ SSH",
+    "shortDescription": "Generate an Ed25519 or RSA SSH key pair with the OpenSSH public key, the private key and the SHA256 fingerprint.",
+    "khShortDesc": "បង្កើតគូសោ SSH Ed25519 ឬ RSA ជាមួយសោសាធារណៈ OpenSSH សោឯកជន និងស្នាមម្រាមដៃ SHA256។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "ssh-keypair-generator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Key type",
+          "type": "select",
+          "default": "ed25519",
+          "options": [
+            {
+              "value": "ed25519",
+              "label": "Ed25519 (recommended)"
+            },
+            {
+              "value": "rsa",
+              "label": "RSA"
+            }
+          ]
+        },
+        {
+          "name": "bits",
+          "label": "RSA size",
+          "type": "select",
+          "default": "3072",
+          "options": [
+            {
+              "value": "2048",
+              "label": "2048 bits"
+            },
+            {
+              "value": "3072",
+              "label": "3072 bits"
+            },
+            {
+              "value": "4096",
+              "label": "4096 bits"
+            }
+          ]
+        },
+        {
+          "name": "comment",
+          "label": "Comment",
+          "type": "text",
+          "required": false,
+          "default": "me@laptop",
+          "placeholder": "me@laptop",
+          "example": "me@laptop"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_007",
+    "slug": "totp-2fa-authenticator-helper",
+    "categoryCode": "cat_security",
+    "name": "TOTP 2FA Authenticator Helper",
+    "khName": "ឧបករណ៍ជំនួយ TOTP 2FA",
+    "shortDescription": "Make a Base32 TOTP secret and otpauth:// link, or compute the current and next 6 or 8 digit codes for a secret.",
+    "khShortDesc": "បង្កើតសោសម្ងាត់ TOTP Base32 និងតំណ otpauth:// ឬគណនាកូដ ៦ ឬ ៨ ខ្ទង់បច្ចុប្បន្ន និងបន្ទាប់សម្រាប់សោសម្ងាត់មួយ។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "totp-2fa-authenticator-helper",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "secret",
+          "label": "Base32 secret (empty = make a new one)",
+          "type": "text",
+          "required": false,
+          "default": "JBSWY3DPEHPK3PXP",
+          "placeholder": "Leave empty to create one",
+          "example": "JBSWY3DPEHPK3PXP"
+        },
+        {
+          "name": "issuer",
+          "label": "Issuer",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools",
+          "placeholder": "ShadowTools",
+          "example": "ShadowTools"
+        },
+        {
+          "name": "account",
+          "label": "Account",
+          "type": "text",
+          "required": false,
+          "default": "me@example.com",
+          "placeholder": "me@example.com",
+          "example": "me@example.com"
+        },
+        {
+          "name": "digits",
+          "label": "Digits",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6 digits"
+            },
+            {
+              "value": "8",
+              "label": "8 digits"
+            }
+          ]
+        },
+        {
+          "name": "algorithm",
+          "label": "Algorithm",
+          "type": "select",
+          "default": "SHA1",
+          "options": [
+            {
+              "value": "SHA1",
+              "label": "SHA1 (works everywhere)"
+            },
+            {
+              "value": "SHA256",
+              "label": "SHA256"
+            },
+            {
+              "value": "SHA512",
+              "label": "SHA512"
+            }
+          ]
+        },
+        {
+          "name": "period",
+          "label": "Seconds per code",
+          "type": "number",
+          "min": 15,
+          "max": 120,
+          "default": 30
+        },
+        {
+          "name": "at_time",
+          "label": "Compute for this time (Unix seconds, empty = now)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1700000000",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_014",
+    "slug": "password-entropy-crack-time-calculator",
+    "categoryCode": "cat_security",
+    "name": "Password Entropy & Crack Time Calculator",
+    "khName": "ឧបករណ៍គណនា Entropy និងពេលវេលាបំបែកពាក្យសម្ងាត់",
+    "shortDescription": "Work out the exact entropy in bits for a character set and length, and the average time to guess it online and offline.",
+    "khShortDesc": "គណនា entropy ជាប៊ីតដែលពិតប្រាកដសម្រាប់សំណុំតួអក្សរ និងប្រវែង ព្រមទាំងពេលវេលាជាមធ្យមដើម្បីទាយវាតាមអនឡាញ និងក្រៅបណ្តាញ។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "password-entropy-crack-time-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 12
+        },
+        {
+          "name": "lower",
+          "label": "Lowercase a-z (26)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "upper",
+          "label": "Uppercase A-Z (26)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "digits",
+          "label": "Digits 0-9 (10)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "symbols",
+          "label": "Symbols (32)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "extra",
+          "label": "Other characters you use",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "e.g. space or ក-អ",
+          "example": ""
+        },
+        {
+          "name": "password",
+          "label": "Or type a password to measure its character set (not stored)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "A password to measure",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

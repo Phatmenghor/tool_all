@@ -1,0 +1,101 @@
+# Production requires DB_PASSWORD, JWT_SECRET, IP_HASH_SALT and MEDIA_KEY.
+spring:
+  application:
+    name: shadowtools-backend
+  datasource:
+    url: "jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shadowtools}"
+    username: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:}"
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 4
+  data:
+    redis:
+      host: "${REDIS_HOST:localhost}"
+      port: "${REDIS_PORT:6379}"
+      password: "${REDIS_PASSWORD:}"
+      timeout: 2s
+  cache:
+    type: redis
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema.
+    properties:
+      hibernate:
+        jdbc.batch_size: 50
+        jdbc.fetch_size: 50
+        order_inserts: true
+        order_updates: true
+        default_batch_fetch_size: 25
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+server:
+  port: "${SERVER_PORT:8081}"
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 2048
+
+management:
+  endpoints.web:
+    exposure.include: health,info,metrics,prometheus
+    base-path: /actuator
+  endpoint.health.show-details: when-authorized
+  metrics.tags.application: shadowtools-backend
+
+springdoc:
+  swagger-ui:
+    enabled: "${SWAGGER_ENABLED:false}"
+    path: /swagger-ui.html
+  api-docs:
+    enabled: "${SWAGGER_ENABLED:false}"
+    path: /v3/api-docs
+
+jwt:
+  secret: "${JWT_SECRET:}"
+  expiration: 86400000
+  refresh-token-expiration: 604800000
+
+logging:
+  level:
+    root: INFO
+    org.hibernate: WARN
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:}
+  login-lockout:
+    max-failures: ${LOGIN_MAX_FAILURES:5}
+    window-minutes: ${LOGIN_LOCK_MINUTES:15}
+  name: ShadowTools
+  version: 1.0.0
+  description: ShadowTools - online tools platform API
+  init:
+    create-admin: true
+    admin-email: "${APP_ADMIN_EMAIL:}"
+    admin-password: "${APP_ADMIN_PASSWORD:}"
+  logging:
+    http:
+      enabled: true
+      max-body-chars: 1000
+  free-api:
+    internal-url: "${FREE_INTERNAL_URL:http://localhost:8082}"
+    bridge: "${FREE_BRIDGE:}"
+  media:
+    middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    project: "${MEDIA_PROJECT:shadowtools}"
+    key: "${MEDIA_KEY:}"
+    public-url: "${MEDIA_PUBLIC_URL:http://localhost:8390}"
+    connect-timeout-ms: 2000
+    read-timeout-ms: 10000
+    max-file-mb: 5
+  oauth:
+    google:
+      client-id: "${GOOGLE_CLIENT_ID:}" # Empty disables Google sign-in.
+  site:
+    public-url: "${PUBLIC_SITE_URL:http://localhost:3000}"
+    ip-hash-salt: "${IP_HASH_SALT:}"

@@ -10,7 +10,7 @@ Keep one consistent UI and UX through shared components and design tokens.
 New page, redesign, new component family, any visual, translation, theme or responsive change.
 
 ## Required context
-`.ai/design/DESIGN.md` (tokens, patterns), `learning-mode/frontend/src/styles/globals.css`, the existing shared components.
+`.ai/design/DESIGN.md` (tokens, patterns), `shadowtools/frontend/src/styles/globals.css`, the existing shared components.
 
 ## Process
 1. Inspect the running site (localhost:3000) and the existing shared components first. Improve the shared component rather than one screen; never add a component when a shared one can be improved.

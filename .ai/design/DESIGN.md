@@ -1,12 +1,12 @@
-# Learning Mode design specification
+# ShadowTools design specification
 
 Canonical, reusable design spec derived from the code. Source of truth stays the code; this file is the summary and the
-Design tokens and patterns reference. Paths are under `learning-mode/frontend/` unless stated. Anything marked
+Design tokens and patterns reference. Paths are under `shadowtools/frontend/` unless stated. Anything marked
 "not confirmed" was not verified in code. Related: `.ai/standards/development.md`, `.ai/design/components.md`,
 `docs/DESIGN_MIGRATION.md`.
 
 ## 1. Brand identity
-- Visible name: **Learning Mode** (formerly ShadowTools), read from `SITE_NAME` (`src/lib/site.ts`, `src/config/env.ts`)
+- Visible name: **ShadowTools**, read from `SITE_NAME` (`src/lib/site.ts`, `src/config/env.ts`)
   which is set by `NEXT_PUBLIC_SITE_NAME`. Never hardcode the name in a string.
 - Approved logo: the "S" mark `public/brand/logo.svg` (viewBox 127 128 1000 1000, three paths: `#576bfa`, `#220e8c`,
   `#0844fc`), same artwork in both themes. Also `src/app/icon.svg`, `public/favicon.ico`.
@@ -138,7 +138,7 @@ disabled (`--disabled`, `--disabled-foreground`), loading (`AppButton` loading p
 - Verify: `npm run i18n:check` (`scripts/check-i18n.mjs`). Khmer needs room: no fixed-width labels, no clipped line height.
 
 ## 16. Designing in code
-- The running site and `learning-mode/frontend/src` are the design reference: inspect the page, reuse the shared component, change the shared component, preview on localhost, fix what the rendered page shows.
+- The running site and `shadowtools/frontend/src` are the design reference: inspect the page, reuse the shared component, change the shared component, preview on localhost, fix what the rendered page shows.
 - Google Stitch is optional, only for a genuinely new visual concept. Never upload credentials, private source or customer data; treat its output as a reference and implement with the existing components and tokens. No external design platform is required.
 
 ## 17. Permanent rules for every agent (Codex, Claude, Antigravity and any other worker)

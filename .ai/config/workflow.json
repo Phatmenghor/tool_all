@@ -84,24 +84,24 @@
   "sharedPaths": {
     "@git": [],
     "@i18n": [
-      "learning-mode/frontend/src/i18n/messages"
+      "shadowtools/frontend/src/i18n/messages"
     ],
     "@styles": [
-      "learning-mode/frontend/src/styles"
+      "shadowtools/frontend/src/styles"
     ],
     "@design-tokens": [
-      "learning-mode/frontend/tailwind.config.ts"
+      "shadowtools/frontend/tailwind.config.ts"
     ],
     "@packages": [
-      "learning-mode/frontend/package.json",
-      "learning-mode/frontend/package-lock.json",
-      "learning-mode/backend/pom.xml"
+      "shadowtools/frontend/package.json",
+      "shadowtools/frontend/package-lock.json",
+      "shadowtools/backend/pom.xml"
     ],
     "@migrations": [
-      "learning-mode/backend/src/main/resources/db/migration"
+      "shadowtools/backend/src/main/resources/db/migration"
     ],
     "@routing": [
-      "learning-mode/frontend/src/app"
+      "shadowtools/frontend/src/app"
     ]
   },
   "verify": {
@@ -115,33 +115,33 @@
     },
     "frontend-typecheck": {
       "cmd": "npm run typecheck",
-      "cwd": "learning-mode/frontend",
+      "cwd": "shadowtools/frontend",
       "heavy": true
     },
     "frontend-lint": {
       "cmd": "npm run lint",
-      "cwd": "learning-mode/frontend",
+      "cwd": "shadowtools/frontend",
       "heavy": true
     },
     "frontend-format": {
       "cmd": "npm run format:check",
-      "cwd": "learning-mode/frontend",
+      "cwd": "shadowtools/frontend",
       "heavy": false
     },
     "frontend-i18n": {
       "cmd": "npm run i18n:check",
-      "cwd": "learning-mode/frontend",
+      "cwd": "shadowtools/frontend",
       "heavy": false
     },
     "frontend-tests": {
       "cmd": "npm test",
-      "cwd": "learning-mode/frontend",
+      "cwd": "shadowtools/frontend",
       "heavy": true,
       "alone": true
     },
     "frontend-build": {
       "cmd": "npm run build",
-      "cwd": "learning-mode/frontend",
+      "cwd": "shadowtools/frontend",
       "heavy": true
     },
     "backend-h2": {

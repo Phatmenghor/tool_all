@@ -12,5 +12,5 @@ if [ "$(hostname)" = "GIT-MENGHOR" ]; then
   echo "Refused: do not compile or run Java on GIT-MENGHOR (antivirus incident INC-306747). Use another machine or CI." >&2
   exit 1
 fi
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/learning-mode/backend" || exit 1
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/shadowtools/backend" || exit 1
 exec bash ../../scripts/with-lock.sh backend-test -- mvn -Dapp.build.dir=target-cli -q clean test "$@"

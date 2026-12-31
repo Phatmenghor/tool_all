@@ -2,7 +2,7 @@
 
 Shared by every assistant. CLAUDE.md, AGENTS.md and GEMINI.md are identical: edit CLAUDE.md, then run `bash scripts/ai sync-entry`.
 
-Learning Mode (formerly ShadowTools): `learning-mode/frontend` (Next.js, React, TypeScript), `learning-mode/backend` (Spring Boot, PostgreSQL, Flyway), `free-api`, `movie`, `resource-storage`. About 6,000 browser tools. The Java package `com.shadowtools` and database names stay unchanged.
+ShadowTools: `shadowtools/frontend` (Next.js, React, TypeScript), `shadowtools/backend` (Spring Boot, PostgreSQL, Flyway), `free-api`, `movie`, `resource-storage`. About 6,000 browser tools. The Java package `com.shadowtools` and database names stay unchanged.
 
 ## Start of every session
 `git status`, `git log -5`, `bash scripts/ai status` (workers, queue, file ownership). Read a skill (`.ai/skills/<name>/SKILL.md`) only when the task needs it.
@@ -28,4 +28,4 @@ Work groups: coordinator, designer, developer, qa, delivery. Any capable worker 
 
 ## Commands
 `bash scripts/ai doctor|status|workers|tasks|plan|start|resume|pause|stop|verify|design|report` (Node, no install needed).
-Checks: `cd learning-mode/frontend && npm run typecheck && npm run lint && npm run i18n:check && npm test`; backend on the Mac only: `bash scripts/with-lock.sh backend -- bash scripts/test-backend.sh`.
+Checks: `cd shadowtools/frontend && npm run typecheck && npm run lint && npm run i18n:check && npm test`; backend on the Mac only: `bash scripts/with-lock.sh backend -- bash scripts/test-backend.sh`.

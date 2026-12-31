@@ -65,9 +65,9 @@ test("claims from two processes never overlap (separate connections to one file)
 
 test("file ownership: overlapping paths block a second task, disjoint paths run in parallel", () => {
   const q = mk();
-  q.add({ id: "A", title: "a", owns: ["learning-mode/frontend/src/components"] });
-  q.add({ id: "B", title: "b", owns: ["learning-mode/frontend/src/components/ui/button.tsx"] });
-  q.add({ id: "C", title: "c", owns: ["learning-mode/backend/src"] });
+  q.add({ id: "A", title: "a", owns: ["shadowtools/frontend/src/components"] });
+  q.add({ id: "B", title: "b", owns: ["shadowtools/frontend/src/components/ui/button.tsx"] });
+  q.add({ id: "C", title: "c", owns: ["shadowtools/backend/src"] });
   q.claim("A", "w1");
   assert.equal(code(() => q.claim("B", "w2")), "OWNERSHIP");
   q.claim("C", "w2");
@@ -76,8 +76,8 @@ test("file ownership: overlapping paths block a second task, disjoint paths run 
 
 test("shared resources (translations, migrations, packages) are owned automatically", () => {
   const q = mk();
-  q.add({ id: "A", title: "a", owns: ["learning-mode/frontend/src/i18n/messages/kh.json"] });
-  q.add({ id: "B", title: "b", owns: ["learning-mode/frontend/src/i18n/messages/en.json"] });
+  q.add({ id: "A", title: "a", owns: ["shadowtools/frontend/src/i18n/messages/kh.json"] });
+  q.add({ id: "B", title: "b", owns: ["shadowtools/frontend/src/i18n/messages/en.json"] });
   assert.ok(q.get("A").owns.includes("@i18n"));
   q.claim("A", "w1");
   assert.equal(code(() => q.claim("B", "w2")), "OWNERSHIP");

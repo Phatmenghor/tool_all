@@ -106,7 +106,7 @@ const cmds = {
     check("Java allowed here", true, javaAllowed(cfg) ? `yes (${hostname()}, ${platform()})` : `NO (${hostname()}, ${platform()}): backend verification is NOT TESTED here`, javaAllowed(cfg) ? "ok" : "restricted");
     check("browser runs", true, cfg.restrictions?.browserAllowed ? "allowed" : "not permitted: visual checks are deferred to the owner", cfg.restrictions?.browserAllowed ? "ok" : "restricted");
     check("branch", true, git("rev-parse", "--abbrev-ref", "HEAD") || "unknown");
-    const di = ["learning-mode/frontend/.dockerignore", "learning-mode/backend/.dockerignore"].filter((f) => existsSync(join(ROOT, f)) && !/^\.ai\/?$/m.test(readFileSync(join(ROOT, f), "utf8")));
+    const di = ["shadowtools/frontend/.dockerignore", "shadowtools/backend/.dockerignore"].filter((f) => existsSync(join(ROOT, f)) && !/^\.ai\/?$/m.test(readFileSync(join(ROOT, f), "utf8")));
     check("app images do not copy .ai/", true, di.length ? `build contexts are the app folders, not the repo root (no .ai there); consider adding .ai to ${di.join(", ")}` : "ok", di.length ? "note" : "ok");
     out(flags.json ? rows : table(rows, ["check", "result", "detail"]));
     workers.all();
