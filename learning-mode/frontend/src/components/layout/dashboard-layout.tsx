@@ -36,7 +36,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, []);
 
   return (
-    <div className="flex min-h-screen w-full overflow-x-hidden bg-background text-foreground">
+    <div className="flex min-h-screen w-full overflow-x-clip bg-background text-foreground">
       <DashboardSidebar
         isOpen={isSidebarOpen}
         collapsed={collapsed}

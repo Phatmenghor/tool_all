@@ -24,18 +24,18 @@ interface Options {
 
 export const categoriesTableColumns = ({ t, level, parentName, handlers }: Options): TableColumn<CategorySummary>[] => {
   const hasChildren = level < 2;
-  const childLabel = t(level === 0 ? "admin.categories.subcategories" : "admin.categories.groups");
+  const childLabel = t("admin.categories.subcategories");
   const parent: TableColumn<CategorySummary>[] = parentName
     ? [{ key: "parent", label: t("admin.categories.parent"), render: (c) => <span className="text-sm">{parentName(c)}</span> }]
     : [];
-  const children: TableColumn<CategorySummary>[] = hasChildren
-    ? [{ key: "childCount", label: childLabel, render: (c) => <span className="text-sm tabular-nums">{c.childCount ?? 0}</span> }]
-    : [];
+  const children: TableColumn<CategorySummary>[] =
+    level === 0
+      ? [{ key: "childCount", label: childLabel, render: (c) => <span className="text-sm tabular-nums">{c.childCount ?? 0}</span> }]
+      : [];
   return [
     {
       key: "name",
       label: t("admin.common.name"),
-      sortable: true,
       render: (c) => (
         <div className="flex items-center gap-3" data-testid={`admin-node-${c.slug}`}>
           <CategoryIcon name={c.icon} className="h-4 w-4 shrink-0 text-primary" />
