@@ -10,6 +10,9 @@ import com.movie.exception.Errors;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.auth.repository.AuthSessionRepository;
 import com.movie.security.jwt.JWTGenerator;
+import com.movie.shared.constant.ApiPaths;
+import com.movie.shared.constant.Limits;
+import com.movie.shared.constant.StaffRoles;
 
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
@@ -46,8 +49,6 @@ import java.util.UUID;
 @Configuration
 @EnableMethodSecurity
 public class Security {
-    private static final int MAX_EMAIL_LENGTH = 254;
-
     /** The authenticated account and the session its access token belongs to. */
     @Value
     public static class Principal implements java.security.Principal {
@@ -62,7 +63,7 @@ public class Security {
 
     public static boolean validEmail(String value) {
         return value != null
-                && value.length() <= MAX_EMAIL_LENGTH
+                && value.length() <= Limits.MAX_EMAIL_LENGTH
                 && value.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+");
     }
 
@@ -86,7 +87,7 @@ public class Security {
         configuration.setAllowCredentials(true);
 
         var source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
+        source.registerCorsConfiguration(ApiPaths.ANY, configuration);
         return source;
     }
 
@@ -116,7 +117,7 @@ public class Security {
             RedisRequestLimits limits,
             CorsConfigurationSource corsConfigurationSource)
             throws Exception {
-        String[] publicReads = {"/api/v1/movies/*", "/media/**"};
+        String[] publicReads = {ApiPaths.MOVIES + "/*", ApiPaths.MEDIA_ANY};
         var cors = new CorsFilter(corsConfigurationSource);
         cors.setCorsProcessor(
                 new DefaultCorsProcessor() {
@@ -168,54 +169,49 @@ public class Security {
                         config ->
                                 config.dispatcherTypeMatchers(DispatcherType.ERROR)
                                         .permitAll()
-                                        .requestMatchers(
-                                                "/error",
-                                                "/actuator/health",
-                                                "/v3/api-docs/**",
-                                                "/swagger-ui/**",
-                                                "/swagger-ui.html")
+                                        .requestMatchers(ApiPaths.DOCS)
                                         .permitAll()
-                                        .requestMatchers(HttpMethod.DELETE, "/api/v1/files/**")
-                                        .hasRole("ADMIN")
+                                        .requestMatchers(HttpMethod.DELETE, ApiPaths.FILES + ApiPaths.ANY)
+                                        .hasRole(StaffRoles.ADMIN)
                                         .requestMatchers(
                                                 HttpMethod.POST,
-                                                "/api/v1/files/upload",
-                                                "/api/v1/files/upload/multi")
+                                                ApiPaths.FILES + ApiPaths.UPLOAD,
+                                                ApiPaths.FILES + ApiPaths.UPLOAD_MULTI)
                                         .authenticated()
-                                        .requestMatchers("/api/v1/files/**")
-                                        .hasAnyRole("ADMIN", "EDITOR")
+                                        .requestMatchers(ApiPaths.FILES + ApiPaths.ANY)
+                                        .hasAnyRole(StaffRoles.ADMIN, StaffRoles.EDITOR)
                                         .requestMatchers(
                                                 HttpMethod.POST,
-                                                "/api/v1/auth/login",
-                                                "/api/v1/auth/refresh",
-                                                "/api/v1/auth/logout",
-                                                "/api/v1/comments/all",
-                                                "/api/v1/movies/all",
-                                                "/api/v1/movies/home",
-                                                "/api/v1/categories/all",
-                                                "/api/v1/movie-types/all",
-                                                "/api/v1/groups/all")
+                                                ApiPaths.AUTH + ApiPaths.LOGIN,
+                                                ApiPaths.AUTH + ApiPaths.REFRESH,
+                                                ApiPaths.AUTH + ApiPaths.LOGOUT,
+                                                ApiPaths.COMMENTS_ALL,
+                                                ApiPaths.MOVIES_ALL,
+                                                ApiPaths.MOVIES_HOME,
+                                                ApiPaths.CATEGORIES_ALL,
+                                                ApiPaths.MOVIE_TYPES_ALL,
+                                                ApiPaths.GROUPS_ALL)
                                         .permitAll()
                                         .requestMatchers(HttpMethod.GET, publicReads)
                                         .permitAll()
                                         .requestMatchers(HttpMethod.HEAD, publicReads)
                                         .permitAll()
                                         .requestMatchers(
-                                                "/api/v1/admin/users/**",
-                                                "/api/v1/admin/roles/**",
-                                                "/api/v1/admin/providers/**")
-                                        .hasRole("ADMIN")
+                                                ApiPaths.ADMIN_USERS + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_ROLES + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_PROVIDERS + ApiPaths.ANY)
+                                        .hasRole(StaffRoles.ADMIN)
                                         .requestMatchers(
-                                                "/api/v1/admin/movies/**",
-                                                "/api/v1/admin/comments/**",
-                                                "/api/v1/admin/categories/**",
-                                                "/api/v1/admin/movie-types/**",
-                                                "/api/v1/admin/groups/**",
-                                                "/api/v1/admin/videos/**")
-                                        .hasAnyRole("ADMIN", "EDITOR")
-                                        .requestMatchers("/api/v1/admin/**")
+                                                ApiPaths.ADMIN_MOVIES + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_COMMENTS + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_CATEGORIES + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_MOVIE_TYPES + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_GROUPS + ApiPaths.ANY,
+                                                ApiPaths.ADMIN_VIDEOS + ApiPaths.ANY)
+                                        .hasAnyRole(StaffRoles.ADMIN, StaffRoles.EDITOR)
+                                        .requestMatchers(ApiPaths.ADMIN + ApiPaths.ANY)
                                         .denyAll()
-                                        .requestMatchers("/api/v1/users/**", "/api/v1/comments/**")
+                                        .requestMatchers(ApiPaths.USERS + ApiPaths.ANY, ApiPaths.COMMENTS + ApiPaths.ANY)
                                         .authenticated()
                                         .anyRequest()
                                         .denyAll())

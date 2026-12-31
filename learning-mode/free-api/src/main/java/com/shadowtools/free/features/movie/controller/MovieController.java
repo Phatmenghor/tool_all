@@ -8,6 +8,7 @@ import com.shadowtools.free.features.movie.service.MovieDiscoveryService;
 import com.shadowtools.free.features.sandbox.controller.ResourceController;
 import com.shadowtools.free.features.sandbox.service.ResourceRelationService;
 import com.shadowtools.free.features.sandbox.service.SandboxResourceService;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Routes of the movie/movies resource. */
 @RestController
-@RequestMapping("/api/v1/movie/movies")
+@RequestMapping(ApiPaths.MOVIE_MOVIES)
 public class MovieController extends ResourceController {
     private static final String RESOURCE = "movie/movies";
     private final ResourceRelationService relationsService;

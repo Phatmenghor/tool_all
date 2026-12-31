@@ -6,6 +6,8 @@ import com.shadowtools.free.features.auth.repository.ApiKeyRepository;
 import com.shadowtools.free.features.quotas.models.Policy;
 import com.shadowtools.free.features.quotas.repository.PolicyRepository;
 import com.shadowtools.free.shared.component.DigestHasher;
+import com.shadowtools.free.shared.constant.ApiPaths;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import com.shadowtools.free.shared.constant.TimeConstants;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -23,9 +25,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @RequiredArgsConstructor
 public class RateLimitInterceptor implements WebMvcConfigurer, HandlerInterceptor {
 
-    private static final long MINUTE = 60_000L;
-
-    private final PolicyRepository policies;
+        private final PolicyRepository policies;
     private final ApiKeyRepository keys;
     private final RateLimiter limiter;
     private final TransactionTemplate tx;
@@ -33,7 +33,7 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(this).addPathPatterns("/api/v1/**", "/internal/settings");
+        registry.addInterceptor(this).addPathPatterns(ApiPaths.API_V1_ALL, ApiPaths.INTERNAL_SETTINGS);
     }
 
     @Override
@@ -43,12 +43,12 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
             return true;
         }
 
-        response.setHeader("Cache-Control", "no-store");
-        response.setHeader("X-Content-Type-Options", "nosniff");
+        response.setHeader(HeaderNames.CACHE_CONTROL, HeaderNames.NO_STORE);
+        response.setHeader(HeaderNames.CONTENT_TYPE_OPTIONS, HeaderNames.NOSNIFF);
 
         // The policy row is locked while counting, so concurrent requests cannot slip past a limit
         Integer remaining = tx.execute(status -> count(request));
-        response.setHeader("X-RateLimit-Remaining", String.valueOf(remaining));
+        response.setHeader(HeaderNames.RATE_LIMIT_REMAINING, String.valueOf(remaining));
 
         return true;
     }
@@ -62,12 +62,12 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
         String address = "ip" + DigestHasher.hash(request.getRemoteAddr());
 
         // The settings route is for the service bridge: only its route budget counts
-        if ("/internal/settings".equals(pattern)) {
+        if (ApiPaths.INTERNAL_SETTINGS.equals(pattern)) {
             return limiter.consumeRoute(route, address);
         }
 
         // A live key counts under its own scope and its owner's; everyone else counts by address
-        String secret = request.getHeader("X-API-Key");
+        String secret = request.getHeader(HeaderNames.API_KEY);
         ApiKey key = secret == null
                 ? null
                 : keys.findByDigestAndStateAndExpiresGreaterThan(DigestHasher.hash(secret), ApiKeyState.ACTIVE, clock.millis()).orElse(null);
@@ -78,16 +78,16 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
         // An owner may use up to twice a key's limit across all of their keys
         if (key != null) {
             String owner = "owner" + DigestHasher.hash(key.getOwnerId());
-            limiter.consume(owner, MINUTE, perMinute * 2);
+            limiter.consume(owner, TimeConstants.MINUTE, perMinute * 2);
             limiter.consume(owner, TimeConstants.DAY, perDay * 2);
         }
 
         // Video playback has its own, smaller allowance
         if (request.getRequestURI().matches(".*/(video|stream|trailer)")) {
-            limiter.consume("media" + scope, MINUTE, policy.getVideoMinute());
+            limiter.consume("media" + scope, TimeConstants.MINUTE, policy.getVideoMinute());
         }
         limiter.consume(scope, TimeConstants.DAY, perDay);
 
-        return Math.min(limiter.consume(scope, MINUTE, perMinute), limiter.consumeRoute(route, scope));
+        return Math.min(limiter.consume(scope, TimeConstants.MINUTE, perMinute), limiter.consumeRoute(route, scope));
     }
 }

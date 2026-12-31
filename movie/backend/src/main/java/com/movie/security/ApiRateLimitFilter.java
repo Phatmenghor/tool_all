@@ -3,6 +3,7 @@ package com.movie.security;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.exception.ApiException;
 import com.movie.exception.Errors;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -30,7 +31,7 @@ public class ApiRateLimitFilter extends OncePerRequestFilter {
             HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         var path = ServletRequestPathUtils.parseAndCache(request).pathWithinApplication();
-        if (path.value().equals("/api") || path.value().startsWith("/api/")) {
+        if (ApiPaths.isApi(path.value())) {
             try {
                 limits.checkClient(request, path);
             } catch (ApiException failure) {

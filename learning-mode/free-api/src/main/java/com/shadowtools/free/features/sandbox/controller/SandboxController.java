@@ -8,6 +8,7 @@ import com.shadowtools.free.features.auth.dto.response.ApiKeyUsageResponse;
 import com.shadowtools.free.features.sandbox.dto.request.RestoreRecordRequest;
 import com.shadowtools.free.features.sandbox.dto.response.SandboxExportResponse;
 import com.shadowtools.free.features.sandbox.service.SandboxService;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -21,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** The caller's own sandbox: show, usage, statistics, reset, extend, restore and export. */
 @RestController
-@RequestMapping("/api/v1/sandbox")
+@RequestMapping(ApiPaths.SANDBOX)
 @RequiredArgsConstructor
 public class SandboxController {
 

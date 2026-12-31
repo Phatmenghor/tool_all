@@ -11,6 +11,7 @@ import com.shadowtools.free.features.auth.models.ApiKeyState;
 import com.shadowtools.free.features.auth.service.ApiKeyService;
 import com.shadowtools.free.shared.component.AccountBridge;
 import com.shadowtools.free.shared.component.ListResponder;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -30,7 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Personal API key management; every route needs the signed-in owner's account. */
 @RestController
-@RequestMapping("/api/v1/api-keys")
+@RequestMapping(ApiPaths.API_KEYS)
 @RequiredArgsConstructor
 public class ApiKeyController {
 

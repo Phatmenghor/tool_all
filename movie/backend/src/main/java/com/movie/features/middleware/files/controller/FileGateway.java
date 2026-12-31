@@ -6,6 +6,7 @@ import com.movie.features.middleware.files.dto.response.AssetResponse;
 import com.movie.features.middleware.files.dto.response.UploadResponse;
 import com.movie.features.middleware.files.service.FileService;
 import com.movie.shared.dto.ApiResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,24 +24,24 @@ import java.util.UUID;
 
 /** Authenticated gateway to Resource Storage; the project key stays on the server. */
 @RestController
-@RequestMapping("/api/v1/files")
+@RequestMapping(ApiPaths.FILES)
 @RequiredArgsConstructor
 public class FileGateway {
     private final FileService files;
 
-    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = ApiPaths.UPLOAD, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> upload(@ModelAttribute FileUploadRequest request) {
         return files.upload(request);
     }
 
-    @PostMapping(value = "/upload/multi", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = ApiPaths.UPLOAD_MULTI, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> uploadMulti(@ModelAttribute FileMultiUploadRequest request) {
         return files.uploadMulti(request);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ApiPaths.ID)
     public ApiResponse<AssetResponse> delete(@PathVariable UUID id) {
         return files.delete(id);
     }

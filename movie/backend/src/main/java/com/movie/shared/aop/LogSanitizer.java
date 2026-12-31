@@ -1,13 +1,13 @@
 package com.movie.shared.aop;
 
 import com.movie.config.LoggingProperties;
+import com.movie.shared.constant.Patterns;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Arrays;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -16,11 +16,6 @@ import java.util.stream.Collectors;
  */
 @Component
 public class LogSanitizer {
-    private static final Pattern SECRET_PAIR =
-            Pattern.compile(
-                    "(?i)(\"?[a-z_]*(?:password|passwd|secret|token|key|authorization|cookie|otp|session)[a-z_]*\"?"
-                        + "\\s*[:=]\\s*)(\"[^\"]*\"|[^,;&}\\s]+)");
-    private static final Pattern BEARER = Pattern.compile("(?i)(bearer\\s+)[A-Za-z0-9._~+/=-]+");
     private static final String TRUNCATED_SUFFIX = "...(truncated)";
 
     private final int maxLength;
@@ -36,11 +31,11 @@ public class LogSanitizer {
     public String clean(String text) {
         if (text == null) return null;
         String masked =
-                SECRET_PAIR
+                Patterns.SECRET_PAIR
                         .matcher(text)
                         .replaceAll(match -> match.group(1) + quoted(match.group(2)));
         masked =
-                BEARER.matcher(masked)
+                Patterns.BEARER_TOKEN.matcher(masked)
                         .replaceAll(
                                 match ->
                                         Matcher.quoteReplacement(

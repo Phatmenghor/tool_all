@@ -1,5 +1,8 @@
 package com.movie.shared.component;
 
+import com.movie.shared.constant.ApiPaths;
+import com.movie.shared.constant.HttpValues;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,8 +30,8 @@ public class ApiCacheControlFilter extends OncePerRequestFilter {
             HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         String path = request.getRequestURI().substring(request.getContextPath().length());
-        if (path.equals("/api") || path.startsWith("/api/") || path.equals("/error")) {
-            response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        if (ApiPaths.isApi(path) || path.equals(ApiPaths.ERROR)) {
+            response.setHeader(HttpHeaders.CACHE_CONTROL, HttpValues.NO_STORE);
         }
         chain.doFilter(request, response);
     }

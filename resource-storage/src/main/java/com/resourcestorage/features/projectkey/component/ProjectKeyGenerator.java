@@ -1,6 +1,8 @@
 package com.resourcestorage.features.projectkey.component;
 
 import com.resourcestorage.shared.constant.FileNames;
+import com.resourcestorage.shared.constant.Limits;
+import com.resourcestorage.shared.constant.Patterns;
 
 import org.springframework.stereotype.Component;
 
@@ -11,10 +13,6 @@ import java.util.Locale;
 
 @Component
 public class ProjectKeyGenerator {
-    private static final int MAX_CODE_LENGTH = 32;
-    private static final int KEY_BYTES = 32;
-    private static final int MIN_KEY_LENGTH = 32;
-    private static final int MAX_KEY_LENGTH = 256;
     private static final String KEY_PREFIX = "sm_pk_";
 
     private final SecureRandom random = new SecureRandom();
@@ -23,10 +21,10 @@ public class ProjectKeyGenerator {
     public String generateCode(String name) {
         String code =
                 Normalizer.normalize(name, Normalizer.Form.NFKD)
-                        .replaceAll("\\p{M}+", "")
+                        .replaceAll(Patterns.COMBINING_MARKS, "")
                         .toLowerCase(Locale.ROOT)
-                        .replaceAll("[^a-z0-9]+", "-")
-                        .replaceAll("^-|-$", "");
+                        .replaceAll(Patterns.NON_ALPHANUMERIC_RUN, "-")
+                        .replaceAll(Patterns.EDGE_DASH, "");
 
         if (code.isEmpty()) {
             return "project";
@@ -34,8 +32,8 @@ public class ProjectKeyGenerator {
         if (code.charAt(0) < 'a' || code.charAt(0) > 'z') {
             code = "p-" + code;
         }
-        if (code.length() > MAX_CODE_LENGTH) {
-            code = code.substring(0, MAX_CODE_LENGTH).replaceFirst("-$", "");
+        if (code.length() > Limits.PROJECT_CODE_MAX) {
+            code = code.substring(0, Limits.PROJECT_CODE_MAX).replaceFirst(Patterns.TRAILING_DASH, "");
         }
         if (FileNames.reservedProjectCode(code)) {
             code = "p-" + code;
@@ -45,7 +43,7 @@ public class ProjectKeyGenerator {
 
     /** A new random secret key (256 bits, URL-safe). */
     public String generate() {
-        byte[] bytes = new byte[KEY_BYTES];
+        byte[] bytes = new byte[Limits.PROJECT_KEY_BYTES];
         random.nextBytes(bytes);
         return KEY_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
@@ -53,8 +51,8 @@ public class ProjectKeyGenerator {
     /** Cheap length check before any database lookup. */
     public boolean isValidLength(String key) {
         return key != null
-                && key.length() >= MIN_KEY_LENGTH
-                && key.length() <= MAX_KEY_LENGTH
-                && key.codePointCount(0, key.length()) <= 255;
+                && key.length() >= Limits.PROJECT_KEY_MIN
+                && key.length() <= Limits.PROJECT_KEY_MAX
+                && key.codePointCount(0, key.length()) <= Limits.PROJECT_KEY_COLUMN_MAX;
     }
 }

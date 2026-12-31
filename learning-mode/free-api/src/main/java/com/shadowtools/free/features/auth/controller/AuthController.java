@@ -11,6 +11,7 @@ import com.shadowtools.free.features.auth.dto.request.ResetPasswordRequest;
 import com.shadowtools.free.features.auth.dto.response.PasswordResetResponse;
 import com.shadowtools.free.features.auth.dto.response.TokenResponse;
 import com.shadowtools.free.features.auth.service.AccountService;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -26,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Practice sign-in for the users inside a sandbox; every route needs the sandbox's API key. */
 @RestController
-@RequestMapping("/api/v1/auth")
+@RequestMapping(ApiPaths.AUTH)
 @RequiredArgsConstructor
 public class AuthController {
 

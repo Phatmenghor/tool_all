@@ -1,6 +1,9 @@
 package com.movie.shared.component;
 
 import com.movie.shared.aop.LogSanitizer;
+import com.movie.shared.constant.ApiPaths;
+import com.movie.shared.constant.HeaderNames;
+import com.movie.shared.constant.Limits;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -24,26 +27,21 @@ import java.util.concurrent.TimeUnit;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RequestIdFilter extends OncePerRequestFilter {
-    /** Response header carrying the trace id. */
-    public static final String HEADER = "X-Request-Id";
-
     /** Log context key used by the log pattern. */
     public static final String MDC_KEY = "traceId";
 
-    private static final int TRACE_ID_LENGTH = 8;
-
-    @Override
+        @Override
     protected void doFilterInternal(
             HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        String traceId = UUID.randomUUID().toString().substring(0, TRACE_ID_LENGTH);
+        String traceId = UUID.randomUUID().toString().substring(0, Limits.TRACE_ID_LENGTH);
         MDC.put(MDC_KEY, traceId);
-        response.setHeader(HEADER, traceId);
+        response.setHeader(HeaderNames.REQUEST_ID, traceId);
         long started = System.nanoTime();
         try {
             chain.doFilter(request, response);
         } finally {
-            if (request.getRequestURI().startsWith(request.getContextPath() + "/api/")) {
+            if (request.getRequestURI().startsWith(request.getContextPath() + ApiPaths.API_PREFIX)) {
                 log.info(
                         "API {} {} status={} durationMs={}",
                         request.getMethod(),

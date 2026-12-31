@@ -19,6 +19,7 @@ import com.movie.shared.dto.PageFilter;
 import com.movie.shared.dto.PaginationResponse;
 import com.movie.shared.mapper.PaginationMapper;
 import com.movie.shared.pagination.PaginationUtils;
+import com.movie.shared.constant.StaffRoles;
 
 import java.util.UUID;
 
@@ -71,7 +72,7 @@ public class CommentServiceImpl implements CommentService {
     public CommentResponse update(UUID id, CommentUpdateRequest request, Security.Principal actor) {
         var comment = requireComment(id);
         var user = user(actor);
-        if (!isOwner(comment, user) && !"ADMIN".equals(user.getRole())) {
+        if (!isOwner(comment, user) && !StaffRoles.ADMIN.equals(user.getRole())) {
             throw ApiException.forbidden("Only the author or an administrator can edit this comment");
         }
         comment.setContent(request.getContent());
@@ -84,7 +85,7 @@ public class CommentServiceImpl implements CommentService {
     public CommentResponse delete(UUID id, Security.Principal actor) {
         var comment = requireComment(id);
         var user = user(actor);
-        if (!isOwner(comment, user) && !"ADMIN".equals(user.getRole()) && !"EDITOR".equals(user.getRole())) {
+        if (!isOwner(comment, user) && !StaffRoles.ADMIN.equals(user.getRole()) && !StaffRoles.EDITOR.equals(user.getRole())) {
             throw ApiException.forbidden("Only the author or a moderator can delete this comment");
         }
         return softDelete(comment);

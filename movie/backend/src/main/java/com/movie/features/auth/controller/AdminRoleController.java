@@ -7,6 +7,7 @@ import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.security.Security;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/admin/roles")
+@RequestMapping(ApiPaths.ADMIN_ROLES)
 @RequiredArgsConstructor
 public class AdminRoleController {
     private final RoleAdministrationService service;
@@ -30,12 +31,12 @@ public class AdminRoleController {
         return ApiResponse.success("Roles retrieved successfully", service.roles());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ApiPaths.ID)
     public ApiResponse<RoleResponse> getRole(@PathVariable UUID id) {
         return ApiResponse.success("Role retrieved successfully", service.getRole(id));
     }
 
-    @PostMapping("/all")
+    @PostMapping(ApiPaths.ALL)
     public ApiResponse<PaginationResponse<RoleResponse>> search(
             @Valid @RequestBody RoleFilterRequest filter) {
         return ApiResponse.success("Roles retrieved successfully", service.searchRoles(filter));
@@ -49,7 +50,7 @@ public class AdminRoleController {
         return ApiResponse.success("Role created successfully", service.createRole(body, actor));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ApiPaths.ID)
     public ApiResponse<RoleResponse> update(
             @PathVariable UUID id,
             @Valid @RequestBody RoleRequest body,
@@ -58,7 +59,7 @@ public class AdminRoleController {
                 "Role updated successfully", service.updateRole(id, body, actor));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ApiPaths.ID)
     public ApiResponse<RoleResponse> delete(
             @PathVariable UUID id, @AuthenticationPrincipal Security.Principal actor) {
         return ApiResponse.success("Role deleted successfully", service.deleteRole(id, actor));

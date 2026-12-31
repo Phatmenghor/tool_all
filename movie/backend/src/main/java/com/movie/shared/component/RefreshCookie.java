@@ -2,6 +2,7 @@ package com.movie.shared.component;
 
 import com.movie.features.auth.dto.response.IssuedSession;
 import com.movie.shared.constant.AuthHttp;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -28,7 +29,7 @@ public class RefreshCookie {
 
     private ResponseCookie make(HttpServletRequest request, String value, Duration age) {
         return ResponseCookie.from(AuthHttp.REFRESH_COOKIE, value)
-                .path("/api/v1/auth")
+                .path(ApiPaths.AUTH)
                 .httpOnly(true)
                 .secure(policy.secureCookie(request))
                 .sameSite("Strict")

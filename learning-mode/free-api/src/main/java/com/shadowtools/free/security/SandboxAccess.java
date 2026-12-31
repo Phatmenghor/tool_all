@@ -6,6 +6,7 @@ import com.shadowtools.free.features.quotas.models.Policy;
 import com.shadowtools.free.features.quotas.repository.PolicyRepository;
 import com.shadowtools.free.features.quotas.component.RequestStatsFilter;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -35,7 +36,7 @@ public class SandboxAccess {
             String resource) {
         require(policy.isEnabled(module), 503, "MODULE_DISABLED");
         boolean publicRead = request.getMethod().equals("GET") && GUEST_READABLE.contains(resource);
-        long box = keys.authenticate(request.getHeader("X-API-Key"), publicRead);
+        long box = keys.authenticate(request.getHeader(HeaderNames.API_KEY), publicRead);
         request.setAttribute(RequestStatsFilter.BOX_ATTRIBUTE, box);
         String header = request.getHeader("Authorization");
         if (header != null && !module.equals("auth")) {

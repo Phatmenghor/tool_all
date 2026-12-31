@@ -3,6 +3,7 @@ package com.shadowtools.free.features.media.controller;
 import com.shadowtools.free.features.media.dto.request.RandomMediaQuery;
 import com.shadowtools.free.features.media.models.RandomMediaKind;
 import com.shadowtools.free.features.media.service.RandomMediaService;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Random sample pictures and video, open to guests. */
 @RestController
-@RequestMapping("/api/v1/random")
+@RequestMapping(ApiPaths.RANDOM)
 @RequiredArgsConstructor
 public class RandomMediaController {
 

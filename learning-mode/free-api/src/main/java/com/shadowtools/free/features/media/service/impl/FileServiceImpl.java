@@ -108,7 +108,7 @@ public class FileServiceImpl implements FileService {
         Upload upload = new Upload();
         upload.setBoxId(box);
         upload.setId(id);
-        upload.setContentType("image/png");
+        upload.setContentType(MediaType.IMAGE_PNG_VALUE);
         upload.setSizeBytes(bytes.length);
         upload.setMediaUrl(url);
         try {

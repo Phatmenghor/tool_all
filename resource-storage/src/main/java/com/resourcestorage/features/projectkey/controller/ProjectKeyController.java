@@ -6,6 +6,7 @@ import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateReque
 import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
 import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
+import com.resourcestorage.shared.constant.ApiPaths;
 import com.resourcestorage.shared.dto.ApiResponse;
 import com.resourcestorage.shared.dto.PaginationResponse;
 
@@ -33,7 +34,7 @@ import java.util.UUID;
 /** Operator API for project credentials (needs the admin login). */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/admin/media/projects")
+@RequestMapping(ApiPaths.ADMIN_PROJECTS)
 @SecurityRequirement(name = "adminLogin")
 public class ProjectKeyController {
 

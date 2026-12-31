@@ -11,6 +11,7 @@ import com.shadowtools.free.features.quotas.repository.PolicyRepository;
 import com.shadowtools.free.features.sandbox.component.SandboxGate;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import com.shadowtools.free.shared.component.SecretGenerator;
+import com.shadowtools.free.shared.constant.MediaConstants;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -64,6 +65,6 @@ public class RandomMediaServiceImpl implements RandomMediaService {
             require(sandbox.visible(box, "movie/movies").containsKey(movieId), 404, "NOT_FOUND");
         }
 
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType("video/webm")).body(new ClassPathResource("sunrise.webm"));
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(MediaConstants.VIDEO_WEBM)).body(new ClassPathResource(MediaConstants.SAMPLE_VIDEO));
     }
 }

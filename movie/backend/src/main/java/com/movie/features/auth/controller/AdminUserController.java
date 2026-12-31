@@ -9,6 +9,7 @@ import com.movie.features.auth.service.AdministrationService;
 import com.movie.security.Security;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -22,18 +23,18 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/admin/users")
+@RequestMapping(ApiPaths.ADMIN_USERS)
 @RequiredArgsConstructor
 public class AdminUserController {
     private final AdministrationService service;
 
-    @PostMapping("/all")
+    @PostMapping(ApiPaths.ALL)
     public ApiResponse<PaginationResponse<UserResponse>> search(
             @Valid @RequestBody UserFilterRequest filter) {
         return ApiResponse.success("Users retrieved successfully", service.searchUsers(filter));
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ApiPaths.ID)
     public ApiResponse<UserResponse> get(@PathVariable UUID id) {
         return ApiResponse.success("User retrieved successfully", service.getUser(id));
     }
@@ -46,7 +47,7 @@ public class AdminUserController {
         return ApiResponse.success("User created successfully", service.createUser(body, actor));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ApiPaths.ID)
     public ApiResponse<UserResponse> update(
             @PathVariable UUID id,
             @Valid @RequestBody UserUpdate body,
@@ -55,13 +56,13 @@ public class AdminUserController {
                 "User updated successfully", service.updateUser(id, body, actor));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ApiPaths.ID)
     public ApiResponse<UserResponse> delete(
             @PathVariable UUID id, @AuthenticationPrincipal Security.Principal actor) {
         return ApiResponse.success("User deleted successfully", service.deleteUser(id, actor));
     }
 
-    @PostMapping("/{id}/reset-password")
+    @PostMapping(ApiPaths.RESET_PASSWORD)
     public ResponseEntity<ApiResponse<PasswordResetResponse>> resetPassword(
             @PathVariable UUID id, @AuthenticationPrincipal Security.Principal actor) {
         return ResponseEntity.ok()

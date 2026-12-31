@@ -3,6 +3,7 @@ package com.shadowtools.free.features.media.controller;
 import com.shadowtools.free.features.media.dto.response.FileResponse;
 import com.shadowtools.free.features.media.service.FileService;
 import com.shadowtools.free.shared.component.ListResponder;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
@@ -20,7 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 /** Image upload, listing, download and delete inside the caller's own sandbox. */
 @RestController
-@RequestMapping("/api/v1/files")
+@RequestMapping(ApiPaths.FILES)
 @RequiredArgsConstructor
 public class FileController {
 

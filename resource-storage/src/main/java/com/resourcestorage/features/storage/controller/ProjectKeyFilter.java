@@ -1,6 +1,7 @@
 package com.resourcestorage.features.storage.controller;
 
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
+import com.resourcestorage.shared.constant.ApiPaths;
 import com.resourcestorage.shared.constant.StorageHeaders;
 
 import jakarta.servlet.FilterChain;
@@ -57,8 +58,8 @@ public final class ProjectKeyFilter extends OncePerRequestFilter {
     private static RequestMatcher protectedRoutes() {
         var paths = PathPatternRequestMatcher.withDefaults();
         return new OrRequestMatcher(
-                paths.matcher(HttpMethod.POST, StorageController.UPLOAD_PATH),
-                paths.matcher(HttpMethod.POST, StorageController.MULTI_UPLOAD_PATH),
-                paths.matcher(HttpMethod.DELETE, StorageController.DELETE_PATH));
+                paths.matcher(HttpMethod.POST, ApiPaths.UPLOAD),
+                paths.matcher(HttpMethod.POST, ApiPaths.MULTI_UPLOAD),
+                paths.matcher(HttpMethod.DELETE, ApiPaths.DELETE));
     }
 }

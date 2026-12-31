@@ -6,6 +6,7 @@ import com.movie.features.video.dto.response.ProviderResponse;
 import com.movie.features.video.dto.response.ProviderTestResponse;
 import com.movie.features.video.service.VideoProviderService;
 import com.movie.shared.dto.ApiResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -23,7 +24,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/admin/providers")
+@RequestMapping(ApiPaths.ADMIN_PROVIDERS)
 @RequiredArgsConstructor
 public class VideoProviderController {
     private final VideoProviderService service;
@@ -33,24 +34,24 @@ public class VideoProviderController {
         return ApiResponse.success("Providers retrieved successfully", service.providers());
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ApiPaths.ID)
     public ApiResponse<ProviderResponse> getProvider(@PathVariable UUID id) {
         return ApiResponse.success("Provider retrieved successfully", service.getProvider(id));
     }
 
-    @GetMapping("/health")
+    @GetMapping(ApiPaths.HEALTH)
     public ApiResponse<List<ProviderHealthResponse>> health() {
         return ApiResponse.success("Provider health retrieved successfully", service.health());
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ApiPaths.ID)
     public ApiResponse<ProviderResponse> updateProvider(
             @PathVariable UUID id, @Valid @RequestBody ProviderUpdate update) {
         return ApiResponse.success(
                 "Provider updated successfully", service.updateProvider(id, update));
     }
 
-    @PostMapping("/{id}/test")
+    @PostMapping(ApiPaths.PROVIDER_TEST)
     public ApiResponse<ProviderTestResponse> testProvider(@PathVariable UUID id) {
         return ApiResponse.success("Provider test completed", service.testProvider(id));
     }

@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
+import com.resourcestorage.shared.constant.ErrorMessages;
+import com.resourcestorage.shared.constant.StorageHeaders;
 import com.resourcestorage.shared.dto.ApiResponse;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -154,7 +156,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             WebRequest request)
             throws IOException {
         response.setStatus(status.value());
-        response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        response.setHeader(HttpHeaders.CACHE_CONTROL, StorageHeaders.NO_STORE);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         mapper.writeValue(response.getOutputStream(), failure(status, request));
     }
@@ -201,23 +203,23 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                                             fields.putIfAbsent(name, violation.getMessage());
                                     });
             case MethodArgumentTypeMismatchException invalid ->
-                    fields.put(invalid.getName(), "Invalid value");
+                    fields.put(invalid.getName(), ErrorMessages.INVALID_VALUE);
             case HttpMessageNotReadableException invalid -> {
                 if (invalid.getCause() instanceof MismatchedInputException mismatch) {
                     String path = jsonPath(mismatch);
-                    if (!path.isEmpty()) fields.put(path, "Invalid value");
+                    if (!path.isEmpty()) fields.put(path, ErrorMessages.INVALID_VALUE);
                 }
             }
             case MissingServletRequestParameterException missing ->
-                    fields.put(missing.getParameterName(), "Required");
+                    fields.put(missing.getParameterName(), ErrorMessages.REQUIRED);
             case MissingRequestHeaderException missing ->
-                    fields.put(missing.getHeaderName(), "Required");
+                    fields.put(missing.getHeaderName(), ErrorMessages.REQUIRED);
             case MissingRequestCookieException missing ->
-                    fields.put(missing.getCookieName(), "Required");
+                    fields.put(missing.getCookieName(), ErrorMessages.REQUIRED);
             case MissingPathVariableException missing ->
-                    fields.put(missing.getVariableName(), "Required");
+                    fields.put(missing.getVariableName(), ErrorMessages.REQUIRED);
             case MissingServletRequestPartException missing ->
-                    fields.put(missing.getRequestPartName(), "Required");
+                    fields.put(missing.getRequestPartName(), ErrorMessages.REQUIRED);
             default -> {}
         }
         return fields;
@@ -242,8 +244,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             Map<String, String> fields, String name, MessageSourceResolvable error) {
         String message =
                 error instanceof FieldError field && field.isBindingFailure()
-                        ? "Invalid value"
-                        : Objects.toString(error.getDefaultMessage(), "Invalid value");
+                        ? ErrorMessages.INVALID_VALUE
+                        : Objects.toString(error.getDefaultMessage(), ErrorMessages.INVALID_VALUE);
         fields.putIfAbsent(name, message);
     }
 }

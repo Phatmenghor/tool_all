@@ -13,6 +13,7 @@ import com.resourcestorage.features.projectkey.service.ProjectKeyService;
 import com.resourcestorage.features.projectkey.specification.ProjectKeySpecification;
 import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.features.storage.service.StorageService;
+import com.resourcestorage.shared.constant.ErrorMessages;
 import com.resourcestorage.shared.dto.PaginationResponse;
 import com.resourcestorage.shared.mapper.PaginationMapper;
 import com.resourcestorage.shared.pagination.PaginationUtils;
@@ -29,7 +30,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ProjectKeyServiceImpl implements ProjectKeyService {
 
-    private static final String NOT_FOUND = "Media project not found";
 
     private final ProjectKeyRepository projects;
     private final ProjectKeyMapper mapper;
@@ -78,7 +78,7 @@ public class ProjectKeyServiceImpl implements ProjectKeyService {
         var project =
                 projects.findForUpdate(id)
                         .filter(found -> !found.getIsDeleted())
-                        .orElseThrow(() -> ApiException.notFound(NOT_FOUND));
+                        .orElseThrow(() -> ApiException.notFound(ErrorMessages.PROJECT_NOT_FOUND));
 
         // Rotating the key invalidates the old one at once
         if (Boolean.TRUE.equals(request.getRegenerateKey())) {
@@ -112,6 +112,6 @@ public class ProjectKeyServiceImpl implements ProjectKeyService {
     private ProjectKeyEntity findActive(UUID id) {
         return projects.findById(id)
                 .filter(found -> !found.getIsDeleted())
-                .orElseThrow(() -> ApiException.notFound(NOT_FOUND));
+                .orElseThrow(() -> ApiException.notFound(ErrorMessages.PROJECT_NOT_FOUND));
     }
 }

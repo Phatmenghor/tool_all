@@ -9,6 +9,7 @@ import com.shadowtools.free.features.auth.models.Credential;
 import com.shadowtools.free.features.auth.repository.CredentialRepository;
 import com.shadowtools.free.features.auth.service.AuthenticationService;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,8 +48,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Transactional(readOnly = true)
     public ObjectNode current(long box, String header, ResourceRepository api) {
         // The header must carry a bearer token that belongs to this sandbox
-        require(header != null && header.startsWith("Bearer "), 401, "TOKEN_REQUIRED");
-        long id = tokens.resolve(box, header.substring(7), "access");
+        require(header != null && header.startsWith(HeaderNames.BEARER_PREFIX), 401, "TOKEN_REQUIRED");
+        long id = tokens.resolve(box, header.substring(HeaderNames.BEARER_PREFIX.length()), "access");
 
         // The user and the user's role must both still be active
         ObjectNode user = api.visible(box, "users").get(id);

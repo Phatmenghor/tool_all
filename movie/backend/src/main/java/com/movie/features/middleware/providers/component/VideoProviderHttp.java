@@ -8,6 +8,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.VideoIntegrationProperties;
 import com.movie.exception.ApiException;
+import com.movie.shared.constant.HeaderNames;
+import com.movie.shared.constant.HttpValues;
 
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
@@ -41,9 +43,6 @@ import java.util.concurrent.TimeoutException;
 @Slf4j
 @Component
 public class VideoProviderHttp {
-    private static final String USER_AGENT_HEADER = "User-Agent";
-    private static final String SCHEME_HTTPS = "https";
-    private static final int HTTPS_PORT = 443;
 
     private final ObjectMapper json;
     private final VideoIntegrationProperties.Http settings;
@@ -127,7 +126,7 @@ public class VideoProviderHttp {
         if (checkAddress) validatePublicHost(uri);
         return request(uri)
                 .timeout(Duration.ofMillis(settings.getProbeTimeoutMs()))
-                .header(USER_AGENT_HEADER, settings.getUserAgent())
+                .header(HeaderNames.USER_AGENT, settings.getUserAgent())
                 .GET()
                 .build();
     }
@@ -315,7 +314,7 @@ public class VideoProviderHttp {
             throw remoteFailure();
         }
         if (!uri.getHost().toLowerCase(Locale.ROOT).endsWith(".dailymotion.com")
-                || uri.getPort() != -1 && uri.getPort() != HTTPS_PORT) {
+                || uri.getPort() != -1 && uri.getPort() != HttpValues.HTTPS_PORT) {
             throw remoteFailure();
         }
         if (!VideoUrls.publicHostname(uri.getHost())) throw remoteFailure();
@@ -323,7 +322,7 @@ public class VideoProviderHttp {
     }
 
     private static void validatePublicHost(URI uri) {
-        if (!SCHEME_HTTPS.equals(uri.getScheme()) || !VideoUrls.publicHostname(uri.getHost())) {
+        if (!HttpValues.SCHEME_HTTPS.equals(uri.getScheme()) || !VideoUrls.publicHostname(uri.getHost())) {
             throw ApiException.badRequest("Blocked address");
         }
     }

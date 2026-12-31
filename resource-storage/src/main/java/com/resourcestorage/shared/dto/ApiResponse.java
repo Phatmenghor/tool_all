@@ -1,5 +1,7 @@
 package com.resourcestorage.shared.dto;
 
+import com.resourcestorage.shared.constant.Formats;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import lombok.AllArgsConstructor;
@@ -26,13 +28,13 @@ public class ApiResponse<T> {
     private String message;
     private T data;
 
-    private static final ZoneId ZONE = ZoneId.of("Asia/Phnom_Penh");
+    private static final ZoneId ZONE = ZoneId.of(Formats.TIME_ZONE);
 
     @Builder.Default
     @JsonFormat(
             shape = JsonFormat.Shape.STRING,
-            pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-            timezone = "Asia/Phnom_Penh")
+            pattern = Formats.TIMESTAMP_PATTERN,
+            timezone = Formats.TIME_ZONE)
     private ZonedDateTime timestamp = ZonedDateTime.now(ZONE);
 
     public static <T> ApiResponse<T> success(String message, T data) {

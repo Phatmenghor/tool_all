@@ -14,6 +14,7 @@ import com.movie.features.masterdata.service.MovieTypeService;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.dto.PaginationResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -24,7 +25,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping(ApiPaths.V1)
 @RequiredArgsConstructor
 public class PublicCatalog {
     private final MovieService movies;
@@ -32,37 +33,37 @@ public class PublicCatalog {
     private final MovieTypeService movieTypes;
     private final MovieGroupService groups;
 
-    @PostMapping("/movies/all")
+    @PostMapping(ApiPaths.MOVIES_SEGMENT + ApiPaths.ALL)
     public ApiResponse<PaginationResponse<MovieResponse>> movies(
             @Valid @RequestBody PublicMovieFilter filter) {
         return ApiResponse.success("Movies retrieved successfully", movies.movies(filter));
     }
 
-    @PostMapping("/movies/home")
+    @PostMapping(ApiPaths.MOVIES_SEGMENT + ApiPaths.HOME)
     public ApiResponse<HomeResponse> home(@Valid @RequestBody MovieHomeFilter filter) {
         return ApiResponse.success("Home retrieved successfully", movies.home(filter));
     }
 
-    @GetMapping("/movies/{id}")
+    @GetMapping(ApiPaths.MOVIES_SEGMENT + ApiPaths.ID)
     public ApiResponse<MovieResponse> movie(@PathVariable UUID id) {
         return ApiResponse.success("Movie retrieved successfully", movies.getMovie(id));
     }
 
-    @PostMapping("/categories/all")
+    @PostMapping(ApiPaths.CATEGORIES_SEGMENT + ApiPaths.ALL)
     public ApiResponse<PaginationResponse<CategoryResponse>> categories(
             @Valid @RequestBody PageCriteria filter) {
         return ApiResponse.success(
                 "Categories retrieved successfully", categories.published(filter));
     }
 
-    @PostMapping("/movie-types/all")
+    @PostMapping(ApiPaths.MOVIE_TYPES_SEGMENT + ApiPaths.ALL)
     public ApiResponse<PaginationResponse<MovieTypeResponse>> movieTypes(
             @Valid @RequestBody PageCriteria filter) {
         return ApiResponse.success(
                 "Movie types retrieved successfully", movieTypes.published(filter));
     }
 
-    @PostMapping("/groups/all")
+    @PostMapping(ApiPaths.GROUPS_SEGMENT + ApiPaths.ALL)
     public ApiResponse<PaginationResponse<MovieGroupResponse>> groups(
             @Valid @RequestBody PageCriteria filter) {
         return ApiResponse.success("Groups retrieved successfully", groups.published(filter));

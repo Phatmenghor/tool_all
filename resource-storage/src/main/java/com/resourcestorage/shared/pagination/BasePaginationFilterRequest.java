@@ -1,5 +1,8 @@
 package com.resourcestorage.shared.pagination;
 
+import com.resourcestorage.shared.constant.Limits;
+import com.resourcestorage.shared.constant.Patterns;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
@@ -27,12 +30,12 @@ public class BasePaginationFilterRequest {
 
     @Builder.Default
     @Min(value = 1, message = "Page size must be at least 1")
-    @Max(value = 100, message = "Page size cannot exceed 100")
-    private Integer pageSize = 15;
+    @Max(value = Limits.PAGE_SIZE_MAX, message = "Page size cannot exceed 100")
+    private Integer pageSize = Limits.PAGE_SIZE_DEFAULT;
 
-    @Size(max = 100, message = "Search text is too long")
+    @Size(max = Limits.SEARCH_MAX, message = "Search text is too long")
     private String search;
 
-    @Pattern(regexp = "^(?i)(ACTIVE|INACTIVE)?$", message = "Status must be ACTIVE or INACTIVE")
+    @Pattern(regexp = Patterns.OPTIONAL_PROJECT_STATUS, message = "Status must be ACTIVE or INACTIVE")
     private String status;
 }

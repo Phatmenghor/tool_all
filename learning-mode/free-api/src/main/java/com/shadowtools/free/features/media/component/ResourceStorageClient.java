@@ -3,6 +3,8 @@ package com.shadowtools.free.features.media.component;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.free.config.MediaIntegrationProperties;
 import com.shadowtools.free.exception.ApiException;
+import com.shadowtools.free.shared.constant.ApiPaths;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,9 +19,6 @@ import org.springframework.web.client.RestClientResponseException;
 /** Stores and removes images in Resource Storage; failures map to 502/503. */
 @Component
 public class ResourceStorageClient {
-    static final String KEY_HEADER = "X-Project-Key";
-    static final String UPLOAD_PATH = "/api/v1/media/upload";
-    static final String DELETE_PATH = "/api/v1/media/{uuid}";
     private static final Logger log = LoggerFactory.getLogger(ResourceStorageClient.class);
 
     private final MediaIntegrationProperties props;
@@ -59,8 +58,8 @@ public class ResourceStorageClient {
         try {
             JsonNode reply =
                     http.post()
-                            .uri(UPLOAD_PATH)
-                            .header(KEY_HEADER, props.getKey())
+                            .uri(ApiPaths.STORAGE_UPLOAD)
+                            .header(HeaderNames.PROJECT_KEY, props.getKey())
                             .body(parts)
                             .retrieve()
                             .body(JsonNode.class);
@@ -77,8 +76,8 @@ public class ResourceStorageClient {
         requireConfigured();
         try {
             http.delete()
-                    .uri(DELETE_PATH, uuid(url))
-                    .header(KEY_HEADER, props.getKey())
+                    .uri(ApiPaths.STORAGE_DELETE, uuid(url))
+                    .header(HeaderNames.PROJECT_KEY, props.getKey())
                     .retrieve()
                     .toBodilessEntity();
         } catch (RestClientResponseException e) {

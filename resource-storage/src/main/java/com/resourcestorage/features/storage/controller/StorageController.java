@@ -8,6 +8,7 @@ import com.resourcestorage.features.storage.dto.request.UploadMultiRequest;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.service.StorageService;
+import com.resourcestorage.shared.constant.ApiPaths;
 import com.resourcestorage.shared.dto.ApiResponse;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -37,15 +38,11 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class StorageController {
 
-    static final String UPLOAD_PATH = "/api/v1/media/upload";
-    static final String MULTI_UPLOAD_PATH = UPLOAD_PATH + "/multi";
-    static final String DELETE_PATH = "/api/v1/media/{id}";
-
     private final StorageService media;
     private final ImageDelivery images;
 
     @SecurityRequirement(name = "projectKey")
-    @PostMapping(value = UPLOAD_PATH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = ApiPaths.UPLOAD, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> upload(
             @RequestAttribute(ProjectKeyFilter.PROJECT_CODE_ATTRIBUTE) String project,
@@ -54,7 +51,7 @@ public class StorageController {
     }
 
     @SecurityRequirement(name = "projectKey")
-    @PostMapping(value = MULTI_UPLOAD_PATH, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = ApiPaths.MULTI_UPLOAD, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> uploadMulti(
             @RequestAttribute(ProjectKeyFilter.PROJECT_CODE_ATTRIBUTE) String project,
@@ -64,7 +61,7 @@ public class StorageController {
     }
 
     @SecurityRequirement(name = "projectKey")
-    @DeleteMapping(DELETE_PATH)
+    @DeleteMapping(ApiPaths.DELETE)
     public ApiResponse<AssetResponse> delete(
             @PathVariable UUID id,
             @RequestAttribute(ProjectKeyFilter.PROJECT_CODE_ATTRIBUTE) String project) {
@@ -72,14 +69,14 @@ public class StorageController {
     }
 
     /** Public, cached image file (no key needed). */
-    @GetMapping("/media/{project}/{month}/{id}")
+    @GetMapping(ApiPaths.MEDIA_FILE)
     public ResponseEntity<Resource> getImage(
             @PathVariable String project,
             @PathVariable String month,
             @PathVariable UUID id,
             @Valid @ModelAttribute ImageQueryRequest query,
             WebRequest request) {
-        String path = "/media/" + project + "/" + month + "/" + id;
+        String path = ApiPaths.MEDIA_FILES + "/" + project + "/" + month + "/" + id;
 
         return images.deliver(new ImageReadRequest(path, query.requestedSize()), request);
     }

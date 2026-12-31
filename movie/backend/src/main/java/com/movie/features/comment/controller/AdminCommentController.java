@@ -5,6 +5,7 @@ import com.movie.features.comment.dto.response.CommentResponse;
 import com.movie.features.comment.service.CommentService;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -21,23 +22,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/admin/comments")
+@RequestMapping(ApiPaths.ADMIN_COMMENTS)
 @RequiredArgsConstructor
 public class AdminCommentController {
     private final CommentService service;
 
-    @PostMapping("/all")
+    @PostMapping(ApiPaths.ALL)
     public ApiResponse<PaginationResponse<CommentResponse>> search(
             @Valid @RequestBody CommentFilter filter) {
         return ApiResponse.success("Comments retrieved successfully", service.search(filter));
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(ApiPaths.ID)
     public ApiResponse<CommentResponse> get(@PathVariable UUID id) {
         return ApiResponse.success("Comment retrieved successfully", service.get(id));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ApiPaths.ID)
     public ApiResponse<CommentResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Comment deleted successfully", service.adminDelete(id));
     }

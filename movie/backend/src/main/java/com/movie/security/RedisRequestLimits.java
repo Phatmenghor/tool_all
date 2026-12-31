@@ -3,6 +3,9 @@ package com.movie.security;
 import com.movie.config.RateLimitProperties;
 import com.movie.config.SecurityProperties;
 import com.movie.exception.ApiException;
+import com.movie.shared.constant.ApiPaths;
+import com.movie.shared.constant.CacheKeys;
+import com.movie.shared.constant.HeaderNames;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -26,7 +29,6 @@ import java.util.UUID;
 /** Applies fixed-window client and account budgets using Redis as the sole counter store. */
 @Component
 public class RedisRequestLimits {
-    private static final String PREFIX = "shadowmovies:request-limit:";
     private static final DefaultRedisScript<Long> COUNT =
             new DefaultRedisScript<>(
                     """
@@ -63,7 +65,7 @@ public class RedisRequestLimits {
                 .forEach(
                         (entry, budget) -> {
                             String[] parts = entry.split(" ", 2);
-                            if (parts.length != 2 || !parts[1].startsWith("/api/")) {
+                            if (parts.length != 2 || !parts[1].startsWith(ApiPaths.API_PREFIX)) {
                                 throw new IllegalArgumentException(
                                         "Invalid rate-limit route " + entry);
                             }
@@ -115,7 +117,7 @@ public class RedisRequestLimits {
             retry =
                     redis.execute(
                             COUNT,
-                            List.of(PREFIX + key),
+                            List.of(CacheKeys.REQUEST_LIMIT + key),
                             Integer.toString(budget.getSeconds()),
                             Integer.toString(budget.getRequests()));
         } catch (DataAccessException unavailable) {
@@ -129,7 +131,7 @@ public class RedisRequestLimits {
         // Only configured ingress peers may supply X-Real-IP and must overwrite it.
         String peer = request.getRemoteAddr();
         if (security.getTrustedProxies() != null && security.getTrustedProxies().contains(peer)) {
-            String address = request.getHeader("X-Real-IP");
+            String address = request.getHeader(HeaderNames.REAL_IP);
             if (address != null) {
                 try {
                     return InetAddress.ofLiteral(address).getHostAddress();

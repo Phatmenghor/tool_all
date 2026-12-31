@@ -1,6 +1,7 @@
 package com.shadowtools.free.shared.component;
 
 import com.shadowtools.free.config.WebIntegrationProperties;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import jakarta.servlet.http.HttpServletRequest;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -16,7 +17,7 @@ public class AccountBridge {
     }
 
     public String owner(HttpServletRequest r) {
-        String token = r.getHeader("X-Service-Token"), owner = r.getHeader("X-Account");
+        String token = r.getHeader(HeaderNames.SERVICE_TOKEN), owner = r.getHeader(HeaderNames.ACCOUNT);
         require(
                 bridge.length() >= 32
                         && token != null

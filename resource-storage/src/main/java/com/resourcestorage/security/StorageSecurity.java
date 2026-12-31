@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.resourcestorage.exception.GlobalExceptionHandler;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.features.storage.controller.ProjectKeyFilter;
+import com.resourcestorage.shared.constant.ApiPaths;
 
 import jakarta.servlet.DispatcherType;
 
@@ -57,7 +58,7 @@ class StorageSecurity {
         configuration.setAllowCredentials(true);
 
         var source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
+        source.registerCorsConfiguration(ApiPaths.ALL, configuration);
         return source;
     }
 
@@ -122,19 +123,19 @@ class StorageSecurity {
                         routes ->
                                 routes.dispatcherTypeMatchers(DispatcherType.ERROR)
                                         .permitAll()
-                                        .requestMatchers("/actuator/health", "/error")
+                                        .requestMatchers(ApiPaths.ACTUATOR_HEALTH, ApiPaths.ERROR)
                                         .permitAll()
                                         .requestMatchers(
-                                                "/swagger-ui/**",
-                                                "/swagger-ui.html",
-                                                "/v3/api-docs/**",
-                                                "/api/v1/admin/**")
+                                                ApiPaths.SWAGGER_UI,
+                                                ApiPaths.SWAGGER_UI_HTML,
+                                                ApiPaths.API_DOCS,
+                                                ApiPaths.ADMIN_ALL)
                                         .hasRole("ADMIN")
-                                        .requestMatchers("/api/v1/media/**")
+                                        .requestMatchers(ApiPaths.MEDIA_API_ALL)
                                         .permitAll()
-                                        .requestMatchers(HttpMethod.GET, "/media/**")
+                                        .requestMatchers(HttpMethod.GET, ApiPaths.MEDIA_FILES_ALL)
                                         .permitAll()
-                                        .requestMatchers(HttpMethod.HEAD, "/media/**")
+                                        .requestMatchers(HttpMethod.HEAD, ApiPaths.MEDIA_FILES_ALL)
                                         .permitAll()
                                         .anyRequest()
                                         .denyAll())

@@ -3,6 +3,7 @@ package com.shadowtools.free.features.media.component;
 import static com.shadowtools.free.exception.ApiException.require;
 
 import com.shadowtools.free.exception.ApiException;
+import com.shadowtools.free.shared.constant.LimitConstants;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Set;
@@ -22,8 +23,8 @@ public class ImageNormalizer {
 
     /** The PNG bytes of a valid upload; refuses anything else with 413 or 415. */
     public byte[] toPng(MultipartFile file) {
-        // Refuse files over 5 MB before reading them
-        require(file.getSize() <= 5 * 1024 * 1024, 413, "FILE_TOO_LARGE");
+        // Refuse files over the upload limit before reading them
+        require(file.getSize() <= LimitConstants.MAX_UPLOAD_BYTES, 413, "FILE_TOO_LARGE");
 
         try (ImageInputStream input = ImageIO.createImageInputStream(file.getInputStream())) {
             var readers = ImageIO.getImageReaders(input);

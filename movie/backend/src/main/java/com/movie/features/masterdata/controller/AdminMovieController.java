@@ -6,6 +6,7 @@ import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.features.masterdata.service.MovieService;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -17,17 +18,17 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/admin/movies")
+@RequestMapping(ApiPaths.ADMIN_MOVIES)
 @RequiredArgsConstructor
 public class AdminMovieController {
     private final MovieService service;
 
-    @GetMapping("/{id}")
+    @GetMapping(ApiPaths.ID)
     public ApiResponse<MovieResponse> getMovie(@PathVariable UUID id) {
         return ApiResponse.success("Movie retrieved successfully", service.getMovie(id));
     }
 
-    @PostMapping("/all")
+    @PostMapping(ApiPaths.ALL)
     public ApiResponse<PaginationResponse<MovieResponse>> search(
             @Valid @RequestBody MovieFilter filter) {
         return ApiResponse.success("Records retrieved successfully", service.searchMovies(filter));
@@ -39,13 +40,13 @@ public class AdminMovieController {
         return ApiResponse.success("Record created successfully", service.createMovie(request));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ApiPaths.ID)
     public ApiResponse<MovieResponse> update(
             @PathVariable UUID id, @Valid @RequestBody MovieRequest request) {
         return ApiResponse.success("Record updated successfully", service.updateMovie(id, request));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ApiPaths.ID)
     public ApiResponse<MovieResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Record deleted successfully", service.deleteMovie(id));
     }

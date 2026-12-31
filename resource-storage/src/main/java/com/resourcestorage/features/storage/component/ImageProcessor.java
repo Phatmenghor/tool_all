@@ -8,6 +8,8 @@ import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
+import com.resourcestorage.shared.constant.ImageFormats;
+import com.resourcestorage.shared.constant.Limits;
 import com.resourcestorage.shared.enums.VariantMode;
 
 import lombok.RequiredArgsConstructor;
@@ -23,7 +25,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Locale;
-import java.util.Set;
 import java.util.concurrent.Semaphore;
 
 import javax.imageio.IIOImage;
@@ -42,12 +43,8 @@ import javax.imageio.stream.MemoryCacheImageOutputStream;
 @RequiredArgsConstructor
 public class ImageProcessor {
     private static final int MAX_CONCURRENT_ENCODES = 2;
-    private static final int SMALL_EDGE = 320;
-    private static final int LARGE_EDGE = 1600;
     private static final float SMALL_QUALITY = .72f;
     private static final float LARGE_QUALITY = .83f;
-    private static final long BYTES_PER_MB = 1024L * 1024L;
-    private static final Set<String> FORMATS = Set.of("jpeg", "jpg", "png", "webp");
 
     private final Semaphore slots = new Semaphore(MAX_CONCURRENT_ENCODES);
     private final FileProperties config;
@@ -82,7 +79,7 @@ public class ImageProcessor {
         if (file.isEmpty()) {
             throw ApiException.badRequest("Image is empty");
         }
-        if (file.getSize() > config.getMaxUploadMb() * BYTES_PER_MB) {
+        if (file.getSize() > config.getMaxUploadMb() * Limits.BYTES_PER_MB) {
             throw ApiException.payloadTooLarge("Image exceeds the upload limit");
         }
     }
@@ -97,11 +94,11 @@ public class ImageProcessor {
         var reader = readers.next();
         try {
             String format = reader.getFormatName().toLowerCase(Locale.ROOT);
-            if (!FORMATS.contains(format)) {
+            if (!ImageFormats.ACCEPTED.contains(format)) {
                 throw unsupported();
             }
             reader.setInput(stream, true, true);
-            int target = mode == VariantMode.SMALL ? SMALL_EDGE : LARGE_EDGE;
+            int target = mode == VariantMode.SMALL ? Limits.IMAGE_SMALL_EDGE : Limits.IMAGE_LARGE_EDGE;
             BufferedImage image = readSubsampled(reader, target);
             try {
                 return encodeSizes(file, image, format, mode, target, batch);
@@ -140,8 +137,8 @@ public class ImageProcessor {
         if (!batch) {
             return new EncodedImageVariantsResponse(primary, null, null);
         }
-        var small = jpeg(image, orientation, SMALL_EDGE, SMALL_QUALITY);
-        String contentType = format.equals("jpg") ? "image/jpeg" : "image/" + format;
+        var small = jpeg(image, orientation, Limits.IMAGE_SMALL_EDGE, SMALL_QUALITY);
+        String contentType = format.equals(ImageFormats.JPG) ? ImageFormats.JPEG_CONTENT_TYPE : ImageFormats.CONTENT_TYPE_PREFIX + format;
         var original = new EncodedImageResponse(file.getBytes(), contentType);
         return new EncodedImageVariantsResponse(primary, small, original);
     }
@@ -184,7 +181,7 @@ public class ImageProcessor {
             graphics.dispose();
         }
         try {
-            return new EncodedImageResponse(write(image, quality), "image/jpeg");
+            return new EncodedImageResponse(write(image, quality), ImageFormats.JPEG_CONTENT_TYPE);
         } finally {
             image.flush();
         }
@@ -205,7 +202,7 @@ public class ImageProcessor {
 
     private static byte[] write(BufferedImage image, float quality) throws IOException {
         var buffer = new ByteArrayOutputStream();
-        var writer = ImageIO.getImageWritersByFormatName("jpeg").next();
+        var writer = ImageIO.getImageWritersByFormatName(ImageFormats.JPEG).next();
         try (var output = new MemoryCacheImageOutputStream(buffer)) {
             writer.setOutput(output);
             var parameters = writer.getDefaultWriteParam();

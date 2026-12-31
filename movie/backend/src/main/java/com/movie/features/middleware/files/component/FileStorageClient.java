@@ -6,6 +6,7 @@ import com.movie.features.middleware.files.constant.FileHttp;
 import com.movie.features.middleware.files.dto.response.AssetResponse;
 import com.movie.features.middleware.files.dto.response.UploadResponse;
 import com.movie.shared.dto.ApiResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
@@ -58,18 +59,18 @@ public class FileStorageClient {
 
     /** Stores one image in the requested size (default: both small and medium). */
     public ApiResponse<UploadResponse> upload(MultipartFile file, String variants) {
-        return upload("/api/v1/media/upload", file, variants);
+        return upload(ApiPaths.STORAGE_UPLOAD, file, variants);
     }
 
     /** Stores one image in all three sizes: sm, md and o. */
     public ApiResponse<UploadResponse> uploadMulti(MultipartFile file) {
-        return upload("/api/v1/media/upload/multi", file, null);
+        return upload(ApiPaths.STORAGE_UPLOAD_MULTI, file, null);
     }
 
     /** Marks an image deleted in Resource Storage. */
     public ApiResponse<AssetResponse> delete(UUID id) {
         return storage.delete()
-                .uri("/api/v1/media/{id}", id)
+                .uri(ApiPaths.STORAGE_ASSET, id)
                 .header(FileHttp.PROJECT_KEY, key)
                 .accept(MediaType.APPLICATION_JSON)
                 .exchange(

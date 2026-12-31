@@ -2,6 +2,7 @@ package com.shadowtools.free.config;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.free.features.sandbox.repository.SeedRepository;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import io.swagger.v3.oas.models.*;
 import io.swagger.v3.oas.models.media.*;
 import io.swagger.v3.oas.models.parameters.*;
@@ -28,7 +29,7 @@ public class OpenApiConfiguration implements OpenApiCustomizer {
                         new SecurityScheme()
                                 .type(SecurityScheme.Type.APIKEY)
                                 .in(SecurityScheme.In.HEADER)
-                                .name("X-API-Key"))
+                                .name(HeaderNames.API_KEY))
                 .addSecuritySchemes(
                         "account",
                         new SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("bearer"))

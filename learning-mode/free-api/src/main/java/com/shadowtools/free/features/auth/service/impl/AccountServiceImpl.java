@@ -20,6 +20,8 @@ import com.shadowtools.free.features.auth.service.AccountService;
 import com.shadowtools.free.features.auth.service.AuthenticationService;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import com.shadowtools.free.security.SandboxAccess;
+import com.shadowtools.free.shared.constant.HeaderNames;
+import com.shadowtools.free.shared.constant.TimeConstants;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Clock;
 import java.util.Locale;
@@ -180,10 +182,10 @@ public class AccountServiceImpl implements AccountService {
     /** The access and refresh tokens of an active user. */
     private TokenResponse issuePair(long box, long id) {
         // Only an active user with an active role gets tokens
-        authentication.current(box, "Bearer " + tokens.issue(box, id, "access", 15), repository);
+        authentication.current(box, HeaderNames.BEARER_PREFIX + tokens.issue(box, id, "access", TimeConstants.ACCESS_TOKEN_MINUTES), repository);
 
         return TokenResponse.builder()
-                .accessToken(tokens.issue(box, id, "access", 15))
+                .accessToken(tokens.issue(box, id, "access", TimeConstants.ACCESS_TOKEN_MINUTES))
                 .refreshToken(tokens.issue(box, id, "refresh", 1440))
                 .build();
     }

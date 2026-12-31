@@ -6,6 +6,7 @@ import com.movie.features.masterdata.dto.response.CategoryResponse;
 import com.movie.features.masterdata.service.CategoryService;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.validation.Valid;
 
@@ -17,17 +18,17 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/admin/categories")
+@RequestMapping(ApiPaths.ADMIN_CATEGORIES)
 @RequiredArgsConstructor
 public class AdminCategoryController {
     private final CategoryService service;
 
-    @GetMapping("/{id}")
+    @GetMapping(ApiPaths.ID)
     public ApiResponse<CategoryResponse> get(@PathVariable UUID id) {
         return ApiResponse.success("Category retrieved successfully", service.get(id));
     }
 
-    @PostMapping("/all")
+    @PostMapping(ApiPaths.ALL)
     public ApiResponse<PaginationResponse<CategoryResponse>> search(
             @Valid @RequestBody CatalogFilter filter) {
         return ApiResponse.success("Records retrieved successfully", service.search(filter));
@@ -39,13 +40,13 @@ public class AdminCategoryController {
         return ApiResponse.success("Record created successfully", service.create(request));
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(ApiPaths.ID)
     public ApiResponse<CategoryResponse> update(
             @PathVariable UUID id, @Valid @RequestBody CategoryRequest request) {
         return ApiResponse.success("Record updated successfully", service.update(id, request));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(ApiPaths.ID)
     public ApiResponse<CategoryResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Record deleted successfully", service.delete(id));
     }

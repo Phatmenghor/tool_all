@@ -6,6 +6,7 @@ import com.movie.exception.ApiException;
 import com.movie.features.auth.dto.request.ProfileUpdate;
 import com.movie.features.middleware.files.service.FileService;
 import com.movie.shared.constant.StaffRoles;
+import com.movie.shared.constant.Patterns;
 
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
@@ -15,13 +16,11 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.util.Map;
 import java.util.Objects;
-import java.util.regex.Pattern;
 
 /** Validates profile text and resolves avatar and cover changes. */
 @Component
 @RequiredArgsConstructor
 public class ProfileJson {
-    private static final Pattern PHONE = Pattern.compile("[+0-9 ()-]{5,30}");
     private final ObjectMapper json;
     private final FileService media;
 
@@ -32,7 +31,7 @@ public class ProfileJson {
 
         // The phone is optional but must look like a phone number when present.
         var phone = phoneNumber == null ? "" : phoneNumber;
-        if (!phone.isBlank() && !PHONE.matcher(phone).matches()) {
+        if (!phone.isBlank() && !Patterns.PHONE.matcher(phone).matches()) {
             throw ApiException.badRequest("Enter a valid phone number");
         }
         put(profile, "phoneNumber", phoneNumber);

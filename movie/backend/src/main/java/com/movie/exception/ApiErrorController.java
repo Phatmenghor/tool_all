@@ -1,5 +1,7 @@
 package com.movie.exception;
 
+import com.movie.shared.constant.ApiPaths;
+
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +23,7 @@ public class ApiErrorController implements ErrorController {
         this.errors = errors;
     }
 
-    @RequestMapping("${server.error.path:/error}")
+    @RequestMapping("${server.error.path:" + ApiPaths.ERROR + "}")
     ResponseEntity<?> error(HttpServletRequest request) {
         var webRequest = new ServletWebRequest(request);
         var attribute = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);

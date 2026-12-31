@@ -4,6 +4,7 @@ import static com.shadowtools.free.exception.ApiException.require;
 
 import com.shadowtools.free.features.auth.service.ApiKeyService;
 import com.shadowtools.free.features.quotas.repository.PolicyRepository;
+import com.shadowtools.free.shared.constant.HeaderNames;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,6 @@ public class SandboxGate {
     public long open(HttpServletRequest request, boolean guest) {
         require(!policy.isMaintenance(), 503, "MAINTENANCE");
 
-        return keys.authenticate(request.getHeader("X-API-Key"), guest);
+        return keys.authenticate(request.getHeader(HeaderNames.API_KEY), guest);
     }
 }

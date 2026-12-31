@@ -1,5 +1,8 @@
 package com.resourcestorage.config;
 
+import com.resourcestorage.shared.constant.Formats;
+import com.resourcestorage.shared.constant.StorageHeaders;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,22 +22,19 @@ import java.util.UUID;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RequestIdFilter extends OncePerRequestFilter {
 
-    private static final String HEADER = "X-Request-Id";
-    private static final String MDC_KEY = "traceId";
-
     @Override
     protected void doFilterInternal(
             HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
         String traceId = UUID.randomUUID().toString().substring(0, 8);
 
-        MDC.put(MDC_KEY, traceId);
-        response.setHeader(HEADER, traceId);
+        MDC.put(Formats.TRACE_ID_MDC_KEY, traceId);
+        response.setHeader(StorageHeaders.REQUEST_ID, traceId);
 
         try {
             chain.doFilter(request, response);
         } finally {
-            MDC.remove(MDC_KEY);
+            MDC.remove(Formats.TRACE_ID_MDC_KEY);
         }
     }
 }

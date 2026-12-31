@@ -12,6 +12,7 @@ import com.movie.shared.component.AuthRequestPolicy;
 import com.movie.shared.component.RefreshCookie;
 import com.movie.shared.constant.AuthHttp;
 import com.movie.shared.dto.ApiResponse;
+import com.movie.shared.constant.ApiPaths;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -30,14 +31,14 @@ import java.util.Optional;
 
 /** Handles authentication requests and sets or clears the refresh cookie. */
 @RestController
-@RequestMapping("/api/v1/auth")
+@RequestMapping(ApiPaths.AUTH)
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService auth;
     private final AuthRequestPolicy policy;
     private final RefreshCookie cookies;
 
-    @PostMapping("/login")
+    @PostMapping(ApiPaths.LOGIN)
     public ResponseEntity<ApiResponse<LoginResponse>> login(
             @Valid @RequestBody Credentials credentials,
             @CookieValue(AuthHttp.REFRESH_COOKIE) Optional<String> previous,
@@ -56,7 +57,7 @@ public class AuthController {
         return sessionResponse(request, session, AuthHttp.SIGNED_IN);
     }
 
-    @PostMapping("/refresh")
+    @PostMapping(ApiPaths.REFRESH)
     public ResponseEntity<ApiResponse<LoginResponse>> refresh(
             @CookieValue(AuthHttp.REFRESH_COOKIE) Optional<String> token,
             HttpServletRequest request) {
@@ -67,7 +68,7 @@ public class AuthController {
         return sessionResponse(request, session, AuthHttp.SESSION_REFRESHED);
     }
 
-    @PostMapping("/logout")
+    @PostMapping(ApiPaths.LOGOUT)
     public ResponseEntity<ApiResponse<Void>> logout(
             @CookieValue(AuthHttp.REFRESH_COOKIE) Optional<String> token,
             @AuthenticationPrincipal Security.Principal actor,

@@ -5,6 +5,7 @@ import com.shadowtools.free.features.ecommerce.dto.request.ValidateCouponRequest
 import com.shadowtools.free.features.ecommerce.service.CouponValidationService;
 import com.shadowtools.free.features.sandbox.controller.ResourceController;
 import com.shadowtools.free.features.sandbox.service.SandboxResourceService;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Routes of the ecommerce/coupons resource. */
 @RestController
-@RequestMapping("/api/v1/ecommerce/coupons")
+@RequestMapping(ApiPaths.ECOMMERCE_COUPONS)
 public class CouponController extends ResourceController {
     private final CouponValidationService couponService;
 

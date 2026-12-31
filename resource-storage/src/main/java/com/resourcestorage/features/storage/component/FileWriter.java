@@ -11,6 +11,9 @@ import com.resourcestorage.features.storage.models.FileAsset.Variant;
 import com.resourcestorage.features.storage.models.FileAssetBase64;
 import com.resourcestorage.features.storage.repository.FileAssetBase64Repository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
+import com.resourcestorage.shared.constant.ImageFormats;
+import com.resourcestorage.shared.constant.Limits;
+import com.resourcestorage.shared.constant.Patterns;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.StorageMode;
 
@@ -37,7 +40,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class FileWriter {
-    private static final int MAX_FILENAME_LENGTH = 200;
 
     private final FileAssetRepository assets;
     private final FileAssetBase64Repository assetBase64;
@@ -115,14 +117,14 @@ public class FileWriter {
 
     /** sm.jpg, md.jpg and o (the original keeps its own format). */
     private static String fileName(ImageSize size) {
-        return size == ImageSize.ORIGINAL ? size.code() : size.code() + ".jpg";
+        return size == ImageSize.ORIGINAL ? size.code() : size.code() + ImageFormats.JPG_SUFFIX;
     }
 
     /** Keep the original name readable but safe. */
     private static String cleanFilename(String original) {
-        String name = Objects.toString(original, "image").replaceAll("[^\\p{L}\\p{N}. _-]", "_");
+        String name = Objects.toString(original, "image").replaceAll(Patterns.UNSAFE_FILENAME_CHARS, "_");
 
-        return name.length() > MAX_FILENAME_LENGTH ? name.substring(0, MAX_FILENAME_LENGTH) : name;
+        return name.length() > Limits.FILENAME_MAX ? name.substring(0, Limits.FILENAME_MAX) : name;
     }
 
     private String writeFile(String fileKey, byte[] bytes) {

@@ -1,6 +1,7 @@
 package com.shadowtools.free.features.movie.controller;
 
 import com.shadowtools.free.features.sandbox.service.DashboardService;
+import com.shadowtools.free.shared.constant.ApiPaths;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/movie/dashboard")
+@RequestMapping(ApiPaths.MOVIE_DASHBOARD)
 @RequiredArgsConstructor
 public class MovieDashboardController {
     private final DashboardService service;

@@ -1,5 +1,7 @@
 package com.resourcestorage.shared.specification;
 
+import com.resourcestorage.shared.constant.Patterns;
+
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
 
@@ -45,7 +47,7 @@ public class BaseSpecification {
 
     private static Path<?> path(Root<?> root, String dotted) {
         Path<?> p = root;
-        for (String part : dotted.split("[.]")) p = p.get(part);
+        for (String part : dotted.split(Patterns.DOT_SEPARATOR)) p = p.get(part);
         return p;
     }
 }
