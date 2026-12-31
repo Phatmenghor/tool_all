@@ -350,7 +350,7 @@ boxed("cron-success-notification-generator", "run in bash: mail only after succe
     box('bash /tmp/s.sh; echo "rc=$?"; cat /tmp/mail', {
       "/tmp/s.sh": s,
       "/usr/local/bin/job": stub(`exit ${rc}`),
-      "/usr/local/sbin/mail": stub('echo "SUBJECT=$2" >> /tmp/mail'),
+      "/usr/local/sbin/mail": stub('cat >/dev/null; echo "SUBJECT=$2" >> /tmp/mail'),
     }).out;
   expect(go(0)).toMatch(/rc=0\nSUBJECT=notify-on-success succeeded on \S+ \(\d+s\)/);
   expect(go(2)).toContain("rc=2\ncat: /tmp/mail: No such file");

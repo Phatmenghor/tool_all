@@ -18,6 +18,8 @@ Learning Mode (formerly ShadowTools): `learning-mode/frontend` (Next.js, React, 
 ## Source-only policy
 Keep only the latest working source and essential configuration. Do not create documentation, Markdown, reports, handoff or memory files, backups, screenshot archives or progress logs in the repository. Report progress and results in chat only. Use the system temp directory for disposable artifacts and delete them afterwards. Keep code comments only where they explain non-obvious business logic.
 
+UI rules for every agent: `.ai/design/DESIGN.md` section 17 (light and dark themes, English and Khmer, all screen sizes, shared tokens and components).
+
 ## Workflow (six stages, take only the ones the task needs)
 1 Analysis, 2 UI design in code (visual changes only: inspect the running site, reuse shared components and tokens, preview on localhost), 3 Development (reuse existing components, no duplicates), 4 Review (correctness, security, maintainability, performance, UI consistency), 5 Testing (targeted first, full suites alone), 6 Delivery (build, clean temp files, review the diff, commit, push).
 

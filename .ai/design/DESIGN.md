@@ -110,8 +110,10 @@ no native date input. Raw shadcn primitives in `components/ui` only through thes
 - Routes `src/app/(auth)`, shared layout and `site/auth-card.tsx` (`AuthCard` takes `hero` copy, shown from 1024px; no
   subtitle inside the card). Helpers: `components/auth/` (`auth-toast.ts`, `auth-styles.ts`, `auth-providers.tsx`,
   `google-sign-in-button.tsx`, `auth-preferences.tsx`).
-- Look: `.auth-shell` tokens at the end of `globals.css` (light and dark variants), art `public/images/auth/auth-bg.webp`
-  and `auth-bg-mobile.webp`, glass card. Sign-in, sign-up, sign-out show one short toast each; redirect rules unchanged.
+- Look: `.auth-shell` tokens at the end of `globals.css` (light and dark variants). Each theme has its own artwork, never a
+  tinted copy of the other: light `public/images/auth/auth-bg-light.svg` (pearl white, sky, cyan, lavender; clean left for the
+  hero), dark `auth-bg.webp` and `auth-bg-mobile.webp`. Frosted glass card (light about 92% white, soft blue shadow). The art
+  is scoped to `.auth-shell`; regular app pages stay plain. Sign-in, sign-up, sign-out show one short toast each; redirect rules unchanged.
 
 ## 12. Toasts
 `sonner` (mounted from `src/context/client-provider.tsx`), radius `--r-toast`, z-index 60. Text from i18n; one short
@@ -138,3 +140,13 @@ disabled (`--disabled`, `--disabled-foreground`), loading (`AppButton` loading p
 ## 16. Designing in code
 - The running site and `learning-mode/frontend/src` are the design reference: inspect the page, reuse the shared component, change the shared component, preview on localhost, fix what the rendered page shows.
 - Google Stitch is optional, only for a genuinely new visual concept. Never upload credentials, private source or customer data; treat its output as a reference and implement with the existing components and tokens. No external design platform is required.
+
+## 17. Permanent rules for every agent (Codex, Claude, Antigravity and any other worker)
+1. Light and dark themes are both complete themes (system mode picks one). Every page, component, dialog, dropdown, form, background and state supports both; keep geometry identical across themes, no theme flash, preference persists.
+2. English and Khmer always; desktop, tablet and mobile always.
+3. Reuse the existing tokens and shared components; one implementation per UI element, no duplicates; consistent spacing and corner radii.
+4. Semantic tokens in `globals.css`, no scattered hardcoded colours (document, QR and media canvases may stay white or black by design).
+5. Accessibility (contrast, keyboard, focus, reduced motion) and performance (small local assets, no needless dependencies).
+6. Decorative backgrounds stay on the auth routes; app pages stay clean and task-focused.
+7. No Figma or other external design dependency; the frontend source is the design reference.
+8. No extra documentation, backups, screenshots or permanent test artifacts.
