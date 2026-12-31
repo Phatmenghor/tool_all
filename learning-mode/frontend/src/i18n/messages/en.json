@@ -378,29 +378,35 @@
       "error": "Something went wrong. Please try again."
     },
     "login": {
-      "heroLine1": "All your tools.",
-      "heroLine2": "One place.",
-      "heroText": "Sign in to see your favorites and history.",
+      "heroLine1": "Everything you need.",
+      "heroLine2": "In one place.",
+      "heroText": "Explore thousands of online tools, save your favorites, and pick up where you left off.",
       "title": "Welcome back",
       "forgot": "Forgot password?",
-      "noAccount": "Don't have an account?"
+      "noAccount": "Don't have an account?",
+      "feature1": "Saved favorites",
+      "feature2": "Recent activity",
+      "feature3": "Quick access"
     },
     "register": {
       "heroLine1": "Your tools.",
       "heroLine2": "Your workspace.",
-      "heroText": "Create an account to save your favorite tools and access your history.",
+      "heroText": "Create your free account and personalize your experience with the tools you use every day.",
       "title": "Create your account",
       "haveAccount": "Already have an account?",
       "displayName": "Display name",
       "displayNamePh": "Enter your display name",
       "confirm": "Confirm password",
       "confirmPh": "Confirm your password",
-      "created": "Account created successfully."
+      "created": "Account created successfully.",
+      "feature1": "Save favorites",
+      "feature2": "Track history",
+      "feature3": "Get started free"
     },
     "forgot": {
-      "heroLine1": "Get back to",
-      "heroLine2": "your tools.",
-      "heroText": "Signed in on another device? You can change your password there.",
+      "heroLine1": "Let's get you",
+      "heroLine2": "back in.",
+      "heroText": "Password reset by email isn't available yet. Here is how to get back into your account.",
       "title": "Forgot your password?",
       "back": "Return to sign in",
       "notEnabled": "Automatic password reset by email is not enabled on this service yet, because no email provider has been configured.",

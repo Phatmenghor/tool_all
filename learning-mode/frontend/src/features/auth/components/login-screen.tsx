@@ -1,6 +1,7 @@
 /* Login screen: email + password form and Google sign-in. */
 "use client";
 
+import { Heart, History, Zap } from "lucide-react";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/hooks/use-router";
@@ -59,7 +60,16 @@ function LoginForm() {
   return (
     <AuthCard
       title={t("auth.login.title")}
-      hero={{ line1: t("auth.login.heroLine1"), line2: t("auth.login.heroLine2"), text: t("auth.login.heroText") }}
+      hero={{
+        line1: t("auth.login.heroLine1"),
+        line2: t("auth.login.heroLine2"),
+        text: t("auth.login.heroText"),
+        features: [
+          { icon: Heart, label: t("auth.login.feature1") },
+          { icon: History, label: t("auth.login.feature2") },
+          { icon: Zap, label: t("auth.login.feature3") },
+        ],
+      }}
       footer={
         <p className="text-muted-foreground">
           {t("auth.login.noAccount")}{" "}

@@ -1,6 +1,7 @@
 /* Register screen: sign-up form, then signs the new user in. */
 "use client";
 
+import { Heart, History, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -53,7 +54,16 @@ export function RegisterScreen() {
     <AuthCard
       title={t("auth.register.title")}
       wide
-      hero={{ line1: t("auth.register.heroLine1"), line2: t("auth.register.heroLine2"), text: t("auth.register.heroText") }}
+      hero={{
+        line1: t("auth.register.heroLine1"),
+        line2: t("auth.register.heroLine2"),
+        text: t("auth.register.heroText"),
+        features: [
+          { icon: Heart, label: t("auth.register.feature1") },
+          { icon: History, label: t("auth.register.feature2") },
+          { icon: Sparkles, label: t("auth.register.feature3") },
+        ],
+      }}
       footer={
         <p className="text-muted-foreground">
           {t("auth.register.haveAccount")}{" "}
