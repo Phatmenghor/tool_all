@@ -207,7 +207,7 @@ const cmds = {
 
   async start() {
     const { cfg, db, queue, workers } = ctx();
-    const me = flags.as || process.env.AI_COORDINATOR || "coordinator";
+    const me = flags.as || process.env.AI_COORDINATOR || cfg.manager || "coordinator";
     const got = acquireCoordinator(db, me);
     if (!got.ok) throw new QueueError("COORDINATOR", `another coordinator is active: ${got.holder.id} (pid ${got.holder.pid}). Only one controls the queue.`);
     if (flags.detach) {

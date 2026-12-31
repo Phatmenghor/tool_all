@@ -1,12 +1,12 @@
 {
-  "_comment": "Copy to workers.json (git-ignored) and adjust. Worker ids are labels, not accounts. No credentials belong here: Codex profiles are CODEX_HOME folders that the Codex CLI itself manages. Provider priority is set in workflow.json (providerPriority): highest-priority eligible provider is used first.",
+  "_comment": "Copy to workers.json (git-ignored) and adjust. Claude is the manager, coordinator and reviewer; its max is native agents for leftover work. Worker ids are labels, not accounts. No credentials belong here: Codex profiles are CODEX_HOME folders that the Codex CLI itself manages. Provider priority is set in workflow.json (providerPriority): highest-priority eligible provider is used first.",
   "workers": {
     "claude": {
       "provider": "claude",
       "enabled": true,
       "mode": "external",
       "capabilities": "all",
-      "max": 6
+      "max": 2
     },
     "codex1": {
       "provider": "codex",
@@ -39,7 +39,7 @@
       "provider": "antigravity",
       "enabled": true,
       "capabilities": "all",
-      "max": 2
+      "max": 1
     }
   }
 }
