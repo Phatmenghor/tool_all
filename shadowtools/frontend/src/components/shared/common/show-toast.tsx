@@ -1,31 +1,23 @@
-// utils/toast.ts
-import { toast, ToastOptions } from "react-toastify";
+/* Short helpers over the app's one toast library (sonner). */
+import { toast, type ExternalToast } from "sonner";
 
-const defaultOptions: ToastOptions = {
-  position: "top-right",
-  autoClose: 4000,
-  hideProgressBar: false,
-  closeOnClick: true,
-  pauseOnHover: true,
-  draggable: true,
-  // Popover surface in both themes; the type icon and progress bar keep the status colour.
-  className: "!rounded-[var(--r-toast)] !border !border-border !bg-popover !text-popover-foreground !shadow-lg",
-};
+/** Errors stay longer than the default so they can be read. */
+const ERROR_DURATION_MS = 6000;
 
 export const showToast = {
-  success: (message: string, options?: ToastOptions) => {
-    toast.success(message, { ...defaultOptions, ...options });
+  success: (message: string, options?: ExternalToast) => {
+    toast.success(message, options);
   },
 
   error: (message: string) => {
-    toast.error(message, defaultOptions);
+    toast.error(message, { duration: ERROR_DURATION_MS });
   },
 
   warning: (message: string) => {
-    toast.warning(message, defaultOptions);
+    toast.warning(message);
   },
 
   info: (message: string) => {
-    toast.info(message, defaultOptions);
+    toast.info(message);
   },
 };

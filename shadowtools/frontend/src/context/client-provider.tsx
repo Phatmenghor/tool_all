@@ -5,12 +5,10 @@ import store from "@/redux/store";
 import { ReactNode } from "react";
 import { Provider } from "react-redux";
 import { Toaster } from "sonner";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { AuthBootstrap } from "@/components/shared/common/auth-bootstrap";
 import { OfflineBanner } from "@/components/site/offline-banner";
 import { ThemeProvider, useTheme } from "@/context/theme-provider";
-import { I18nProvider } from "@/context/i18n-provider";
+import { I18nProvider, useOptionalI18n } from "@/context/i18n-provider";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n";
 
 interface ClientProvidersProps {
@@ -18,29 +16,21 @@ interface ClientProvidersProps {
   initialLocale?: Locale;
 }
 
-function ThemedToasters() {
+/** The one toast host. Its look lives under `.app-toaster` in globals.css. */
+function ThemedToaster() {
   const { resolvedTheme } = useTheme();
+  const { t } = useOptionalI18n();
   return (
-    <>
-      <Toaster
-        theme={resolvedTheme}
-        richColors
-        closeButton
-        toastOptions={{ className: "toast-compact", style: { borderRadius: "var(--r-toast)" } }}
-      />
-      <ToastContainer
-        position="top-right"
-        autoClose={4000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme={resolvedTheme}
-      />
-    </>
+    <Toaster
+      className="app-toaster"
+      theme={resolvedTheme}
+      position="top-right"
+      duration={4000}
+      closeButton
+      offset={{ top: "calc(var(--header-height) + 0.75rem)", right: "1rem" }}
+      mobileOffset={{ top: "0.75rem" }}
+      toastOptions={{ className: "toast-compact", closeButtonAriaLabel: t("common.closeNotification") }}
+    />
   );
 }
 
@@ -52,7 +42,7 @@ export function ClientProviders({ children, initialLocale = DEFAULT_LOCALE }: Cl
           <AuthBootstrap />
           <OfflineBanner />
           {children}
-          <ThemedToasters />
+          <ThemedToaster />
         </I18nProvider>
       </ThemeProvider>
     </Provider>

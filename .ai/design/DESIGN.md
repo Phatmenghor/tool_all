@@ -116,8 +116,9 @@ no native date input. Raw shadcn primitives in `components/ui` only through thes
   is scoped to `.auth-shell`; regular app pages stay plain. Sign-in, sign-up, sign-out show one short toast each; redirect rules unchanged.
 
 ## 12. Toasts
-`sonner` (mounted from `src/context/client-provider.tsx`), radius `--r-toast`, z-index 60. Text from i18n; one short
-toast per action. Position and duration: not confirmed.
+`sonner` only (mounted from `src/context/client-provider.tsx`, styled under `.app-toaster` in `globals.css`), top right
+below the header, 4 s (errors from `showToast` 6 s), radius `--r-toast`, z-index 60. Popover surface; the status token
+colours the icon and left edge. Text from i18n; one short toast per action.
 
 ## 13. Accessibility
 - Focus: global `:focus-visible` outline 2px `--ring`, offset 2px (`globals.css` ~line 738); focus ring for keyboard only.

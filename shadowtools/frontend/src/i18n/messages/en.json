@@ -4,6 +4,7 @@
     "indentShortcut": "Indent with Ctrl+]"
   },
   "common": {
+    "closeNotification": "Close notification",
     "search": "Search",
     "viewAll": "View All",
     "retry": "Try again",

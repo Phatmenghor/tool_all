@@ -2066,11 +2066,85 @@ input:-webkit-autofill:focus {
     padding-top: 0.375rem;
     padding-bottom: 0.375rem;
   }
-  .toast-compact {
-    padding: 0.75rem 0.875rem;
+  .app-toaster [data-sonner-toast][data-styled="true"].toast-compact {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
     font-size: 0.8125rem;
-    max-width: 22.5rem;
   }
+}
+
+/* toasts: one card style for every type, with the status colour on the icon and left edge */
+.app-toaster [data-sonner-toast][data-styled="true"] {
+  --toast-accent: var(--info);
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 2.75rem 0.875rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--r-toast);
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow:
+    inset 3px 0 0 hsl(var(--toast-accent)),
+    var(--shadow-lg);
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+.app-toaster [data-sonner-toast][data-type="success"] {
+  --toast-accent: var(--success);
+}
+.app-toaster [data-sonner-toast][data-type="error"] {
+  --toast-accent: var(--destructive);
+}
+.app-toaster [data-sonner-toast][data-type="warning"] {
+  --toast-accent: var(--warning);
+}
+.app-toaster [data-sonner-toast][data-type="info"] {
+  --toast-accent: var(--info);
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-icon] {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--toast-accent) / 0.12);
+  color: hsl(var(--toast-accent));
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-icon] > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-content] {
+  flex: 1;
+  min-width: 0;
+  min-height: 2rem;
+  justify-content: center;
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-title] {
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-description] {
+  color: hsl(var(--muted-foreground));
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-close-button] {
+  top: 0.625rem;
+  right: 0.625rem;
+  left: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+}
+.app-toaster [data-sonner-toast][data-styled="true"] [data-close-button]:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
 }
 
 /* density: public site */
