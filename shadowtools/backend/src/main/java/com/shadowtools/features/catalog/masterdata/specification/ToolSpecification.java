@@ -82,6 +82,8 @@ public final class ToolSpecification extends BaseSpecification {
         s =
                 s.and(equalIfPresent("status", f.getStatus()));
         for (Set<UUID> ids : nodeFilters) s = s.and(inNodes(ids));
+        if (f.getSlugs() != null && !f.getSlugs().isEmpty())
+            s = s.and((r, q, cb) -> r.get("slug").in(f.getSlugs()));
         if (Boolean.TRUE.equals(f.getFeatured()))
             s = s.and((r, q, cb) -> cb.isTrue(r.get("featured")));
         if (Boolean.TRUE.equals(f.getPopular()))

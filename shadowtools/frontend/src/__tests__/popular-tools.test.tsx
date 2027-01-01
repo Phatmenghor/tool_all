@@ -50,7 +50,7 @@ describe("PopularTools", () => {
     expect(screen.getByText("Merge PDF (localized)")).toBeInTheDocument();
     expect(screen.getByText("Split PDF")).toBeInTheDocument(); // unknown to the list and the lookup: the English usage name
     expect(lookup).toHaveBeenCalledTimes(1); // only the tool no list has is looked up
-    expect(lookup).toHaveBeenCalledWith("/api/v1/public/tools/all", { search: "split-pdf", pageNo: 1, pageSize: 5 }, expect.anything());
+    expect(lookup).toHaveBeenCalledWith("/api/v1/public/tools/all", { slugs: ["split-pdf"], pageNo: 1, pageSize: 1 }, expect.anything());
     const names = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(names).toEqual(["Merge PDF (localized)", "Split PDF"]); // the usage order is kept
     expect(screen.queryByText(/#1|views/)).not.toBeInTheDocument();
@@ -63,6 +63,20 @@ describe("PopularTools", () => {
     render(<PopularTools tools={[]} fallback={[]} />);
     expect(await screen.findByText("Split PDF (found)")).toBeInTheDocument();
     expect(screen.getByText("Split PDF (found) description")).toBeInTheDocument();
+  });
+
+  it("looks up every unknown tool in one request", async () => {
+    popular.mockResolvedValue([item(1, "split-pdf", "Split PDF", 40), item(2, "rotate-pdf", "Rotate PDF", 30)]);
+    lookup.mockResolvedValue({ data: { data: { content: [tool("rotate-pdf", "Rotate PDF (found)")] } } });
+    render(<PopularTools tools={[]} fallback={[]} />);
+    expect(await screen.findByText("Rotate PDF (found)")).toBeInTheDocument();
+    expect(screen.getByText("Split PDF")).toBeInTheDocument(); // no public tool for it: the usage name, and no retry
+    expect(lookup).toHaveBeenCalledTimes(1);
+    expect(lookup).toHaveBeenCalledWith(
+      "/api/v1/public/tools/all",
+      { slugs: ["split-pdf", "rotate-pdf"], pageNo: 1, pageSize: 2 },
+      expect.anything(),
+    );
   });
 
   it("keeps the default popular list while there is no usage yet", async () => {

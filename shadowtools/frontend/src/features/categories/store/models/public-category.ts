@@ -1,6 +1,8 @@
 /* Request models of the public category service. */
 export interface ToolSearchBody {
   search?: string;
+  /** Exact tool slugs (max 50): one request for a known set of tools. */
+  slugs?: string[];
   categorySlug?: string;
   subcategorySlug?: string;
   featured?: boolean;

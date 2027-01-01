@@ -2,8 +2,8 @@ package com.shadowtools.features.catalog.masterdata.component;
 
 import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.features.catalog.masterdata.dto.ToolCountRow;
+import com.shadowtools.features.catalog.masterdata.dto.ToolLinkRow;
 import com.shadowtools.features.catalog.masterdata.models.ToolCategory;
-import com.shadowtools.features.catalog.masterdata.models.ToolCategoryLink;
 import com.shadowtools.features.catalog.masterdata.repository.ToolCategoryLinkRepository;
 import com.shadowtools.features.catalog.masterdata.repository.ToolCategoryRepository;
 import com.shadowtools.features.catalog.masterdata.repository.ToolDefinitionRepository;
@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.locks.ReentrantLock;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -39,6 +40,9 @@ public class CategoryTree {
     private record Counted(String stamp, Map<UUID, int[]> counts) {}
 
     private volatile Counted counted;
+
+    /** Lets one thread recount while the others wait for its result. */
+    private final ReentrantLock recount = new ReentrantLock();
 
     /** Builds a snapshot inside the caller's transaction. */
     public Snapshot load() {
@@ -80,23 +84,36 @@ public class CategoryTree {
     private void count(Snapshot s, List<ToolCategory> all) {
         String stamp = stamp(all);
         Counted last = counted;
-        if (last != null && last.stamp().equals(stamp)) {
-            s.counts.putAll(last.counts());
-        } else {
-            // Reads every tool row, so only after something actually changed.
-            s.countTools(
-                    toolRepository.findActiveCountRows(),
-                    linkRepository.findByIsDeletedFalse(),
-                    toolUsability);
-            counted = new Counted(stamp, Map.copyOf(s.counts));
+        if (last == null || !last.stamp().equals(stamp)) {
+            recount.lock();
+            try {
+                last = counted;
+                if (last == null || !last.stamp().equals(stamp)) {
+                    // Reads every tool row, so only after something actually changed.
+                    s.countTools(
+                            toolRepository.findActiveCountRows(),
+                            linkRepository.findActiveLinkRows(),
+                            toolUsability);
+                    last = new Counted(stamp, Map.copyOf(s.counts));
+                    counted = last;
+                }
+            } finally {
+                recount.unlock();
+            }
         }
+        s.counts.putAll(last.counts());
     }
 
-    /** Fingerprint of everything the counts depend on; read from the database, so instances agree. */
+    /**
+     * Fingerprint of everything the counts depend on; read from the database, so instances agree.
+     * From a category only its presence (deleted ones are not loaded), parent and status matter, so a
+     * rename or reorder does not force a recount.
+     */
     private String stamp(List<ToolCategory> all) {
         StringBuilder out = new StringBuilder();
-        for (ToolCategory c : all) {
-            out.append(c.getId()).append(c.getUpdatedAt()).append(c.getStatus()).append(';');
+        for (ToolCategory c : all.stream().sorted(Comparator.comparing(ToolCategory::getId)).toList()) {
+            UUID parentId = c.getParent() == null ? null : c.getParent().getId();
+            out.append(c.getId()).append(parentId).append(c.getStatus()).append(';');
         }
         for (Object[] row : toolRepository.changeStamp()) out.append(Arrays.toString(row));
         for (Object[] row : linkRepository.changeStamp()) out.append(Arrays.toString(row));
@@ -124,12 +141,12 @@ public class CategoryTree {
         }
 
         void countTools(
-                List<ToolCountRow> tools, List<ToolCategoryLink> links, ToolUsability usability) {
+                List<ToolCountRow> tools, List<ToolLinkRow> links, ToolUsability usability) {
             Map<UUID, List<UUID>> linkedNodes = new HashMap<>();
-            for (ToolCategoryLink l : links) {
+            for (ToolLinkRow l : links) {
                 linkedNodes
-                        .computeIfAbsent(l.getTool().getId(), k -> new ArrayList<>())
-                        .add(l.getCategory().getId());
+                        .computeIfAbsent(l.toolId(), k -> new ArrayList<>())
+                        .add(l.categoryId());
             }
             for (ToolCountRow t : tools) {
                 boolean usable = usability.isPubliclyConfigured(t);

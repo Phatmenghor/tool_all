@@ -37,6 +37,8 @@ app:
     middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://127.0.0.1:1}"
     key: "${TEST_MEDIA_KEY:test-media-key}"
     public-url: "${TEST_MEDIA_PUBLIC_URL:https://img.example.test}"
+  # Keep the background count off in tests: it would race with test data changes.
+  catalog: { warm-category-counts: false }
   site:
     public-url: "${TEST_PUBLIC_SITE_URL:https://example.test}"
     ip-hash-salt: "${TEST_IP_HASH_SALT:test-salt}"

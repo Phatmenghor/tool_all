@@ -104,6 +104,39 @@ class CategoryApiTest extends AbstractApiTest {
     }
 
     @Test
+    void toolSearchBySlugsReturnsOnlyThosePublicToolsAndLimitsTheBatch() throws Exception {
+        String hidden = "crop-image";
+        jdbc.update("update tool_definitions set published = false where slug = ?", hidden);
+        try {
+            JsonNode page =
+                    body(mvc.perform(
+                                            post("/api/v1/public/tools/all")
+                                                    .contentType(MediaType.APPLICATION_JSON)
+                                                    .content(
+                                                            "{\"slugs\":[\"resize-image\",\"jpg-to-png\",\""
+                                                                    + hidden
+                                                                    + "\",\"no-such-tool\"],\"pageSize\":50}"))
+                                    .andExpect(status().isOk())
+                                    .andReturn())
+                            .path("data");
+            Set<String> slugs = new HashSet<>();
+            page.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
+            assertThat(slugs).containsExactlyInAnyOrder("resize-image", "jpg-to-png");
+        } finally {
+            jdbc.update("update tool_definitions set published = true where slug = ?", hidden);
+        }
+
+        String tooMany = String.join(",", java.util.Collections.nCopies(51, "\"resize-image\""));
+        for (String slugs : new String[] {tooMany, "\"Not A Slug\"", "null"}) {
+            mvc.perform(
+                            post("/api/v1/public/tools/all")
+                                    .contentType(MediaType.APPLICATION_JSON)
+                                    .content("{\"slugs\":[" + slugs + "]}"))
+                    .andExpect(status().isBadRequest());
+        }
+    }
+
+    @Test
     void imageToolsCategoryIsActiveWithCuratedToolsAndKhmerCopy() throws Exception {
         JsonNode cats = categories();
         JsonNode image = null;

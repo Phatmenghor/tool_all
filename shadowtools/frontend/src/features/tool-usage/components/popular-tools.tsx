@@ -1,7 +1,7 @@
 "use client";
 
 /* PopularTools: the most opened tools from real (non-test) usage, as a home-page section.
- * The usage API names tools in English; the card uses the localized tool from the list the page already has, or looks it up by slug. With no usage yet the section shows the page's own fallback list. */
+ * The usage API names tools in English; the card uses the localized tool from the list the page already has, or looks the rest up by slug in one request. With no usage yet the section shows the page's own fallback list. */
 import { useEffect, useMemo, useState } from "react";
 import { Flame } from "lucide-react";
 import { PageSection } from "@/components/site/page-section";
@@ -72,6 +72,8 @@ const synth = (p: RankedSlug): ToolSummary => ({
 });
 
 const NONE: ToolSummary[] = [];
+/** Most slugs one lookup request accepts. */
+const LOOKUP_MAX = 50;
 
 /** Most used tools, from real usage with a fallback list. */
 export function PopularTools({
@@ -86,7 +88,7 @@ export function PopularTools({
 }: PopularToolsProps) {
   const { t, locale } = useOptionalI18n();
   const [items, setItems] = useState<PopularToolItem[] | null>(null);
-  const [found, setFound] = useState<Record<string, ToolSummary>>({});
+  const [found, setFound] = useState<Record<string, ToolSummary | null>>({});
 
   useEffect(() => {
     let live = true;
@@ -103,23 +105,23 @@ export function PopularTools({
     [items, fallback, limit, varied],
   );
 
-  // a tool no loaded list has is looked up by slug (in the page language), so every card has its localized name and description
+  // tools no loaded list has are looked up together by slug (in the page language), so every card has its localized name and description
   useEffect(() => {
     if (!picks) return;
-    const missing = picks.filter((p) => !known.has(p.slug) && !found[p.slug]);
-    if (!missing.length) return;
+    const slugs = picks
+      .filter((p) => !known.has(p.slug) && found[p.slug] === undefined)
+      .map((p) => p.slug)
+      .slice(0, LOOKUP_MAX);
+    if (!slugs.length) return;
     let live = true;
-    Promise.all(
-      missing.map((p) =>
-        searchPublicTools({ search: p.slug, pageNo: 1, pageSize: 5 }, locale)
-          .then((r) => r?.content.find((x) => x.slug === p.slug))
-          .catch(() => undefined),
-      ),
-    ).then((rs) => {
-      // Only update when something was found: a new, unchanged object would re-run this effect and repeat the lookup for ever.
-      const hits = rs.filter(Boolean).map((x) => [x!.slug, x!]);
-      if (live && hits.length) setFound((f) => ({ ...f, ...Object.fromEntries(hits) }));
-    });
+    searchPublicTools({ slugs, pageNo: 1, pageSize: slugs.length }, locale)
+      .then((r) => {
+        if (!live) return;
+        // A slug with no public tool is stored as null: it is not asked for again, which also stops this effect repeating.
+        const hits = new Map((r?.content ?? []).map((x) => [x.slug, x]));
+        setFound((f) => ({ ...f, ...Object.fromEntries(slugs.map((slug) => [slug, hits.get(slug) ?? null])) }));
+      })
+      .catch(() => undefined); // the cards keep the English usage name
     return () => {
       live = false;
     };
