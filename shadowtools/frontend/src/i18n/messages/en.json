@@ -2092,6 +2092,7 @@
       "copyUrl": "Copy URL",
       "personal": "Personal sandbox",
       "guest": "Shared default key",
+      "options": "Options",
       "codeSamples": "Code samples",
       "apiKeyLabel": "API key",
       "apiKeyPlaceholder": "X-API-Key",

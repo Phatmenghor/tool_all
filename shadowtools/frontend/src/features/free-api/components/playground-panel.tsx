@@ -4,6 +4,7 @@
 import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ChevronRight, Copy, Send } from "lucide-react";
 import {
   AppBadge,
   AppButton,
@@ -188,20 +189,32 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const mediaIsVideo = /(stream|video|trailer)$/.test(path);
   return (
     <div className="min-w-0 space-y-4">
-      <h2 className="flex flex-wrap items-center gap-2 font-mono text-sm">
-        <AppBadge variant="outline" className={cn("font-mono", methodBadgeColors[op.method])}>
-          {op.method}
-        </AppBadge>
-        <span className="min-w-0 break-all">{url}</span>
-      </h2>
-      <AppButton variant="outline" size="sm" onClick={() => void copyText(url, { announce: true })}>
-        {t("freeApi.playground.copyUrl")}
-      </AppButton>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="flex min-w-0 flex-1 basis-64 items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 font-mono text-sm">
+          <AppBadge variant="outline" className={cn("shrink-0 font-mono", methodBadgeColors[op.method])}>
+            {op.method}
+          </AppBadge>
+          <span className="min-w-0 break-all">{url}</span>
+        </h2>
+        <AppButton variant="outline" leftIcon={<Copy />} onClick={() => void copyText(url, { announce: true })}>
+          {t("freeApi.playground.copyUrl")}
+        </AppButton>
+        {!docs && (
+          <AppButton leftIcon={<Send />} disabled={busy} title={t("freeApi.playground.hint")} onClick={() => send()}>
+            {t("freeApi.playground.send")}
+          </AppButton>
+        )}
+        {busy && (
+          <AppButton variant="outline" onClick={() => abort.current?.abort()}>
+            {t("freeApi.common.cancel")}
+          </AppButton>
+        )}
+      </div>
       <p className="text-sm text-muted-foreground">{op.description}</p>
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
-      <div className={cn("grid gap-4", hideKey ? "2xl:grid-cols-2" : "xl:grid-cols-2")}>
+      <div className="grid items-start gap-4 xl:grid-cols-2">
         <AppCard className={panel}>
-          {!docs && !accountOnly && (
+          {!docs && !accountOnly && !hideKey && (
             <>
               {!hideKey && (
                 <>
@@ -216,14 +229,6 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                   />
                 </>
               )}
-              <AppInput
-                type="password"
-                autoComplete="off"
-                value={token}
-                placeholder={t("freeApi.playground.tokenPlaceholder")}
-                aria-label={t("freeApi.playground.tokenLabel")}
-                onChange={(e) => setToken(e.target.value)}
-              />
             </>
           )}
           {op.path.includes("{id}") && (
@@ -232,6 +237,23 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
               <AppInput value={id} onChange={(e) => setId(e.target.value)} />
             </label>
           )}
+          {(op.query.length > 0 || (!docs && !accountOnly)) && (
+            <details className="group rounded-xl border border-border/60 px-3 py-2">
+              <summary className="flex min-h-[var(--control-sm)] cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                <ChevronRight className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
+                <span className="flex-1">{t("freeApi.playground.options")}</span>
+              </summary>
+              <div className="space-y-3 pt-2">
+                {!docs && !accountOnly && (
+              <AppInput
+                type="password"
+                autoComplete="off"
+                value={token}
+                placeholder={t("freeApi.playground.tokenPlaceholder")}
+                aria-label={t("freeApi.playground.tokenLabel")}
+                onChange={(e) => setToken(e.target.value)}
+              />
+                )}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {op.query.map((k) => (
               <label key={k} className="space-y-1 text-xs">
@@ -240,6 +262,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
               </label>
             ))}
           </div>
+              </div>
+            </details>
+          )}
           {sendsJson && (
             <>
               <AppTextarea
@@ -280,20 +305,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
               <Link href={`/free-api/playground?op=${op.id}`}>{t("freeApi.overview.tryApi")}</Link>
             </AppButton>
           ) : (
-            <div className="flex flex-wrap gap-2">
-              <AppButton disabled={busy} onClick={() => send()}>
-                {t("freeApi.playground.send")}
-              </AppButton>
-              {busy && (
-                <AppButton variant="outline" onClick={() => abort.current?.abort()}>
-                  {t("freeApi.common.cancel")}
-                </AppButton>
-              )}
-              <AppButton variant="outline" onClick={reset}>
-                {t("freeApi.playground.reset")}
-              </AppButton>
-              <span className="self-center text-xs">{t("freeApi.playground.hint")}</span>
-            </div>
+            <AppButton variant="ghost" size="sm" onClick={reset}>
+              {t("freeApi.playground.reset")}
+            </AppButton>
           )}
         </AppCard>
         {docs ? (

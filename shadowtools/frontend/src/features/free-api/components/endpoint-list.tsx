@@ -17,10 +17,17 @@ const groupOf = (op: Operation) => {
   return parts[productOf(op.path) ? 4 : 3];
 };
 
+/** Resources in the order you would build them: master data first, then what depends on it. */
+const STEPS: Record<Product, string[]> = {
+  ecommerce: ["categories", "brands", "products", "banners", "coupons", "addresses", "carts", "cart-items", "checkout", "orders", "order-items", "payments", "reviews", "wishlists", "dashboard"],
+  movie: ["genres", "countries", "directors", "actors", "movies", "banners", "watchlists", "continue-watching", "histories", "favorites", "ratings", "reviews", "comments", "dashboard"],
+};
+const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"];
+
 /** The calls most people want first, pinned above the resource groups. */
 const POPULAR: Record<Product, string[]> = {
-  ecommerce: ["products", "products/{id}", "categories", "brands", "orders"].map((x) => `get ecommerce/${x}`).concat("post ecommerce/products", "post ecommerce/checkout"),
-  movie: ["movies", "movies/{id}", "genres", "actors", "directors"].map((x) => `get movie/${x}`).concat("post movie/movies", "post movie/reviews"),
+  ecommerce: ["categories", "brands", "products", "products/{id}", "orders"].map((x) => `get ecommerce/${x}`).concat("post ecommerce/products", "post ecommerce/checkout"),
+  movie: ["genres", "directors", "actors", "movies", "movies/{id}"].map((x) => `get movie/${x}`).concat("post movie/movies", "post movie/reviews"),
 };
 const callOf = (op: Operation) => `${op.method.toLowerCase()} ${op.path.slice("/api/v1/".length)}`;
 
@@ -45,11 +52,15 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
     onOpen(id);
     if (window.innerWidth < 1024) requestAnimationFrame(() => preview.current?.scrollIntoView?.({ behavior: "smooth" }));
   }
-  // the product's own resources first, then the ones both APIs share (sign in, files, sandbox ...)
+  // the product's own resources in step order, then the ones both APIs share (sign in, files, sandbox ...)
+  const step = (o: Operation) => {
+    const at = productOf(o.path) ? STEPS[product].indexOf(groupOf(o)) : -1;
+    return at < 0 ? STEPS[product].length : at;
+  };
   const visible = contract
     .filter((o) => (productOf(o.path) ?? product) === product)
     .filter((o) => `${o.method} ${o.path}`.toLowerCase().includes(query))
-    .sort((a, b) => Number(!productOf(a.path)) - Number(!productOf(b.path)));
+    .sort((a, b) => step(a) - step(b) || METHODS.indexOf(a.method) - METHODS.indexOf(b.method));
   const popular = POPULAR[product].flatMap((call) => visible.filter((o) => callOf(o) === call));
   const groups: [string, Operation[]][] = [
     // a search already narrows the list, so nothing is repeated at the top then
@@ -73,10 +84,13 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
         <div className="min-h-0 flex-1 overflow-auto">
           {groups.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{freeApiLabel(t, "noEndpoints")}</p>}
           {groups.map(([name, ops]) => (
-            <details key={name} className="group" open={!!query || name === openGroup}>
+            <details key={name} name={query ? undefined : "endpoint-group"} className="group" open={!!query || name === openGroup}>
               <summary className="flex min-h-[var(--control-md)] cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm font-medium capitalize hover:bg-muted/50 coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate">{name.replaceAll("-", " ")}</span>
+                <span className="min-w-0 flex-1 truncate">
+                  {STEPS[product].includes(name) && <span className="tabular-nums text-muted-foreground">{STEPS[product].indexOf(name) + 1}. </span>}
+                  {name.replaceAll("-", " ")}
+                </span>
                 <span className="text-xs tabular-nums text-muted-foreground">{ops.length}</span>
               </summary>
               <ul className="space-y-0.5 py-1 pl-3">

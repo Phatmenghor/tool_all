@@ -113,7 +113,10 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
       {!account && (
         <>
           <AppCard className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl px-4 py-3">
-            <KeyRound className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <AppLink variant="nav" href="/free-api/my-keys" className="shrink-0 gap-2 border border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
+              <KeyRound className="size-4" aria-hidden="true" />
+              {t("freeApi.keys.create")}
+            </AppLink>
             <AppInput
               type="password"
               autoComplete="off"
