@@ -6,6 +6,7 @@ services:
   free-api:
     build: ./shadowtools/free-api
     profiles: ["free-api"]
+    restart: unless-stopped
     mem_limit: 768m
     cpus: 1.0
     environment:
