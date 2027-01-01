@@ -44,6 +44,20 @@ class ErrorEnvelopeTest extends ApiTestSupport {
     }
 
     @Test
+    void emptyQueryParametersAreIgnored() throws Exception {
+        var key = newKey().getSecret();
+        mvc.perform(
+                        MockMvcRequestBuilders.get(
+                                        "/api/v1/ecommerce/products?search=&sort=&order=&page=&size="
+                                                + "&fields=&status=&minPrice=&startDate=&categoryId=")
+                                .header("X-API-Key", key))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data").isNotEmpty())
+                .andExpect(jsonPath("$.pagination.page").exists());
+        call("GET", "api-keys?status=&search=").owner(newKey().getOwner()).expect(200);
+    }
+
+    @Test
     void wrongContentTypeIsUnsupported() throws Exception {
         var key = newKey().getSecret();
         mvc.perform(

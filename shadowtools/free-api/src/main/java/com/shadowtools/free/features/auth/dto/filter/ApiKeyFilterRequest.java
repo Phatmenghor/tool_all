@@ -14,4 +14,9 @@ public class ApiKeyFilterRequest {
 
     @Pattern(regexp = "ACTIVE|DISABLED|EXPIRING_SOON|EXPIRED|REVOKED", message = "status is not a known key status")
     private String status;
+
+    /** An empty status in the URL means any status. */
+    public void setStatus(String status) {
+        this.status = status == null || status.isBlank() ? null : status;
+    }
 }

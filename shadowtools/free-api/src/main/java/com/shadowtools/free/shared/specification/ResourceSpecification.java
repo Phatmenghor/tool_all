@@ -41,6 +41,8 @@ public class ResourceSpecification {
             require(entry.getValue().length == 1, 400, ErrorCode.DUPLICATE_PARAMETER);
             String key = entry.getKey();
             String value = entry.getValue()[0];
+            // a copied URL lists every parameter; the ones left empty ask for nothing
+            if (value.isBlank()) continue;
             switch (key) {
                 case "page" -> filter.setPage(Integer.parseInt(value));
                 case "size" -> filter.setSize(Integer.parseInt(value));

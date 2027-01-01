@@ -155,6 +155,18 @@ it("shows the request as it would be sent on the Code tab", async () => {
   expect(screen.getByRole("tabpanel").textContent).not.toContain("curl");
 });
 
+it("lists every filter in the Code URL, empty until filled in", async () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  window.history.replaceState(null, "", "/free-api/playground?op=get_api_v1_ecommerce_products");
+  show(<FreeApi tab="playground" />);
+  fireEvent.change(await screen.findByLabelText("search"), { target: { value: "desk" } });
+  fireEvent.click(screen.getByRole("tab", { name: "Code" }));
+  const url = new URL(screen.getByRole("tabpanel").querySelector("pre")!.textContent!);
+  expect(url.searchParams.get("search")).toBe("desk");
+  expect(url.searchParams.get("categoryId")).toBe("");
+  expect(url.search).toContain("&brandId=&");
+});
+
 it("keeps full screen off until there is a response", async () => {
   vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
   window.history.replaceState(null, "", "/free-api/playground");

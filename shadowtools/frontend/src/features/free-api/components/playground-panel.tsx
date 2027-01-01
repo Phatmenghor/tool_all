@@ -1,7 +1,7 @@
 "use client";
 
 /* Free API request/response panel for one endpoint. Send runs the real request; responses show as JSON, raw, headers or table.
- * The Request tab holds every input, grouped by where it goes; the Code tab shows the same request as cURL. */
+ * The Request tab holds every input, grouped by where it goes; the Code tab shows its URL (with every filter) and JSON body. */
 import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -111,7 +111,8 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const accountOnly = op.path.startsWith("/api/v1/api-keys");
   // always four when the call has them (two full rows): the main ones, then its next filters
   const main = MAIN_PARAMS.filter((k) => (op.query as string[]).includes(k));
-  const shownFirst = [...main, ...(op.query as string[]).filter((k) => !main.includes(k))].slice(0, 4);
+  const ordered = [...main, ...(op.query as string[]).filter((k) => !main.includes(k))];
+  const shownFirst = ordered.slice(0, 4);
   // a filled filter stays visible, so nothing is sent from a field that is out of sight
   const queryFields = [
     ...shownFirst,
@@ -135,6 +136,12 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
     ...(hasBody ? ["body" as const] : []),
   ];
   const fullUrl = () => new URL(url, window.location.origin).href;
+  /** Every filter the call takes, empty unless filled in, so a copied URL only needs its values typed. */
+  const templateUrl = () => {
+    const full = new URL(fullUrl());
+    for (const k of ordered) full.searchParams.set(k, params[k] ?? "");
+    return full.href;
+  };
   const prettyBody = () => {
     try {
       return formatJson(JSON.parse(body));
@@ -589,7 +596,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
             ) : (
               <>
                 {[
-                  { label: t("freeApi.playground.copyUrl"), text: fullUrl() },
+                  { label: t("freeApi.playground.copyUrl"), text: templateUrl() },
                   ...(sendsJson ? [{ label: t("freeApi.playground.copyBody"), text: prettyBody() }] : []),
                 ].map((block) => (
                   <div key={block.label} className="space-y-2">
