@@ -2196,7 +2196,7 @@
       },
       "range": "Enter a whole number from 1 to {{max}}.",
       "empty": "No settings found",
-      "edit": "Edit setting",
+      "edit": "Edit",
       "off": "Off",
       "on": "On",
       "value": "Value",
@@ -2207,7 +2207,8 @@
       "typeLabel": "Type",
       "search": "Search settings...",
       "title": "Free API Management",
-      "listing": "Listing visibility and ordering"
+      "listing": "Listing",
+      "preview": "Preview"
     },
     "ui": {
       "quickstartTitle": "Quick start",

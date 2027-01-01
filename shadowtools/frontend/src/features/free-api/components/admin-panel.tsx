@@ -2,7 +2,7 @@
 
 /* Free API admin page: the platform-wide settings (modules and limits) in the shared admin table, edited one at a time. */
 import { useCallback, useEffect, useState } from "react";
-import { Edit, List } from "lucide-react";
+import { Edit, ExternalLink, List, Play } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { AppButton, AppCheckboxField, AppInput } from "@/components/custom";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
@@ -14,15 +14,21 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 import { useAppDispatch } from "@/redux/store";
 import { FreeApiPolicy, fetchFreeApiPolicyService, saveFreeApiPolicyService } from "../store/thunks/free-api-thunks";
-import { freeApiLabel } from "./ui";
+import { DEFAULT_OPERATION, freeApiLabel } from "./ui";
 
 /** Upper limits the server enforces (the others share the common one). */
 const MAXIMUM: Record<string, number> = { max_days: 90 };
 const DEFAULT_MAXIMUM = 1_000_000;
+/** Where "Preview" takes an API module: the playground on a real call. Other settings open the page users land on. */
+const PREVIEW_OPERATION: Record<string, string> = { ecommerce: DEFAULT_OPERATION, movie: "get_api_v1_movie_movies" };
+
+/** Opens a public page beside the admin screen. */
+const openPublic = (path: string) => window.open(path, "_blank", "noopener,noreferrer");
 
 interface Row {
   key: string;
   name: string;
+  type: string;
   value: number | boolean;
 }
 
@@ -57,7 +63,12 @@ export default function AdminPanel() {
     return text === path ? key.replaceAll("_", " ") : text;
   };
   const rows: Row[] = Object.entries(policy)
-    .map(([key, value]) => ({ key, value, name: label(key) }))
+    .map(([key, value]) => ({
+      name: label(key),
+      type: t(typeof value === "boolean" ? "freeApi.admin.module" : "freeApi.admin.limit"),
+      value,
+      key,
+    }))
     .filter((r) => type === "ALL" || (typeof r.value === "boolean") === (type === "MODULE"))
     .filter((r) => `${r.name} ${r.key}`.toLowerCase().includes(search.trim().toLowerCase()));
 
@@ -93,11 +104,7 @@ export default function AdminPanel() {
     {
       key: "type",
       label: t("freeApi.admin.typeLabel"),
-      render: (r) => (
-        <span className="text-sm text-muted-foreground">
-          {t(typeof r.value === "boolean" ? "freeApi.admin.module" : "freeApi.admin.limit")}
-        </span>
-      ),
+      render: (r) => <span className="text-sm text-muted-foreground">{r.type}</span>,
     },
     {
       key: "value",
@@ -111,7 +118,16 @@ export default function AdminPanel() {
     {
       key: "actions",
       label: t("admin.common.actions"),
-      render: (r) => <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={t("freeApi.admin.edit")} onClick={() => openEdit(r)} />,
+      render: (r) => (
+        <div className="flex items-center gap-1.5">
+          <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={t("freeApi.admin.edit")} onClick={() => openEdit(r)} />
+          <ActionButton
+            icon={<Play className="h-4 w-4" />}
+            tooltip={t("freeApi.admin.preview")}
+            onClick={() => openPublic(PREVIEW_OPERATION[r.key] ? `/free-api/playground?op=${PREVIEW_OPERATION[r.key]}` : "/free-api")}
+          />
+        </div>
+      ),
     },
   ];
 
@@ -125,6 +141,11 @@ export default function AdminPanel() {
         buttonText={t("freeApi.admin.listing")}
         buttonHref="/admin/tools/free-api/edit"
         buttonIcon={<List className="h-3 w-3" />}
+        customAddNewButton={
+          <AppButton variant="outline" className="h-10 gap-2" leftIcon={<ExternalLink />} onClick={() => openPublic("/free-api")}>
+            {t("freeApi.admin.preview")}
+          </AppButton>
+        }
         activeFilterCount={type === "ALL" ? 0 : 1}
         onClearFilters={() => setType("ALL")}
         customSelect={
@@ -154,7 +175,8 @@ export default function AdminPanel() {
         data={rows}
         columns={columns}
         loading={loading}
-        viewable={false}
+        detailHide={["key"]}
+        onEditRow={openEdit}
         emptyMessage={t("freeApi.admin.empty")}
         getRowKey={(r) => r.key}
         currentPage={1}
