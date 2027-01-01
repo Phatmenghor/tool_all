@@ -2092,8 +2092,6 @@
       "copyUrl": "Copy URL",
       "personal": "Personal sandbox",
       "guest": "Shared default key",
-      "options": "Options",
-      "codeSamples": "Code samples",
       "apiKeyLabel": "API key",
       "apiKeyPlaceholder": "X-API-Key",
       "tokenLabel": "Practice token",
@@ -2119,16 +2117,26 @@
       "deleteTitle": "Delete this record?",
       "deleteConfirm": "Delete",
       "needSignIn": "Sign in",
-      "needImage": "Choose a PNG or JPEG"
-    },
-    "docs": {
-      "languageLabel": "Language",
-      "copyRequest": "Copy request",
-      "s200": "Success",
-      "s400": "Invalid input",
-      "s401": "API key or credentials required",
-      "s404": "Not found",
-      "s429": "Rate limit reached"
+      "needImage": "Choose a PNG or JPEG",
+      "request": "Request",
+      "response": "Response",
+      "partsLabel": "Request parts",
+      "copyCurl": "Copy cURL",
+      "copyBody": "Copy body",
+      "copyResponse": "Copy response",
+      "tabs": {
+        "path": "Path params",
+        "query": "Query params",
+        "headers": "Headers",
+        "body": "Body"
+      },
+      "sentIn": {
+        "path": "These go in the URL path.",
+        "query": "These go in the URL after “?”. Empty fields are left out.",
+        "headers": "These are sent as request headers. Your API key goes in the X-API-Key header.",
+        "body": "This is sent as the JSON body.",
+        "upload": "These files are sent in the body as form data."
+      }
     },
     "sidebar": {
       "popular": "Popular",
@@ -2197,7 +2205,6 @@
       "endpointsCount": "endpoints",
       "invalidJson": "Request JSON is invalid. Check syntax and try again.",
       "requestCancelled": "Request cancelled",
-      "statusCodesTitle": "Response status codes",
       "noKeysYet": "No API keys yet",
       "noKeysHint": "Create a key above to save your own sandbox data and track usage.",
       "sandboxKeyHint": "Tip: enter your API key in the Playground first to restore or export sandbox records.",

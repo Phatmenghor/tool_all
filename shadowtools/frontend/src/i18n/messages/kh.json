@@ -2092,8 +2092,6 @@
       "copyUrl": "ចម្លង URL",
       "personal": "ទិន្នន័យផ្ទាល់ខ្លួន",
       "guest": "សោរួមលំនាំដើម",
-      "options": "ជម្រើស",
-      "codeSamples": "កូដគំរូ",
       "apiKeyLabel": "សោ API",
       "apiKeyPlaceholder": "X-API-Key",
       "tokenLabel": "តូខឹនសាកល្បង",
@@ -2119,16 +2117,26 @@
       "deleteTitle": "លុបទិន្នន័យនេះ?",
       "deleteConfirm": "លុប",
       "needSignIn": "សូមចូលគណនី",
-      "needImage": "សូមជ្រើសរើស PNG ឬ JPEG"
-    },
-    "docs": {
-      "languageLabel": "ភាសា",
-      "copyRequest": "ចម្លងសំណើ",
-      "s200": "ជោគជ័យ",
-      "s400": "ទិន្នន័យមិនត្រឹមត្រូវ",
-      "s401": "ត្រូវការសោ API",
-      "s404": "រកមិនឃើញ",
-      "s429": "លើសកម្រិតកំណត់"
+      "needImage": "សូមជ្រើសរើស PNG ឬ JPEG",
+      "request": "សំណើ",
+      "response": "ចម្លើយ",
+      "partsLabel": "ផ្នែកនៃសំណើ",
+      "copyCurl": "ចម្លង cURL",
+      "copyBody": "ចម្លង Body",
+      "copyResponse": "ចម្លងចម្លើយ",
+      "tabs": {
+        "path": "ប៉ារ៉ាម៉ែត្រផ្លូវ",
+        "query": "ប៉ារ៉ាម៉ែត្រ Query",
+        "headers": "Headers",
+        "body": "Body"
+      },
+      "sentIn": {
+        "path": "តម្លៃទាំងនេះដាក់ក្នុងផ្លូវ URL។",
+        "query": "តម្លៃទាំងនេះដាក់ក្នុង URL ក្រោយសញ្ញា “?”។ ប្រអប់ទទេមិនត្រូវបានផ្ញើទេ។",
+        "headers": "តម្លៃទាំងនេះផ្ញើជា Header នៃសំណើ។ សោ API ផ្ញើក្នុង Header X-API-Key។",
+        "body": "ទិន្នន័យនេះផ្ញើជា JSON Body។",
+        "upload": "ឯកសារទាំងនេះផ្ញើក្នុង Body ជា Form data។"
+      }
     },
     "sidebar": {
       "popular": "ពេញនិយម",
@@ -2197,7 +2205,6 @@
       "endpointsCount": "API",
       "invalidJson": "JSON នៃសំណើមិនត្រឹមត្រូវទេ។ សូមពិនិត្យទម្រង់ រួចព្យាយាមម្តងទៀត។",
       "requestCancelled": "បានបោះបង់សំណើ",
-      "statusCodesTitle": "កូដស្ថានភាពចម្លើយ",
       "noKeysYet": "មិនទាន់មានសោ API នៅឡើយទេ",
       "noKeysHint": "បង្កើតសោខាងលើដើម្បីរក្សាទុកទិន្នន័យផ្ទាល់ខ្លួន និងតាមដានការប្រើប្រាស់។",
       "sandboxKeyHint": "គន្លឹះ៖ បញ្ចូលសោ API នៅក្នុងកន្លែងសាកល្បងជាមុនសិន ដើម្បីស្តារ ឬនាំចេញទិន្នន័យ។",

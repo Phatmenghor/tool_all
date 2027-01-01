@@ -51,14 +51,6 @@ export function httpStatusColor(status: number): string {
   return "text-info";
 }
 
-/** Semantic badge surface for an HTTP status code group or code string. */
-export function httpStatusBadgeColor(code: string): string {
-  if (code.startsWith("2")) return "border-success/25 bg-success-50 text-success";
-  if (code.startsWith("4")) return "border-warning/25 bg-warning-50 text-warning";
-  if (code.startsWith("5")) return "border-error/25 bg-error-50 text-error";
-  return "border-info/25 bg-info-50 text-info";
-}
-
 /** The first endpoint opened in the playground. */
 export const DEFAULT_OPERATION = "get_api_v1_ecommerce_products";
 
@@ -77,21 +69,26 @@ export type Translate = (key: string, vars?: Record<string, string | number>) =>
 /** Pretty-prints a value as JSON. */
 export const formatJson = (value: unknown) => JSON.stringify(value, null, 2);
 
-/** Formats a JSON value as a valid Python literal (True / False / None). */
-export function toPythonLiteral(value: unknown, level = 0): string {
-  if (value === null || value === undefined) return "None";
-  if (typeof value === "boolean") return value ? "True" : "False";
-  if (typeof value === "number") return Number.isFinite(value) ? String(value) : "None";
-  if (typeof value === "string") return JSON.stringify(value);
-  const pad = "  ".repeat(level);
-  const inner = "  ".repeat(level + 1);
-  if (Array.isArray(value)) {
-    if (value.length === 0) return "[]";
-    return `[\n${value.map((item) => `${inner}${toPythonLiteral(item, level + 1)}`).join(",\n")}\n${pad}]`;
-  }
-  const entries = Object.entries(value as Record<string, unknown>);
-  if (entries.length === 0) return "{}";
-  return `{\n${entries.map(([k, v]) => `${inner}${JSON.stringify(k)}: ${toPythonLiteral(v, level + 1)}`).join(",\n")}\n${pad}}`;
+/** Quotes a value for a POSIX shell. */
+const shellQuote = (text: string) => `'${text.replaceAll("'", "'\\''")}'`;
+
+interface CurlRequest {
+  method: string;
+  url: string;
+  headers: [string, string][];
+  body?: string;
+  /** Multipart parts as `field=@file name`. */
+  files?: string[];
+}
+
+/** A complete runnable cURL command for one request. */
+export function buildCurl({ method, url, headers, body, files = [] }: CurlRequest): string {
+  return [
+    `curl -X ${method} ${shellQuote(url)}`,
+    ...headers.map(([name, value]) => `-H ${shellQuote(`${name}: ${value}`)}`),
+    ...(body === undefined ? [] : [`--data-raw ${shellQuote(body)}`]),
+    ...files.map((file) => `-F ${shellQuote(file)}`),
+  ].join(" \\\n  ");
 }
 
 /** Saves text as a file in the browser. */

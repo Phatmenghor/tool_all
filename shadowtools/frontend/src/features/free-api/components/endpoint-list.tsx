@@ -2,7 +2,7 @@
 
 /* Free API: one product's endpoints on the left, the selected one's request and response on the right. */
 import { ChevronRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AppButton, AppCard, AppSearchInput } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -19,15 +19,50 @@ const groupOf = (op: Operation) => {
 
 /** Resources in the order you would build them: master data first, then what depends on it. */
 const STEPS: Record<Product, string[]> = {
-  ecommerce: ["categories", "brands", "products", "banners", "coupons", "addresses", "carts", "cart-items", "checkout", "orders", "order-items", "payments", "reviews", "wishlists", "dashboard"],
-  movie: ["genres", "countries", "directors", "actors", "movies", "banners", "watchlists", "continue-watching", "histories", "favorites", "ratings", "reviews", "comments", "dashboard"],
+  ecommerce: [
+    "categories",
+    "brands",
+    "products",
+    "banners",
+    "coupons",
+    "addresses",
+    "carts",
+    "cart-items",
+    "checkout",
+    "orders",
+    "order-items",
+    "payments",
+    "reviews",
+    "wishlists",
+    "dashboard",
+  ],
+  movie: [
+    "genres",
+    "countries",
+    "directors",
+    "actors",
+    "movies",
+    "banners",
+    "watchlists",
+    "continue-watching",
+    "histories",
+    "favorites",
+    "ratings",
+    "reviews",
+    "comments",
+    "dashboard",
+  ],
 };
 const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"];
 
 /** The calls most people want first, pinned above the resource groups. */
 const POPULAR: Record<Product, string[]> = {
-  ecommerce: ["categories", "brands", "products", "products/{id}", "orders"].map((x) => `get ecommerce/${x}`).concat("post ecommerce/products", "post ecommerce/checkout"),
-  movie: ["genres", "directors", "actors", "movies", "movies/{id}"].map((x) => `get movie/${x}`).concat("post movie/movies", "post movie/reviews"),
+  ecommerce: ["categories", "brands", "products", "products/{id}", "orders"]
+    .map((x) => `get ecommerce/${x}`)
+    .concat("post ecommerce/products", "post ecommerce/checkout"),
+  movie: ["genres", "directors", "actors", "movies", "movies/{id}"]
+    .map((x) => `get movie/${x}`)
+    .concat("post movie/movies", "post movie/reviews"),
 };
 const callOf = (op: Operation) => `${op.method.toLowerCase()} ${op.path.slice("/api/v1/".length)}`;
 
@@ -46,6 +81,11 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
   const query = search.trim().toLowerCase();
   const preview = useRef<HTMLDivElement>(null);
   const selected = contract.find((o) => o.id === openId) ?? contract.find((o) => o.id === PRODUCT_OPERATION[product])!;
+
+  // the preview keeps its own scroll position, so a newly shown endpoint starts at its top
+  useEffect(() => {
+    if (preview.current) preview.current.scrollTop = 0;
+  }, [selected.id]);
 
   /** On a narrow screen the preview sits under the list, so bring it into view. */
   function choose(id: string) {
@@ -69,8 +109,9 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
   ];
 
   return (
-    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <AppCard className="flex max-h-[45vh] min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-3 lg:sticky lg:top-4 lg:max-h-[80vh]">
+    // wide screens: both columns fill what is left of the viewport under the header and key bar, and scroll on their own
+    <div className="grid min-w-0 items-start gap-4 lg:h-[max(28rem,calc(100dvh-var(--header-height)-13rem))] lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:items-stretch">
+      <AppCard className="flex max-h-[45dvh] min-h-0 min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-3 lg:max-h-none">
         <AppSearchInput
           aria-label={t("freeApi.sidebar.search")}
           placeholder={t("freeApi.sidebar.search")}
@@ -79,14 +120,19 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           onChange={(e) => setSearch(e.target.value)}
           onClear={() => setSearch("")}
         />
-        <div className="min-h-0 flex-1 overflow-auto">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {groups.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{freeApiLabel(t, "noEndpoints")}</p>}
           {groups.map(([name, ops]) => (
             <details key={name} className="group" open>
               <summary className="flex min-h-[var(--control-md)] cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm font-medium capitalize hover:bg-muted/50 coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
-                <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
+                <ChevronRight
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
+                  aria-hidden="true"
+                />
                 <span className="min-w-0 flex-1 truncate">
-                  {STEPS[product].includes(name) && <span className="tabular-nums text-muted-foreground">{STEPS[product].indexOf(name) + 1}. </span>}
+                  {STEPS[product].includes(name) && (
+                    <span className="tabular-nums text-muted-foreground">{STEPS[product].indexOf(name) + 1}. </span>
+                  )}
                   {name.replaceAll("-", " ")}
                 </span>
                 <span className="text-xs tabular-nums text-muted-foreground">{ops.length}</span>
@@ -114,7 +160,10 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           ))}
         </div>
       </AppCard>
-      <div ref={preview} className="min-w-0 scroll-mt-4">
+      <div
+        ref={preview}
+        className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-1"
+      >
         <PlaygroundPanel key={selected.id} op={selected} docs={false} hideKey apiKey={apiKey} onApiKey={onApiKey} />
       </div>
     </div>

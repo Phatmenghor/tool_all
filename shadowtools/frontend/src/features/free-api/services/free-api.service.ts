@@ -76,27 +76,3 @@ export async function isFreeApiOnline(): Promise<boolean> {
     return false;
   }
 }
-
-/** Builds the Postman collection for every documented endpoint, including auth headers and sample JSON bodies. */
-export function buildPostmanCollection(operations: Operation[]) {
-  return {
-    info: { name: "ShadowTools Free API", schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
-    item: operations.map((o) => {
-      const accountOnly = o.path.includes("/api-keys");
-      const sendsJson = ["POST", "PUT", "PATCH"].includes(o.method) && !o.upload;
-      const header = [
-        accountOnly ? { key: "Authorization", value: "Bearer YOUR_ACCESS_TOKEN" } : { key: "X-API-Key", value: "YOUR_API_KEY" },
-        ...(sendsJson ? [{ key: "Content-Type", value: "application/json" }] : []),
-      ];
-      return {
-        name: o.id,
-        request: {
-          method: o.method,
-          header,
-          url: (accountOnly ? platformOrigin : freeApiOrigin) + o.path.replace("{id}", "1"),
-          ...(sendsJson ? { body: { mode: "raw", raw: JSON.stringify(o.example, null, 2) } } : {}),
-        },
-      };
-    }),
-  };
-}

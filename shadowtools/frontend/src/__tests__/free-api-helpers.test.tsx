@@ -1,33 +1,20 @@
 import { expect, it } from "vitest";
-import { buildRequestSnippet } from "@/features/free-api/components/docs-snippets";
-import { remaining, toPythonLiteral } from "@/features/free-api/components/ui";
-import { buildPostmanCollection } from "@/features/free-api/services/free-api.service";
+import { buildCurl, remaining } from "@/features/free-api/components/ui";
 
-const op = {
-  id: "x",
-  method: "POST",
-  path: "/api/v1/ecommerce/products",
-  description: "",
-  security: [],
-  query: [],
-  example: { name: "O'Neil", active: true, note: null },
-  upload: false,
-};
-
-it("writes Python literals, not JSON", () => {
-  expect(toPythonLiteral({ a: [true, false, null], b: {} })).toBe('{\n  "a": [\n    True,\n    False,\n    None\n  ],\n  "b": {}\n}');
+it("builds a runnable cURL command and escapes single quotes for the shell", () => {
+  const curl = buildCurl({
+    method: "POST",
+    url: "http://h/p?a=1",
+    headers: [["X-API-Key", "k"]],
+    body: '{"name":"O\'Neil"}',
+  });
+  expect(curl).toBe("curl -X POST 'http://h/p?a=1' \\\n  -H 'X-API-Key: k' \\\n  --data-raw '{\"name\":\"O'\\''Neil\"}'");
 });
 
-it("escapes a single quote in the cURL body for the shell", () => {
-  expect(buildRequestSnippet("cURL", op, "http://h/p", true)).toContain("O'\\''Neil");
+it("sends no header or body that was not given", () => {
+  expect(buildCurl({ method: "GET", url: "http://h/p", headers: [] })).toBe("curl -X GET 'http://h/p'");
 });
 
 it("formats remaining hours", () => {
   expect([remaining(-3), remaining(23.9), remaining(24), remaining(49)]).toEqual(["0 h", "23 h", "1 d", "2 d 1 h"]);
-});
-
-it("puts auth, content type and the body into the Postman request", () => {
-  const request = buildPostmanCollection([op]).item[0].request;
-  expect(request.header.map((h) => h.key)).toEqual(["X-API-Key", "Content-Type"]);
-  expect(JSON.parse(request.body!.raw)).toEqual(op.example);
 });
