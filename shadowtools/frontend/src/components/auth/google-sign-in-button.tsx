@@ -2,7 +2,7 @@
 
 /** Google sign in button component (auth area). */
 import { getGoogleClientId } from "@/config/env";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { loadGoogleIdentity, type GoogleCredentialResponse } from "@/lib/google-identity";
 import { showToast } from "@/components/shared/common/show-toast";
@@ -10,6 +10,7 @@ import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { googleLoginService } from "@/features/auth/store/thunks/auth-thunks";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { getErrorMessage } from "@/lib/errors";
+import { AppButton } from "@/components/custom/app-button";
 import { useLatest } from "@/hooks/use-latest";
 
 /** "or" divider + the official Google button. Renders nothing when NEXT_PUBLIC_GOOGLE_CLIENT_ID is not set. */
@@ -24,12 +25,13 @@ export function GoogleSignInButton({
   const clientId = getGoogleClientId();
   const { t } = useOptionalI18n();
   const { dispatch } = useAuthState();
+  const [failed, setFailed] = useState(false);
   const holder = useRef<HTMLDivElement>(null);
   // always call the latest handlers without re-initialising Google on every render
   const handlers = useLatest({ onSuccess, dispatch, t });
 
   useEffect(() => {
-    if (!clientId) return;
+    if (!clientId || failed) return;
     let cancelled = false;
     loadGoogleIdentity()
       .then(() => {
@@ -59,12 +61,12 @@ export function GoogleSignInButton({
         });
       })
       .catch(() => {
-        /* offline / blocked script: the email form keeps working */
+        if (!cancelled) setFailed(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [clientId, handlers]);
+  }, [clientId, handlers, failed]);
 
   if (!clientId) return null;
   return (
@@ -76,7 +78,18 @@ export function GoogleSignInButton({
           <span className="h-px flex-1 bg-border" />
         </div>
       )}
-      <div ref={holder} className="flex min-h-10 w-full justify-center" aria-label={t("auth.continueWithGoogle")} />
+      {failed ? (
+        <div className="space-y-2 text-center text-sm">
+          <p role="alert" className="text-destructive">
+            {t("errors.googleLoad")}
+          </p>
+          <AppButton type="button" variant="outline" onClick={() => setFailed(false)}>
+            {t("common.retry")}
+          </AppButton>
+        </div>
+      ) : (
+        <div ref={holder} className="flex min-h-10 w-full justify-center" aria-label={t("auth.continueWithGoogle")} />
+      )}
     </div>
   );
 }

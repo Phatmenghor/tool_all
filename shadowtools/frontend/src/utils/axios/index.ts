@@ -79,7 +79,12 @@ export async function refreshAuthSession(): Promise<UserAuthResponseModel | null
   const locked = async (): Promise<UserAuthResponseModel | null> =>
     navigator.locks ? await navigator.locks.request("shadowtools-auth-refresh", refresh) : refresh();
   activeRefreshPromise = locked()
-    .catch(() => null)
+    .catch((error: unknown) => {
+      const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+      if (status === 401 || status === 403) return null;
+      const message = tError(status ? "errors.friendly.503" : "errors.friendly.network");
+      throw Object.assign(new Error(message), { retryable: true, code: status ? "ERR_BAD_RESPONSE" : "ERR_NETWORK" });
+    })
     .finally(() => {
       activeRefreshPromise = null;
     });
@@ -390,19 +395,19 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       const err = error as AxiosError;
       const originalConfig = err.config as InternalAxiosRequestConfig | undefined;
 
-      if (err.response?.status === 401 && isBrowser) {
+      if (err.response?.status === 401 && isBrowser && requiresAuth) {
         const reqUrl = originalConfig?.url ?? "";
-        const skipRefresh = SKIP_REFRESH_PATHS.some((p) => reqUrl.includes(p));
+        if (SKIP_REFRESH_PATHS.some((p) => reqUrl.split("?")[0].endsWith(p))) return Promise.reject(error);
         const failedBearer = originalConfig?.headers.get("Authorization");
         const refreshAtFailure = getRefreshToken();
         const current = getToken();
         const usedOlderAccess = Boolean(current && failedBearer && failedBearer !== `Bearer ${current}`);
-        if (usedOlderAccess && requiresAuth) {
+        if (usedOlderAccess) {
           const failedSession = sessionId(failedBearer);
           if (!failedSession || failedSession !== sessionId(current)) return Promise.reject(error);
         }
 
-        if (requiresAuth && originalConfig && !originalConfig._retry && !skipRefresh) {
+        if (originalConfig && !originalConfig._retry) {
           originalConfig._retry = true;
           // A late 401 may belong to a request sent before rotation completed.
           const accessToken = current && failedBearer !== `Bearer ${current}` ? current : (await refreshAuthSession())?.accessToken;

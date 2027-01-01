@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 const dispatch = vi.fn();
 const toastError = vi.fn();
@@ -17,8 +17,9 @@ vi.mock("@/features/auth/store/thunks/auth-thunks", async (importOriginal) => {
   return { ...actual, googleLoginService: wrapped };
 });
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { error: (m: string) => toastError(m), success: vi.fn() } }));
-vi.mock("@/lib/google-identity", () => ({ loadGoogleIdentity: () => Promise.resolve() }));
+vi.mock("@/lib/google-identity", () => ({ loadGoogleIdentity: vi.fn(() => Promise.resolve()) }));
 
+import { loadGoogleIdentity } from "@/lib/google-identity";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { googleLoginService } from "@/features/auth/store/thunks/auth-thunks";
 import authReducer from "@/features/auth/store/slice/auth-slice";
@@ -63,6 +64,16 @@ describe("<GoogleSignInButton />", () => {
     expect(screen.getByRole("separator")).toHaveTextContent("or");
     await waitFor(() => expect(renderButton).toHaveBeenCalledTimes(1));
     expect(renderButton.mock.calls[0][1]).toMatchObject({ text: "continue_with", theme: "outline" });
+  });
+
+  it("offers a retry after a Google script error", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GOOGLE_CLIENT_ID", "abc.apps.googleusercontent.com");
+    vi.mocked(loadGoogleIdentity).mockRejectedValueOnce(new Error("offline"));
+    render(<GoogleSignInButton onSuccess={() => {}} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not load Google sign-in");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(renderButton).toHaveBeenCalledTimes(1));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("sends the credential to the backend and reports the session", async () => {

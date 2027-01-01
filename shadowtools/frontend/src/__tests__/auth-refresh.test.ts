@@ -5,7 +5,7 @@ vi.mock("sonner", () => ({ toast: { message: vi.fn(), error: vi.fn(), success: v
 
 import { clearToken, getRefreshToken, getToken, hasAuthSession, storeRefreshToken, storeToken } from "@/utils/local-storage/token";
 import { clearUserInfo, getUserInfo, storeUserInfo } from "@/utils/local-storage/userInfo";
-import { AUTH_REFRESHED_EVENT, axiosClientWithAuth, refreshAuthSession } from "@/utils/axios";
+import { AUTH_REFRESHED_EVENT, axiosClient, axiosClientWithAuth, refreshAuthSession } from "@/utils/axios";
 
 function ensureMemoryLocalStorage() {
   if (typeof window.localStorage?.clear === "function") return;
@@ -210,20 +210,47 @@ describe("persistent token cookies and auto-refresh", () => {
     expect(authorize).toHaveBeenCalledTimes(2);
   });
 
+  async function unauthorized(config: InternalAxiosRequestConfig): Promise<never> {
+    throw new AxiosError(
+      "Unauthorized",
+      "401",
+      config,
+      {},
+      {
+        status: 401,
+        statusText: "Unauthorized",
+        headers: new AxiosHeaders(),
+        config,
+        data: { success: false },
+      },
+    );
+  }
+
+  it.each(["login", "google"])("keeps the current session after a failed %s", async (path) => {
+    storeToken("current");
+    storeRefreshToken("valid");
+    const refresh = vi.spyOn(axios, "post");
+    await expect(axiosClient.post(`/api/v1/auth/${path}`, {}, { adapter: unauthorized })).rejects.toThrow("Unauthorized");
+    expect(refresh).not.toHaveBeenCalled();
+    expect(getToken()).toBe("current");
+    expect(getRefreshToken()).toBe("valid");
+  });
+
+  it.each(["ECONNABORTED", "ERR_NETWORK"])("preserves credentials on refresh failure %s", async (code) => {
+    storeToken("expired");
+    storeRefreshToken("valid");
+    vi.spyOn(axios, "post").mockRejectedValue(new AxiosError("Temporary failure", code));
+    await expect(axiosClientWithAuth.get("/profile", { adapter: unauthorized })).rejects.toMatchObject({ retryable: true });
+    expect(getToken()).toBe("expired");
+    expect(getRefreshToken()).toBe("valid");
+  });
+
   it("clears tokens when /api/v1/auth/refresh fails", async () => {
     storeToken("expired-access");
     storeRefreshToken("bad-refresh");
 
-    vi.spyOn(axios, "post").mockRejectedValue(new Error("Refresh expired"));
-    axiosClientWithAuth.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
-      throw new AxiosError(
-        "Unauthorized",
-        "401",
-        config,
-        {},
-        { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } },
-      );
-    };
+    vi.spyOn(axios, "post").mockRejectedValue(Object.assign(new AxiosError("Refresh expired"), { response: { status: 401 } }));
+    axiosClientWithAuth.defaults.adapter = unauthorized;
 
     await expect(axiosClientWithAuth.get("/api/v1/users/profile")).rejects.toThrow();
     expect(getToken()).toBeUndefined();

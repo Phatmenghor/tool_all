@@ -35,11 +35,17 @@ export function loadGoogleIdentity(): Promise<void> {
     s.src = GSI_SRC;
     s.async = true;
     s.defer = true;
-    s.onload = () => resolve();
-    s.onerror = () => {
+    const timeout = window.setTimeout(() => finish(false), 15000);
+    function finish(ready: boolean) {
+      window.clearTimeout(timeout);
+      s.onload = s.onerror = null;
+      if (ready) return resolve();
+      s.remove();
       loading = null;
       reject(new Error(runtimeT("errors.googleLoad")));
-    };
+    }
+    s.onload = () => finish(Boolean(window.google?.accounts?.id));
+    s.onerror = () => finish(false);
     document.head.appendChild(s);
   });
   return loading;
