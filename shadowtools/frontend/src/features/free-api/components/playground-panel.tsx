@@ -54,7 +54,10 @@ type Part = "path" | "query" | "headers" | "body";
 const TABS = ["request", "code"] as const;
 type Tab = (typeof TABS)[number];
 
-const inputGrid = "grid grid-cols-1 gap-2 sm:grid-cols-2";
+/** Layout follows the width of the panel or card, not of the screen: the endpoint list beside it can be resized. */
+const container = "[container-type:inline-size]";
+const inputGrid = "grid grid-cols-[minmax(0,1fr)] gap-2 [@container(min-width:24rem)]:grid-cols-2";
+const queryGrid = cn(inputGrid, "[@container(min-width:40rem)]:grid-cols-3");
 /** Small controls; touch pointers keep their larger target from the shared components. */
 const smallField = "h-[var(--control-sm)] rounded-[var(--r-control-sm)]";
 
@@ -62,8 +65,8 @@ const smallField = "h-[var(--control-sm)] rounded-[var(--r-control-sm)]";
 const NO_BODY =
   /\/(auth\/logout|sandbox\/reset(\/(ecommerce|movie))?|api-keys\/\{id\}\/(disable|enable|regenerate|reset|revoke)|ecommerce\/orders\/\{id\}\/cancel)$/;
 
-/** Button text that small screens keep for screen readers only, leaving the icon. */
-const label = (text: string) => <span className="max-sm:sr-only">{text}</span>;
+/** Button text that narrow containers keep for screen readers only, leaving the icon. */
+const label = (text: string) => <span className="sr-only [@container(min-width:36rem)]:not-sr-only">{text}</span>;
 
 const smallEmpty = "gap-1.5 border-dashed bg-muted/20 py-3 [&>span]:h-9 [&>span]:w-9";
 
@@ -280,7 +283,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
           className={smallEmpty}
         />
       )}
-      {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
+      {result?.mediaUrl && mediaIsVideo && <video className="max-w-full" src={result.mediaUrl} controls />}
       {/* a blob: URL cannot go through next/image */}
       {result?.mediaUrl && !mediaIsVideo && <AppImage local src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}
       {result && !result.mediaUrl && !!result.text.trim() && (
@@ -354,44 +357,53 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   );
 
   return (
-    <div className="min-w-0 space-y-3">
+    <div className={cn("min-w-0 space-y-3", container)}>
       {/* pinned under the app header while the panel scrolls */}
       <div className="sticky top-[var(--header-height)] z-10 flex flex-wrap items-center gap-1.5 bg-background py-1.5">
         <h2 className="flex min-w-0 flex-1 basis-64 items-center gap-2 rounded-xl border border-border bg-muted/30 px-2.5 py-1 font-mono text-xs">
           <AppBadge variant="outline" className={cn("shrink-0 font-mono", methodBadgeColors[op.method])}>
             {op.method}
           </AppBadge>
-          <span className="min-w-0 break-all max-sm:line-clamp-2" title={url}>
+          <span className="line-clamp-2 min-w-0 break-all [@container(min-width:36rem)]:line-clamp-none" title={url}>
             {url}
           </span>
         </h2>
-        <AppButton
-          variant="outline"
-          size="sm"
-          leftIcon={<Copy />}
-          title={t("freeApi.playground.copyUrl")}
-          onClick={() => void copyText(url, { announce: true })}
-        >
-          {label(t("freeApi.playground.copyUrl"))}
-        </AppButton>
-        <AppButton variant="outline" size="sm" leftIcon={<Terminal />} title={t("freeApi.playground.copyCurl")} onClick={copyCurl}>
-          {label(t("freeApi.playground.copyCurl"))}
-        </AppButton>
-        {!docs && (
-          <AppButton size="sm" leftIcon={<Send />} disabled={busy} title={t("freeApi.playground.hint")} onClick={() => send()}>
-            {label(t("freeApi.playground.send"))}
+        <div className="ml-auto flex max-w-full flex-wrap justify-end gap-1.5">
+          <AppButton
+            variant="outline"
+            size="sm"
+            leftIcon={<Copy />}
+            title={t("freeApi.playground.copyUrl")}
+            onClick={() => void copyText(url, { announce: true })}
+          >
+            {label(t("freeApi.playground.copyUrl"))}
           </AppButton>
-        )}
-        {busy && (
-          <AppButton variant="outline" size="sm" leftIcon={<X />} title={t("freeApi.common.cancel")} onClick={() => abort.current?.abort()}>
-            {label(t("freeApi.common.cancel"))}
+          <AppButton variant="outline" size="sm" leftIcon={<Terminal />} title={t("freeApi.playground.copyCurl")} onClick={copyCurl}>
+            {label(t("freeApi.playground.copyCurl"))}
           </AppButton>
-        )}
+          {!docs && (
+            <AppButton size="sm" leftIcon={<Send />} disabled={busy} title={t("freeApi.playground.hint")} onClick={() => send()}>
+              {label(t("freeApi.playground.send"))}
+            </AppButton>
+          )}
+          {busy && (
+            <AppButton
+              variant="outline"
+              size="sm"
+              leftIcon={<X />}
+              title={t("freeApi.common.cancel")}
+              onClick={() => abort.current?.abort()}
+            >
+              {label(t("freeApi.common.cancel"))}
+            </AppButton>
+          )}
+        </div>
       </div>
-      <p className="text-xs text-muted-foreground">{op.description}</p>
+      <p className="break-words text-xs text-muted-foreground">{op.description}</p>
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
-      <div className={cn("grid items-start gap-3", !docs && "xl:grid-cols-2")}>
-        <AppCard className={cn(panel, "@container")}>
+      {/* side by side only when request and response each get about 26rem */}
+      <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-3", !docs && "[@container(min-width:53rem)]:grid-cols-2")}>
+        <AppCard className={cn(panel, container)}>
           <AppTabs<Tab>
             look="segmented"
             panelIdPrefix={tabsId}
@@ -430,7 +442,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                     )}
                     {value === "query" && (
                       // its own scroll area, so a long list never pushes the headers, body and response away
-                      <div className="@2xl:grid-cols-3 grid max-h-[40vh] grid-cols-2 gap-2 overflow-y-auto overscroll-contain p-0.5">
+                      <div className={cn(queryGrid, "max-h-[40vh] overflow-y-auto overscroll-contain p-0.5")}>
                         {op.query.map((k) => (
                           <label key={k} className="block min-w-0 space-y-0.5 font-mono text-xs">
                             <span className="block truncate" title={k}>
@@ -447,7 +459,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                       </div>
                     )}
                     {value === "headers" && (
-                      <div className={hideKey ? "grid grid-cols-1" : inputGrid}>
+                      <div className={hideKey ? "grid grid-cols-[minmax(0,1fr)]" : inputGrid}>
                         {!hideKey && (
                           <label className="block min-w-0 space-y-1 text-xs">
                             {apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}
@@ -583,7 +595,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
           )}
         </AppCard>
         {!docs && (
-          <AppCard className={`${panel} resize overflow-auto`}>
+          <AppCard className={cn(panel, container, "resize overflow-auto")}>
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-xs font-semibold">{t("freeApi.playground.response")}</h3>
               <AppButton
@@ -600,7 +612,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
             <AppDialog open={zoom} onOpenChange={setZoom}>
               <AppDialogContent
                 aria-describedby={undefined}
-                className="flex h-[95dvh] w-[96vw] max-w-none flex-col gap-3 overflow-hidden sm:max-w-none"
+                className={cn("flex h-[95dvh] w-[96vw] max-w-none flex-col gap-3 overflow-hidden sm:max-w-none", container)}
               >
                 <AppDialogTitle className="text-sm font-semibold">{t("freeApi.playground.response")}</AppDialogTitle>
                 {zoom && responseContent(true)}

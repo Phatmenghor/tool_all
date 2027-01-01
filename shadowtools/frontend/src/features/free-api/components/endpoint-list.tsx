@@ -2,12 +2,13 @@
 
 /* Free API: one product's endpoints on the left, the selected one's request and response on the right. */
 import { ChevronRight } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AppButton, AppCard, AppSearchInput } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import contract from "../free-api-contract.json";
 import { Operation } from "../store/models/free-api-models";
+import ListResizer, { useListWidth } from "./list-resizer";
 import PlaygroundPanel from "./playground-panel";
 import { freeApiLabel, methodColors, Product, PRODUCT_OPERATION, productOf } from "./ui";
 
@@ -82,6 +83,8 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const preview = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const { width, track } = useListWidth();
   const selected = contract.find((o) => o.id === openId) ?? contract.find((o) => o.id === PRODUCT_OPERATION[product])!;
 
   /** Brings the preview into view when it sits under the list (narrow screens) or its top is scrolled past. */
@@ -108,8 +111,14 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
 
   return (
     // wide screens: the list stays in view with its own scroll; the right column scrolls with the page
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <AppCard className="flex max-h-[34dvh] min-h-0 min-w-0 flex-col gap-1.5 overflow-hidden rounded-2xl p-2 sm:max-h-[45dvh] lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]">
+    <div
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 lg:grid-cols-[var(--list-track)_0.75rem_minmax(0,1fr)] lg:gap-x-0"
+      style={{ "--list-track": track } as CSSProperties}
+    >
+      <AppCard
+        ref={list}
+        className="flex max-h-[34dvh] min-h-0 min-w-0 flex-col gap-1.5 overflow-hidden rounded-2xl p-2 sm:max-h-[45dvh] lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]"
+      >
         <AppSearchInput
           aria-label={t("freeApi.sidebar.search")}
           className="h-[var(--control-sm)]"
@@ -159,6 +168,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           ))}
         </div>
       </AppCard>
+      <ListResizer width={width} list={list} label={t("freeApi.sidebar.resize")} />
       <div ref={preview} className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] space-y-3">
         <PlaygroundPanel key={selected.id} op={selected} docs={false} hideKey apiKey={apiKey} onApiKey={onApiKey} />
         {children}

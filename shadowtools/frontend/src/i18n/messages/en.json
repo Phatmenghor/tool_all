@@ -2147,6 +2147,7 @@
     },
     "sidebar": {
       "popular": "Popular",
+      "resize": "Resize endpoint list",
       "search": "Search endpoints"
     },
     "dashboard": {
