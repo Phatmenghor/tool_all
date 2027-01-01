@@ -95,10 +95,11 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   /** Only what applies to this call; account calls take their token from the sign-in, not from a field. */
   const hasHeaders = !docs && !accountOnly;
   const hasBody = sendsJson || op.upload;
+  // headers lead: the token is set once and applies to whatever is filled in below it
   const parts: Part[] = [
+    ...(hasHeaders ? ["headers" as const] : []),
     ...(op.path.includes("{id}") ? ["path" as const] : []),
     ...(op.query.length ? ["query" as const] : []),
-    ...(hasHeaders ? ["headers" as const] : []),
     ...(hasBody ? ["body" as const] : []),
   ];
   /** The request exactly as the fields stand; the signed-in account's own token is never copied. */
