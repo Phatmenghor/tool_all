@@ -14,7 +14,14 @@ export const CATEGORIES_LIST_ENDPOINT = A.CATEGORIES_ALL;
 export const fetchAdminCategoryTree = () => post<CategoryNode[]>(A.CATEGORIES_TREE, {});
 
 /** One node with its EN / KH texts. */
-export const fetchAdminCategory = (id: string) => post<CategoryDetail>(A.CATEGORIES_GET, { id });
+export const fetchAdminCategory = async (id: string): Promise<CategoryDetail> => {
+  // the server answers { category, translations }; screens use one flat record
+  const { category, translations } = await post<{ category: CategorySummary; translations?: CategoryDetail["translations"] }>(
+    A.CATEGORIES_GET,
+    { id },
+  );
+  return { ...category, translations };
+};
 
 /** Creates a node (a category when `parentId` is empty). */
 export const createCategory = (payload: CategoryPayload) => post<CategorySummary>(A.CATEGORIES_CREATE, payload);

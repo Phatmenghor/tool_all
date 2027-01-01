@@ -12,6 +12,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { categoriesTableColumns } from "@/components/tables/categories-table";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { translator } from "@/i18n";
 import type { CategorySummary } from "@/features/categories";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
@@ -131,6 +132,19 @@ export function CategoryList({ parent, allSubcategories = false }: Props) {
     handlers: { edit: (c) => list.openAction("edit", c.id), remove: del.setDeleting },
   });
 
+  // the detail dialog's own words follow its language switch, not the site language
+  const dt = translator(detailLocale);
+  const titleKey = level === 0 ? "admin.categories.title" : "admin.categories.subcategories";
+  const detailView = {
+    locale: detailLocale,
+    title: dt("table.detailsOf", { title: dt(titleKey) }),
+    labels: Object.fromEntries(
+      categoriesTableColumns({ t: dt, level, handlers: { edit: () => undefined, remove: () => undefined } })
+        .filter((c) => c.key !== "actions")
+        .map((c) => [c.key, c.label]),
+    ),
+  };
+
   const creating = list.ui.action === "create";
   const save = async (id: string | null, payload: CategoryPayload) => {
     if (id) return list.updateItem(full(await updateCategory(id, payload)));
@@ -193,6 +207,7 @@ export function CategoryList({ parent, allSubcategories = false }: Props) {
         detailHide={DETAIL_HIDE}
         detailItem={inLocale}
         detailHeaderActions={() => localeSwitch}
+        detailView={detailView}
         viewKey={list.ui.action === "view" ? (list.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(c) => list.openAction("edit", c.id)}
