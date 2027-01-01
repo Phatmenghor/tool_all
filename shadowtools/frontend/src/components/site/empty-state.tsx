@@ -43,7 +43,7 @@ export function EmptyState({ variant = "default", icon, title, description, acti
         className,
       )}
     >
-      <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", cfg.wrap)}>
+      <span className={cn("icon-tile flex h-12 w-12 items-center justify-center rounded-2xl", cfg.wrap)}>
         {icon ?? <DefaultIcon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />}
       </span>
       <div className="min-w-0 max-w-full space-y-1">

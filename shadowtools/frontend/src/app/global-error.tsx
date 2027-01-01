@@ -33,7 +33,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <div className="mb-6 flex justify-center">
             <BrandLogo />
           </div>
-          <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+          <div className="icon-tile relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
             <ServerCrash className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />
             <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-card">
               <AlertCircle className="h-4 w-4 text-destructive" aria-hidden="true" />

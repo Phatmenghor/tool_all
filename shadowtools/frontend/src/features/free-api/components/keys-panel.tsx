@@ -7,9 +7,11 @@ import { AppAlert, AppBadge, AppButton, AppCard, AppInput, AppSelect } from "@/c
 import { ConfirmModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
+import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { ApiKey, DEFAULT_RETENTION_DAYS, KeyAction, RETENTION_DAYS, createKeySchema } from "../store/models/free-api-models";
 import { dismissSecret } from "../store/slice/free-api-slice";
+import { freeApiOrigin } from "../services/free-api.service";
 import {
   createApiKeyService,
   deleteApiKeyService,
@@ -92,20 +94,24 @@ export default function KeysPanel({ onUseKey }: Props) {
 
   return (
     <AppCard className={panel}>
-      <h2 className="title-section">{t("freeApi.keys.title")}</h2>
-      <p role="status">{message}</p>
-      <p>
-        {t("freeApi.keys.summary", {
-          keys: keys.length,
-          active: totals.active,
-          expiring: totals.expiring,
-          expired: totals.expired,
-          requests: keys.reduce((n, k) => n + k.totalRequests, 0),
-          records: keys.reduce((n, k) => n + k.records, 0),
-        })}
+      <div className="space-y-1">
+        <h2 className="title-section">{t("freeApi.keys.title")}</h2>
+        <p className="text-sm text-muted-foreground">
+          {t("freeApi.keys.summary", {
+            keys: keys.length,
+            active: totals.active,
+            expiring: totals.expiring,
+            expired: totals.expired,
+            requests: keys.reduce((n, k) => n + k.totalRequests, 0),
+            records: keys.reduce((n, k) => n + k.records, 0),
+          })}
+        </p>
+        <p className="text-xs text-muted-foreground">{t("freeApi.keys.retentionNote")}</p>
+      </div>
+      <p role="status" className="text-sm empty:sr-only">
+        {message}
       </p>
-      <p>{t("freeApi.keys.retentionNote")}</p>
-      <form className="space-y-3" onSubmit={create}>
+      <form className="grid gap-3 sm:grid-cols-2" onSubmit={create}>
         <AppInput
           required
           maxLength={100}
@@ -128,18 +134,27 @@ export default function KeysPanel({ onUseKey }: Props) {
           onValueChange={(v) => setDays(Number(v))}
           options={RETENTION_DAYS.map((d) => ({ value: String(d), label: t("freeApi.keys.daysOption", { days: d }) }))}
         />
-        <p className="text-sm">{t("freeApi.keys.expiresOn", { date: expiry })}</p>
-        <AppButton type="submit" disabled={busy}>
+        <AppButton type="submit" disabled={busy} className="w-full sm:w-auto sm:justify-self-start">
           {t("freeApi.keys.create")}
         </AppButton>
+        <p className="text-xs text-muted-foreground sm:col-span-2">{t("freeApi.keys.expiresOn", { date: expiry })}</p>
       </form>
       {newSecret && (
         <AppAlert className="space-y-2">
-          <p>{t("freeApi.keys.secretOnce")}</p>
-          <code className="break-all">X-API-Key: {newSecret}</code>
+          <p className="font-medium">{t("freeApi.keys.secretOnce")}</p>
+          <code className="block break-all rounded-lg bg-muted/40 p-2 text-xs">X-API-Key: {newSecret}</code>
           <div className="flex flex-wrap gap-2">
             <AppButton variant="outline" size="sm" onClick={() => void copyText(newSecret, { announce: true })}>
               {t("freeApi.common.copy")}
+            </AppButton>
+            <AppButton
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                void copyText(`curl -H "X-API-Key: ${newSecret}" ${freeApiOrigin}/api/v1/ecommerce/products`, { announce: true })
+              }
+            >
+              {t("freeApi.keys.copyCurl")}
             </AppButton>
             <AppButton variant="outline" size="sm" onClick={() => onUseKey(newSecret)}>
               {t("freeApi.keys.openPlayground")}
@@ -157,28 +172,36 @@ export default function KeysPanel({ onUseKey }: Props) {
         </div>
       )}
       {keys.map((k) => (
-        <AppCard className={panel} key={k.id}>
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="min-w-0 break-all text-sm font-medium">
-              {k.name} · {k.maskedKey}
-            </h3>
-            <AppBadge variant="outline" className={keyStatusBadgeColors[k.status]}>
+        <AppCard className="min-w-0 space-y-3 rounded-xl p-4" key={k.id}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="break-words text-sm font-medium">{k.name}</h3>
+              <code className="block break-all text-xs text-muted-foreground">{k.maskedKey}</code>
+            </div>
+            <AppBadge variant="outline" className={cn("shrink-0", keyStatusBadgeColors[k.status])}>
               {keyStatusLabel(t, k.status)}
             </AppBadge>
           </div>
           {k.expiryWarning && (
-            <p role="alert" className="font-medium text-warning">
+            <p role="alert" className="text-sm font-medium text-warning">
               {expiryNotice(k.expiryWarning, t)}
             </p>
           )}
-          <p>
+          <p className="text-xs text-muted-foreground">
             {new Date(k.expiresAt).toLocaleString()} · {remaining(k.remainingHours)} · {k.totalRequests} {t("freeApi.common.requests")} ·{" "}
             {k.records} {t("freeApi.common.records")}
             {k.lastUsed ? ` · ${t("freeApi.keys.lastUsed")} ${new Date(k.lastUsed).toLocaleString()}` : ""}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {["edit", "extend", "regenerate", k.status === "DISABLED" ? "enable" : "disable", "reset", "revoke", "delete"].map((a) => (
-              <AppButton key={a} variant="outline" size="sm" disabled={busy} onClick={() => act(k, a)}>
+              <AppButton
+                key={a}
+                variant="outline"
+                size="sm"
+                className={a === "revoke" || a === "delete" ? "text-error hover:text-error" : undefined}
+                disabled={busy}
+                onClick={() => act(k, a)}
+              >
                 {t(`freeApi.keys.actions.${a}`)}
               </AppButton>
             ))}

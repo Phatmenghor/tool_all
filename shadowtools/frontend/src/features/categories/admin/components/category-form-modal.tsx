@@ -192,7 +192,7 @@ export function CategoryFormModal({ open, node, parent, parentOptions, defaultPa
             onChange={(v) => setForm((f) => ({ ...f, icon: v }))}
           />
           <div className="flex items-end gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
+            <span className="icon-tile flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
               <CategoryIcon name={form.icon} className="h-5 w-5" />
             </span>
           </div>

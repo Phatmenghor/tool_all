@@ -23,6 +23,9 @@ const OLD_CATEGORY_SLUGS = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // the dev server would otherwise write AGENTS.md files; project rules live in the repository root
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: { resolveAlias: { "@aws-sdk/client-s3": "./src/lib/empty-module.ts" } },
   trailingSlash: false,
   poweredByHeader: false,

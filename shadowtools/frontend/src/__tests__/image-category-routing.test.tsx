@@ -223,10 +223,10 @@ describe("Image category routing & filtering", () => {
     const view = await ToolPageView({ toolSlug: "jpg-to-png" });
     render(view);
 
-    // the breadcrumb and the back button both lead to the subcategory
+    // no visible trail on a tool page: the back button alone leads to the subcategory
     const links = screen.getAllByRole("link", { name: "Image Tools" });
-    expect(links.length).toBeGreaterThanOrEqual(2);
-    for (const link of links) expect(link).toHaveAttribute("href", "/categories/images-design/image-tools");
-    expect(screen.getByRole("link", { name: "Images & Design" })).toHaveAttribute("href", "/categories/images-design");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/categories/images-design/image-tools");
+    expect(screen.queryByRole("link", { name: "Images & Design" })).toBeNull();
   });
 });

@@ -57,7 +57,7 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
             {isAuthenticated ? (
               <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
             ) : (
-              <span className="grid size-9 place-items-center rounded-full bg-muted text-secondary-foreground">
+              <span className="icon-tile grid size-9 place-items-center rounded-full bg-muted text-secondary-foreground">
                 <UserRound className="size-5" strokeWidth={1.75} aria-hidden="true" />
               </span>
             )}

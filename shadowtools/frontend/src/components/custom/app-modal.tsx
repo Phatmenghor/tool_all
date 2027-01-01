@@ -73,7 +73,7 @@ export function AppModalIcon({
   return (
     <span
       className={cn(
-        "flex h-[var(--control-md)] w-[var(--control-md)] shrink-0 items-center justify-center rounded-full [&_svg]:h-5 [&_svg]:w-5",
+        "icon-tile flex h-[var(--control-md)] w-[var(--control-md)] shrink-0 items-center justify-center rounded-full [&_svg]:h-5 [&_svg]:w-5",
         TONES[tone],
         className,
       )}

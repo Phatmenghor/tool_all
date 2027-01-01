@@ -177,7 +177,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
       role="region"
     >
       <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:px-4 [&::-webkit-details-marker]:hidden">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true">
+        <span className="icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true">
           <FileArchive className="h-4 w-4" />
         </span>
         <span className="min-w-0 flex-1 truncate">{t("workspace.archiveContents")}</span>
@@ -266,7 +266,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
               >
                 <span
                   className={cn(
-                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
+                    "icon-tile flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                     /\.pdf$/i.test(i.name) ? "bg-error/10 text-error" : "bg-primary/10 text-primary",
                   )}
                   aria-hidden="true"

@@ -2059,6 +2059,13 @@
       "in3Days": "Expires in less than 3 days"
     },
     "tutorials": {
+      "groups": {
+        "products": "Products",
+        "accounts": "Keys and accounts",
+        "shop": "Files and orders",
+        "movies": "Movies",
+        "data": "Your data"
+      },
       "title": "Tutorials",
       "items": {
         "products": "How to get products",
@@ -2083,6 +2090,7 @@
       }
     },
     "keys": {
+      "copyCurl": "Copy cURL",
       "title": "My API Keys",
       "summary": "{{keys}} keys · {{active}} active · {{expiring}} expiring · {{expired}} expired · {{requests}} requests · {{records}} records",
       "retentionNote": "Your personal data will be stored for 7 days by default. You can extend the storage period before expiration.",
@@ -2155,6 +2163,7 @@
       "search": "Search endpoints"
     },
     "dashboard": {
+      "noData": "No requests yet",
       "keyLabel": "API key",
       "createFirst": "Create an API key first.",
       "totalRequests": "Total requests",

@@ -112,7 +112,7 @@ export function AppDatePicker({
           <span className={cn("flex-1 truncate", !label && "text-muted-foreground")}>
             {label ?? placeholder ?? t("sharedUi.selectDate")}
           </span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <span className="icon-tile flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
           </span>
         </button>

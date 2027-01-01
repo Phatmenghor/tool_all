@@ -382,7 +382,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               className="hidden"
               data-testid="stage-audio"
             />
-            <div className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary">
+            <div className="icon-tile grid h-14 w-14 place-items-center rounded-2xl bg-secondary">
               <Music2 className="h-6 w-6 text-muted-foreground" aria-hidden />
             </div>
             <SoundMeter analyser={analyser} playing={playing} />

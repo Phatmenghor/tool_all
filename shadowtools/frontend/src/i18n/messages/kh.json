@@ -2059,6 +2059,13 @@
       "in3Days": "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ៣ ថ្ងៃ"
     },
     "tutorials": {
+      "groups": {
+        "products": "ផលិតផល",
+        "accounts": "សោ និងគណនី",
+        "shop": "ឯកសារ និងការបញ្ជាទិញ",
+        "movies": "ភាពយន្ត",
+        "data": "ទិន្នន័យរបស់អ្នក"
+      },
       "title": "មេរៀន",
       "items": {
         "products": "របៀបទាញយកផលិតផល",
@@ -2083,6 +2090,7 @@
       }
     },
     "keys": {
+      "copyCurl": "ចម្លង cURL",
       "title": "សោ API របស់ខ្ញុំ",
       "summary": "{{keys}} សោ · {{active}} សកម្ម · {{expiring}} ជិតផុតកំណត់ · {{expired}} ផុតកំណត់ · {{requests}} សំណើ · {{records}} កំណត់ត្រា",
       "retentionNote": "ទិន្នន័យផ្ទាល់ខ្លួនរក្សាទុក ៧ ថ្ងៃតាមលំនាំដើម។ អ្នកអាចបន្ថែមមុនផុតកំណត់។",
@@ -2155,6 +2163,7 @@
       "search": "ស្វែងរក API"
     },
     "dashboard": {
+      "noData": "មិនទាន់មានសំណើ",
       "keyLabel": "សោ API",
       "createFirst": "សូមបង្កើតសោ API មុន។",
       "totalRequests": "សំណើសរុប",

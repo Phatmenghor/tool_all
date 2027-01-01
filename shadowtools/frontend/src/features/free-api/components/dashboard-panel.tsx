@@ -2,6 +2,7 @@
 
 /* Free API student dashboard: usage, request statistics and reset buttons for the chosen key. */
 import { Activity, CalendarDays, CheckCircle2, Clock, Database, HardDrive, Hourglass, XCircle } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppButton, AppCard, AppInput, AppProgress, AppSelect, StatCard } from "@/components/custom";
 import { ConfirmModal } from "@/components/shared/modal";
@@ -101,10 +102,15 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
 
   return (
     <section className="space-y-4">
-      <p role="status">{message}</p>
+      <p role="status" className="text-sm empty:sr-only">
+        {message}
+      </p>
       {keys.length === 0 ? (
-        <AppCard className={panel}>
-          <p>{t("freeApi.dashboard.createFirst")}</p>
+        <AppCard className={`${panel} flex flex-col items-center text-center`}>
+          <p className="text-sm text-muted-foreground">{t("freeApi.dashboard.createFirst")}</p>
+          <AppButton asChild size="sm">
+            <Link href="/free-api/my-keys">{t("freeApi.keys.create")}</Link>
+          </AppButton>
         </AppCard>
       ) : (
         <>
@@ -124,6 +130,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <AppCard className={panel}>
                 <h3 className="title-card">{t("freeApi.dashboard.daily")}</h3>
+                {statistics.daily.length === 0 && <p className="text-xs text-muted-foreground">{t("freeApi.dashboard.noData")}</p>}
                 {statistics.daily.map((d) => (
                   <div key={d.date} className="flex items-center gap-2 text-xs">
                     <span className="w-24 shrink-0 tabular-nums">{d.date}</span>
@@ -134,6 +141,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
               </AppCard>
               <AppCard className={panel}>
                 <h3 className="title-card">{t("freeApi.dashboard.topEndpoints")}</h3>
+                {statistics.topEndpoints.length === 0 && <p className="text-xs text-muted-foreground">{t("freeApi.dashboard.noData")}</p>}
                 {statistics.topEndpoints.map((e) => (
                   <p key={e.endpoint} className="break-all text-xs">
                     {e.count} · {e.endpoint}
@@ -162,15 +170,10 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
           <AppCard className={panel}>
             <h3 className="title-card">{t("freeApi.dashboard.restoreTitle")}</h3>
             {!apiKey && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "sandboxKeyHint")}</p>}
-            <div className="flex flex-wrap gap-2">
+            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_8rem_auto_auto] sm:items-center">
+              <AppInput aria-label={t("freeApi.dashboard.resource")} value={resource} onChange={(e) => setResource(e.target.value)} />
               <AppInput
-                className="w-full sm:w-auto"
-                aria-label={t("freeApi.dashboard.resource")}
-                value={resource}
-                onChange={(e) => setResource(e.target.value)}
-              />
-              <AppInput
-                className="w-full sm:w-auto"
+                inputMode="numeric"
                 aria-label={t("freeApi.dashboard.recordId")}
                 value={recordId}
                 onChange={(e) => setRecordId(e.target.value)}
@@ -183,9 +186,16 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
               </AppButton>
             </div>
           </AppCard>
-          <AppButton variant="outline" size="sm" onClick={() => setConfirmReset(true)}>
-            {t("freeApi.dashboard.resetAll")}
-          </AppButton>
+          <div className="flex justify-end">
+            <AppButton
+              variant="outline"
+              size="sm"
+              className="w-full text-error hover:text-error sm:w-auto"
+              onClick={() => setConfirmReset(true)}
+            >
+              {t("freeApi.dashboard.resetAll")}
+            </AppButton>
+          </div>
           <ConfirmModal
             isOpen={confirmReset}
             onClose={() => setConfirmReset(false)}

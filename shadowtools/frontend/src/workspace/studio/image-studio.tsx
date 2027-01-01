@@ -1008,7 +1008,7 @@ function EmptyStage({
           data-testid="studio-dropzone"
           className="group flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-input bg-muted px-6 py-10 text-center transition-colors hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/20 text-primary">
+          <span className="icon-tile flex h-14 w-14 items-center justify-center rounded-full bg-primary/20 text-primary">
             <Upload className="h-6 w-6" aria-hidden="true" />
           </span>
           <span className="text-base font-medium text-foreground">

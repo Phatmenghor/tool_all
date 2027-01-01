@@ -235,7 +235,7 @@ export function AppStatusPage({
       <div className="w-full max-w-xl rounded-[var(--r-card)] border border-border bg-card p-6 text-center sm:p-10">
         {/* Layered custom icon emblem */}
         <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
-          <div className={cn("flex h-20 w-20 items-center justify-center rounded-2xl", cfg.toneBg)}>
+          <div className={cn("icon-tile flex h-20 w-20 items-center justify-center rounded-2xl", cfg.toneBg)}>
             {icon ?? <MainIcon className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />}
           </div>
           <span

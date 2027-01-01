@@ -88,7 +88,7 @@ export function UploadDropArea({
         )}
       >
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/20 transition-colors group-hover:bg-primary/15"
+          className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/20 transition-colors group-hover:bg-primary/15"
           aria-hidden="true"
         >
           <Plus className="h-5 w-5" />
@@ -117,7 +117,7 @@ export function UploadDropArea({
       )}
     >
       <span className="relative flex h-14 w-14 items-center justify-center" aria-hidden="true">
-        <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-primary">
+        <span className="icon-tile relative flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-primary">
           <UploadCloud className="h-6 w-6" strokeWidth={1.75} />
         </span>
       </span>
@@ -145,7 +145,7 @@ export function FileTypeTile({ filename, status, className }: { filename: string
   return (
     <span
       className={cn(
-        "flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl ring-1 ring-inset sm:h-11 sm:w-11",
+        "icon-tile flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl ring-1 ring-inset sm:h-11 sm:w-11",
         tone,
         className,
       )}

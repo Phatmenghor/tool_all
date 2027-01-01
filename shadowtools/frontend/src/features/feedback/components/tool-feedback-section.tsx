@@ -67,7 +67,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
   return (
     <section id="feedback" aria-labelledby="feedback-title" className="scroll-mt-24 rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div className="mb-4 flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
+        <span className="icon-tile flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
           <MessageSquareHeart className="h-5 w-5" />
         </span>
         <div className="min-w-0">

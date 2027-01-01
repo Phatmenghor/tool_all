@@ -23,7 +23,7 @@ export function StatCard({ icon, label, value, hint, href, iconClassName, classN
   const card = (
     <AppCard className={cn("h-full", href && "transition-colors hover:border-border-hover hover:bg-card-hover", className)}>
       <AppCardContent className="flex items-center gap-4 p-5">
-        <div className={cn("rounded-lg bg-muted p-3 text-muted-foreground", iconClassName)}>
+        <div className={cn("icon-tile rounded-lg bg-muted p-3 text-muted-foreground", iconClassName)}>
           <AppIcon icon={icon} size="md" />
         </div>
         <div className="min-w-0">

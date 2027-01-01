@@ -40,7 +40,7 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
       <div className="flex items-start gap-2.5">
         <span
           className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+            "icon-tile flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
             bad ? "bg-destructive/10 text-destructive" : "bg-warning/10 text-warning",
           )}
           aria-hidden="true"

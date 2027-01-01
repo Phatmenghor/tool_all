@@ -1,25 +1,25 @@
 "use client";
 
 /* Free API page shell: navigation, overview, docs, playground, keys, dashboard and admin. The tab comes from the route, the endpoint from ?op=. */
-import { AlertTriangle, ArrowRight, Copy, History } from "lucide-react";
+import { AlertTriangle, ArrowRight, History } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppAlert, AppBadge, AppButton, AppCard, AppLink } from "@/components/custom";
-import { copyText } from "@/components/shared/common/copy-text";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import contract from "../free-api-contract.json";
 import { clearHistory } from "../store/slice/free-api-slice";
-import { freeApiOrigin, isFreeApiOnline } from "../services/free-api.service";
+import { isFreeApiOnline } from "../services/free-api.service";
 import AdminPanel from "./admin-panel";
 import DashboardPanel from "./dashboard-panel";
 import EndpointSidebar from "./endpoint-sidebar";
 import KeysPanel from "./keys-panel";
 import PlaygroundPanel from "./playground-panel";
+import QuickStart from "./quick-start";
 import Tutorials from "./tutorials";
-import { DEFAULT_OPERATION, freeApiLabel, panel } from "./ui";
+import { DEFAULT_OPERATION, panel } from "./ui";
 
 interface Props {
   tab: string;
@@ -54,7 +54,6 @@ export default function FreeApiScreen({ tab }: Props) {
     ["my-keys", t("freeApi.nav.myKeys")],
     ["dashboard", t("freeApi.nav.dashboard")],
   ];
-  const quickstartCurl = `curl ${freeApiOrigin}/api/v1/ecommerce/products`;
 
   function select(id: string) {
     window.history.pushState(null, "", `?op=${id}`);
@@ -122,22 +121,7 @@ export default function FreeApiScreen({ tab }: Props) {
               <Link href="/free-api/playground">{t("freeApi.overview.tryApi")}</Link>
             </AppButton>
           </div>
-          <AppCard className={panel}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted-foreground">{freeApiLabel(t, "quickstartTitle")}</span>
-              <AppButton
-                variant="outline"
-                size="sm"
-                leftIcon={<Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-                onClick={() => void copyText(quickstartCurl, { announce: true })}
-              >
-                {t("freeApi.common.copy")}
-              </AppButton>
-            </div>
-            <pre className="overflow-x-auto rounded-xl border border-border bg-muted/40 p-3 font-mono text-xs text-foreground">
-              {quickstartCurl}
-            </pre>
-          </AppCard>
+          <QuickStart />
           <Tutorials />
         </div>
       )}

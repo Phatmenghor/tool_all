@@ -403,31 +403,31 @@
 
 [data-category-tone="developer-tools"] {
   --category-icon: #2563eb;
-  --category-icon-surface: #eaf1ff;
+  --category-icon-surface: #d6e4ff;
 }
 [data-category-tone="documents"] {
   --category-icon: #dc2626;
-  --category-icon-surface: #feecec;
+  --category-icon-surface: #fdd9d9;
 }
 [data-category-tone="images-design"] {
   --category-icon: #7c3aed;
-  --category-icon-surface: #f1eafe;
+  --category-icon-surface: #e6dafd;
 }
 [data-category-tone="audio-video"] {
   --category-icon: #db2777;
-  --category-icon-surface: #fce7f3;
+  --category-icon-surface: #fbd3e8;
 }
 [data-category-tone="calculators-converters"] {
   --category-icon: #047857;
-  --category-icon-surface: #dcfce7;
+  --category-icon-surface: #bff3d3;
 }
 [data-category-tone="date-time"] {
   --category-icon: #b45309;
-  --category-icon-surface: #fef3c7;
+  --category-icon-surface: #fde7a0;
 }
 [data-category-tone="files-data"] {
   --category-icon: #0e7490;
-  --category-icon-surface: #cffafe;
+  --category-icon-surface: #b4eef6;
 }
 .dark [data-category-tone="developer-tools"] {
   --category-icon: #93b4ff;
@@ -460,6 +460,14 @@
 [data-category-tone] {
   color: var(--category-icon, hsl(var(--brand)));
   background-color: var(--category-icon-surface, hsl(var(--brand-soft)));
+  /* a thin edge in the icon's own colour keeps the tile visible on pale pages */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--category-icon, hsl(var(--brand))) 22%, transparent);
+}
+
+/* Status / brand icon tiles: a wash and edge in the icon's colour so the tile reads on light pages. */
+:root:not(.dark) .icon-tile {
+  background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent), color-mix(in srgb, currentColor 8%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
 }
 
 /* WCAG AA: muted text (#64748B) is 4.34:1 on the gray chip surface; use secondary text there. A hover:text-foreground control still changes on hover. */

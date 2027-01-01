@@ -8,7 +8,6 @@ import { ToolOpenTracker } from "@/workspace/tracking/tool-open-tracker";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
 import { ToolHeader } from "@/components/site/tool-header";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { AppBadge } from "@/components/custom";
 import { pick, ToolContentPayload, ToolDetailsSection } from "@/features/categories/components/tool-details-section";
 import { toolVisual } from "@/lib/tool-visual";
@@ -103,8 +102,7 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
       {faq.length > 0 && live && <JsonLd data={faqLd(faq)} />}
       {live && <JsonLd data={softwareLd(tool.name, d.seoDescription || tool.shortDescription || tool.name, path, "BusinessApplication")} />}
 
-      {/* The visible trail is just where the tool lives; the structured data above keeps the full path. */}
-      <div className="hidden sm:block">{trail.length > 0 && <Breadcrumbs items={trail} label={t("category.breadcrumb")} allLinks />}</div>
+      {/* No visible trail: the back button leads to where the tool lives, the structured data above keeps the full path. */}
       <ToolHeader
         title={tool.name}
         description={tool.slug === "color-picker" ? t("studio.colorPickerDescription") : (tool.shortDescription ?? undefined)}
