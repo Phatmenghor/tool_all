@@ -95,6 +95,22 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
     ...trail,
     { name: tool.name, href: path },
   ];
+  // Everything under the tool itself. The Free API shows it in its right column, beside the endpoint list.
+  const extras = (
+    <>
+      <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />
+
+      <ToolDetailsSection locale={locale} definition={definition} content={content} />
+
+      <div className="pt-6 lg:pt-8 min-[1920px]:pt-12">
+        <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
+      </div>
+
+      <Suspense key={tool.slug} fallback={null}>
+        <RelatedTools detail={d} title={t("tool.related")} />
+      </Suspense>
+    </>
+  );
   return (
     <div className="space-y-3 sm:space-y-4">
       <ScrollToTop />
@@ -121,22 +137,15 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
 
       <ToolOpenTracker slug={tool.slug} name={tool.name} enabled={tool.subcategorySlug !== "security-tools"} />
       {tool.slug === "free-api" || tool.slug === "free-movie-api" ? (
-        <FreeApi tab={tool.slug === "free-movie-api" ? "movie" : ""} kh={locale === "kh"} />
+        <FreeApi tab={tool.slug === "free-movie-api" ? "movie" : ""} kh={locale === "kh"}>
+          {extras}
+        </FreeApi>
       ) : (
-        <ToolWorkspace detail={d} content={content} />
+        <>
+          <ToolWorkspace detail={d} content={content} />
+          {extras}
+        </>
       )}
-
-      <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />
-
-      <ToolDetailsSection locale={locale} definition={definition} content={content} />
-
-      <div className="pt-6 lg:pt-8 min-[1920px]:pt-12">
-        <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
-      </div>
-
-      <Suspense key={tool.slug} fallback={null}>
-        <RelatedTools detail={d} title={t("tool.related")} />
-      </Suspense>
     </div>
   );
 }

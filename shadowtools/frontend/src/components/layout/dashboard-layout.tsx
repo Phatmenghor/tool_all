@@ -54,7 +54,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         )}
       >
         <AdminNavbar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-        <main className="dashboard-main w-full min-w-0 max-w-full flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-5 min-[1920px]:p-6">
+        <main className="dashboard-main w-full min-w-0 max-w-full flex-1 overflow-x-clip p-4 sm:p-6 lg:p-5 min-[1920px]:p-6">
           {children}
         </main>
       </div>

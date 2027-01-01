@@ -77,6 +77,9 @@ export function ToolPreviewScreen() {
   const tr = preview.translations?.[lang];
   const displayName = tr?.name?.trim() || tool.name;
   const displayShortDesc = tr?.shortDescription?.trim() || tool.shortDescription;
+  const guide = (
+    <ToolDetailsSection locale={lang} definition={detail.definition} content={preview.content as unknown as ToolContentPayload} />
+  );
 
   return (
     <div className="space-y-5 px-2 sm:space-y-6">
@@ -130,12 +133,20 @@ export function ToolPreviewScreen() {
           </AppCard>
 
           {tool.slug === "free-api" || tool.slug === "free-movie-api" ? (
-            <FreeApiScreen key={tool.slug} tab={entry.get("tab") ?? (tool.slug === "free-movie-api" ? "movie" : "")} initialOp={entry.get("op") ?? undefined} embedded />
+            <FreeApiScreen
+              key={tool.slug}
+              tab={entry.get("tab") ?? (tool.slug === "free-movie-api" ? "movie" : "")}
+              initialOp={entry.get("op") ?? undefined}
+              embedded
+            >
+              {guide}
+            </FreeApiScreen>
           ) : (
-            <ToolWorkspace key={tool.slug} detail={detail} previewMode />
+            <>
+              <ToolWorkspace key={tool.slug} detail={detail} previewMode />
+              {guide}
+            </>
           )}
-
-          <ToolDetailsSection locale={lang} definition={detail.definition} content={preview.content as unknown as ToolContentPayload} />
         </div>
       </I18nPreviewScope>
     </div>

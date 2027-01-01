@@ -136,3 +136,15 @@ it("words the expiry warnings", () => {
   expect(expiryNotice("IN_3_DAYS", t)).toContain("3 days");
   expect(expiryNotice(null, t)).toBe("");
 });
+
+it("shows the request as it would be sent on the Code tab", async () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  window.history.replaceState(null, "", "/free-api/playground?op=post_api_v1_ecommerce_products");
+  show(<FreeApi tab="playground" />);
+  fireEvent.change(await screen.findByLabelText("Request JSON"), { target: { value: '{"name":"Desk"}' } });
+  fireEvent.click(screen.getByRole("tab", { name: "Code" }));
+  const code = screen.getByRole("tabpanel").querySelector("pre")!;
+  expect(code.textContent).toContain("curl -X POST 'http");
+  expect(code.textContent).toContain(`--data-raw '{\n  "name": "Desk"\n}'`);
+  expect(code.textContent).not.toContain("X-API-Key");
+});

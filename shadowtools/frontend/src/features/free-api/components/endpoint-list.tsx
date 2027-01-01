@@ -2,7 +2,7 @@
 
 /* Free API: one product's endpoints on the left, the selected one's request and response on the right. */
 import { ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { AppButton, AppCard, AppSearchInput } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -73,24 +73,22 @@ interface Props {
   onOpen: (id: string) => void;
   apiKey: string;
   onApiKey: (value: string) => void;
+  /** Shown under the preview in the right column, so the list stays pinned beside it. */
+  children?: ReactNode;
 }
 
-export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey }: Props) {
+export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey, children }: Props) {
   const { t } = useOptionalI18n();
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const preview = useRef<HTMLDivElement>(null);
   const selected = contract.find((o) => o.id === openId) ?? contract.find((o) => o.id === PRODUCT_OPERATION[product])!;
 
-  // the preview keeps its own scroll position, so a newly shown endpoint starts at its top
-  useEffect(() => {
-    if (preview.current) preview.current.scrollTop = 0;
-  }, [selected.id]);
-
-  /** On a narrow screen the preview sits under the list, so bring it into view. */
+  /** Brings the preview into view when it sits under the list (narrow screens) or its top is scrolled past. */
   function choose(id: string) {
     onOpen(id);
-    if (window.innerWidth < 1024) requestAnimationFrame(() => preview.current?.scrollIntoView?.({ behavior: "smooth" }));
+    if (window.innerWidth < 1024 || (preview.current?.getBoundingClientRect().top ?? 0) < 0)
+      requestAnimationFrame(() => preview.current?.scrollIntoView?.({ behavior: "smooth" }));
   }
   // the product's own resources in step order, then the ones both APIs share (sign in, files, sandbox ...)
   const step = (o: Operation) => {
@@ -109,9 +107,9 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
   ];
 
   return (
-    // wide screens: both columns fill what is left of the viewport under the header and key bar, and scroll on their own
-    <div className="grid min-w-0 items-start gap-4 lg:h-[max(28rem,calc(100dvh-var(--header-height)-13rem))] lg:grid-cols-[18rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:items-stretch">
-      <AppCard className="flex max-h-[45dvh] min-h-0 min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-3 lg:max-h-none">
+    // wide screens: the list stays in view with its own scroll; the right column scrolls with the page
+    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <AppCard className="flex max-h-[45dvh] min-h-0 min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-3 lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]">
         <AppSearchInput
           aria-label={t("freeApi.sidebar.search")}
           placeholder={t("freeApi.sidebar.search")}
@@ -160,11 +158,9 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           ))}
         </div>
       </AppCard>
-      <div
-        ref={preview}
-        className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-1"
-      >
+      <div ref={preview} className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)]">
         <PlaygroundPanel key={selected.id} op={selected} docs={false} hideKey apiKey={apiKey} onApiKey={onApiKey} />
+        {children}
       </div>
     </div>
   );

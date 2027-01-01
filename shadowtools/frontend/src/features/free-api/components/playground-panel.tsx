@@ -1,7 +1,7 @@
 "use client";
 
 /* Free API request/response panel for one endpoint. Send runs the real request; responses show as JSON, raw, headers or table.
- * The request inputs are tabbed by where each value goes (path, query, headers, body). */
+ * The Request tab holds every input, grouped by where it goes; the Code tab shows the same request as cURL. */
 import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -47,6 +47,8 @@ interface Props {
 const VIEWS = ["json", "raw", "headers", "table"] as const;
 
 type Part = "path" | "query" | "headers" | "body";
+const TABS = ["request", "code"] as const;
+type Tab = (typeof TABS)[number];
 
 const inputGrid = "grid grid-cols-1 gap-3 sm:grid-cols-2";
 
@@ -64,7 +66,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const [view, setView] = useState<(typeof VIEWS)[number]>("json");
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [tab, setTab] = useState<Part>();
+  const [tab, setTab] = useState<Tab>("request");
   const tabsId = useId();
   const abort = useRef<AbortController | null>(null);
 
@@ -99,25 +101,29 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
     ...(hasHeaders ? ["headers" as const] : []),
     ...(hasBody ? ["body" as const] : []),
   ];
-  const part = tab && parts.includes(tab) ? tab : hasBody ? "body" : parts[0];
-  const counts: Partial<Record<Part, number>> = { path: 1, query: op.query.length, headers: hideKey ? 1 : 2 };
-
   /** The request exactly as the fields stand; the signed-in account's own token is never copied. */
-  function copyCurl() {
+  function curlCommand() {
     const headers: [string, string][] = [];
     if (!accountOnly && apiKey) headers.push(["X-API-Key", apiKey]);
     if (!accountOnly && token) headers.push(["Authorization", `Bearer ${token}`]);
     if (sendsJson) headers.push(["Content-Type", "application/json"]);
     const field = path.endsWith("multiple") ? "files" : "file";
-    const curl = buildCurl({
+    let pretty = body;
+    try {
+      pretty = formatJson(JSON.parse(body));
+    } catch {
+      /* shown as typed until it is valid JSON */
+    }
+    return buildCurl({
       method: op.method,
       url: new URL(url, window.location.origin).href,
       headers,
-      body: sendsJson ? body : undefined,
+      body: sendsJson ? pretty : undefined,
       files: op.upload ? Array.from(files ?? [], (file) => `${field}=@${file.name}`) : [],
     });
-    void copyText(curl, { announce: true });
   }
+
+  const copyCurl = () => void copyText(curlCommand(), { announce: true });
 
   let parsed: unknown;
   try {
@@ -254,115 +260,138 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
       <div className={cn("grid items-start gap-4", !docs && "xl:grid-cols-2")}>
         <AppCard className={panel}>
-          <h3 className="text-sm font-semibold">{t("freeApi.playground.request")}</h3>
-          {part && (
-            <>
-              <AppTabs<Part>
-                look="segmented"
-                panelIdPrefix={tabsId}
-                aria-label={t("freeApi.playground.partsLabel")}
-                className="max-w-full overflow-x-auto"
-                tabClassName="whitespace-nowrap"
-                value={part}
-                onValueChange={setTab}
-                items={parts.map((value) => ({ value, label: t(`freeApi.playground.tabs.${value}`), count: counts[value] }))}
-              />
-              <AppTabPanels idPrefix={tabsId} values={parts} activeValue={part} className="space-y-3">
-                <p className="text-xs text-muted-foreground">
-                  {t(`freeApi.playground.sentIn.${part === "body" && op.upload ? "upload" : part}`)}
-                </p>
-                {part === "path" && (
-                  <div className={inputGrid}>
-                    <label className="block space-y-1 text-sm">
-                      {t("freeApi.playground.idLabel")}
-                      <AppInput value={id} readOnly={docs} onChange={(e) => setId(e.target.value)} />
-                    </label>
-                  </div>
-                )}
-                {part === "query" && (
-                  <div className={inputGrid}>
-                    {op.query.map((k) => (
-                      <label key={k} className="block min-w-0 space-y-1 font-mono text-xs">
-                        {k}
-                        <AppInput value={params[k] || ""} readOnly={docs} onChange={(e) => setParams({ ...params, [k]: e.target.value })} />
-                      </label>
-                    ))}
-                  </div>
-                )}
-                {part === "headers" && (
-                  <div className={inputGrid}>
-                    {!hideKey && (
-                      <label className="block min-w-0 space-y-1 text-sm">
-                        {apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}
-                        <AppInput
-                          type="password"
-                          autoComplete="off"
-                          value={apiKey}
-                          placeholder={t("freeApi.playground.apiKeyPlaceholder")}
-                          aria-label={t("freeApi.playground.apiKeyLabel")}
-                          onChange={(e) => onApiKey(e.target.value)}
-                        />
-                      </label>
+          <AppTabs<Tab>
+            look="segmented"
+            panelIdPrefix={tabsId}
+            aria-label={t("freeApi.playground.partsLabel")}
+            className="max-w-full overflow-x-auto"
+            tabClassName="whitespace-nowrap"
+            value={tab}
+            onValueChange={setTab}
+            items={TABS.map((value) => ({ value, label: t(`freeApi.playground.${value}`) }))}
+          />
+          <AppTabPanels idPrefix={tabsId} values={TABS} activeValue={tab} className="space-y-4">
+            {tab === "request" ? (
+              <>
+                {!parts.length && <p className="text-xs text-muted-foreground">{t("freeApi.playground.noInputs")}</p>}
+                {parts.map((value) => (
+                  <section key={value} className="space-y-2">
+                    <h3 className="text-sm font-semibold">{t(`freeApi.playground.tabs.${value}`)}</h3>
+                    <p className="text-xs text-muted-foreground">
+                      {t(`freeApi.playground.sentIn.${value === "body" && op.upload ? "upload" : value}`)}
+                    </p>
+                    {value === "path" && (
+                      <div className={inputGrid}>
+                        <label className="block space-y-1 text-sm">
+                          {t("freeApi.playground.idLabel")}
+                          <AppInput value={id} readOnly={docs} onChange={(e) => setId(e.target.value)} />
+                        </label>
+                      </div>
                     )}
-                    <label className="block min-w-0 space-y-1 text-sm">
-                      {t("freeApi.playground.tokenLabel")}
-                      <AppInput
-                        type="password"
-                        autoComplete="off"
-                        value={token}
-                        placeholder={t("freeApi.playground.tokenPlaceholder")}
-                        onChange={(e) => setToken(e.target.value)}
-                      />
-                    </label>
-                  </div>
-                )}
-                {part === "body" && sendsJson && (
-                  <>
-                    <AppTextarea
-                      aria-label={t("freeApi.playground.bodyLabel")}
-                      className="min-h-56 font-mono text-sm"
-                      readOnly={docs}
-                      value={body}
-                      onChange={(e) => setBody(e.target.value)}
-                    />
-                    <div className="flex flex-wrap gap-2">
-                      <AppButton variant="outline" size="sm" leftIcon={<Copy />} onClick={() => void copyText(body, { announce: true })}>
-                        {t("freeApi.playground.copyBody")}
-                      </AppButton>
-                      {!docs && (
-                        <>
-                          <AppButton variant="outline" size="sm" onClick={generate}>
-                            {t("freeApi.playground.generate")}
+                    {value === "query" && (
+                      <div className={inputGrid}>
+                        {op.query.map((k) => (
+                          <label key={k} className="block min-w-0 space-y-1 font-mono text-xs">
+                            {k}
+                            <AppInput
+                              value={params[k] || ""}
+                              readOnly={docs}
+                              onChange={(e) => setParams({ ...params, [k]: e.target.value })}
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                    {value === "headers" && (
+                      <div className={inputGrid}>
+                        {!hideKey && (
+                          <label className="block min-w-0 space-y-1 text-sm">
+                            {apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}
+                            <AppInput
+                              type="password"
+                              autoComplete="off"
+                              value={apiKey}
+                              placeholder={t("freeApi.playground.apiKeyPlaceholder")}
+                              aria-label={t("freeApi.playground.apiKeyLabel")}
+                              onChange={(e) => onApiKey(e.target.value)}
+                            />
+                          </label>
+                        )}
+                        <label className="block min-w-0 space-y-1 text-sm">
+                          {t("freeApi.playground.tokenLabel")}
+                          <AppInput
+                            type="password"
+                            autoComplete="off"
+                            value={token}
+                            placeholder={t("freeApi.playground.tokenPlaceholder")}
+                            onChange={(e) => setToken(e.target.value)}
+                          />
+                        </label>
+                      </div>
+                    )}
+                    {value === "body" && sendsJson && (
+                      <>
+                        <AppTextarea
+                          aria-label={t("freeApi.playground.bodyLabel")}
+                          className="min-h-56 font-mono text-sm"
+                          readOnly={docs}
+                          value={body}
+                          onChange={(e) => setBody(e.target.value)}
+                        />
+                        <div className="flex flex-wrap gap-2">
+                          <AppButton
+                            variant="outline"
+                            size="sm"
+                            leftIcon={<Copy />}
+                            onClick={() => void copyText(body, { announce: true })}
+                          >
+                            {t("freeApi.playground.copyBody")}
                           </AppButton>
-                          {op.path.includes("{id}") && ["PUT", "PATCH"].includes(op.method) && (
-                            <AppButton variant="outline" size="sm" disabled={busy} onClick={loadExisting}>
-                              {t("freeApi.playground.loadExisting")}
-                            </AppButton>
+                          {!docs && (
+                            <>
+                              <AppButton variant="outline" size="sm" onClick={generate}>
+                                {t("freeApi.playground.generate")}
+                              </AppButton>
+                              {op.path.includes("{id}") && ["PUT", "PATCH"].includes(op.method) && (
+                                <AppButton variant="outline" size="sm" disabled={busy} onClick={loadExisting}>
+                                  {t("freeApi.playground.loadExisting")}
+                                </AppButton>
+                              )}
+                              <AppButton variant="outline" size="sm" onClick={() => setBody(formatJson(op.example))}>
+                                {t("freeApi.playground.resetExample")}
+                              </AppButton>
+                            </>
                           )}
-                          <AppButton variant="outline" size="sm" onClick={() => setBody(formatJson(op.example))}>
-                            {t("freeApi.playground.resetExample")}
-                          </AppButton>
-                        </>
-                      )}
-                    </div>
-                  </>
-                )}
-                {part === "body" && op.upload && (
-                  <>
-                    <AppInput
-                      type="file"
-                      aria-label={freeApiLabel(t, "uploadImagesLabel")}
-                      accept="image/png,image/jpeg"
-                      multiple={path.endsWith("multiple")}
-                      onChange={(e) => setFiles(e.target.files)}
-                    />
-                    {/* the file field empties when the tab is left, so the chosen files are named here */}
-                    {!!files?.length && <p className="break-all text-xs">{Array.from(files, (file) => file.name).join(", ")}</p>}
-                  </>
-                )}
-              </AppTabPanels>
-            </>
-          )}
+                        </div>
+                      </>
+                    )}
+                    {value === "body" && op.upload && (
+                      <>
+                        <AppInput
+                          type="file"
+                          aria-label={freeApiLabel(t, "uploadImagesLabel")}
+                          accept="image/png,image/jpeg"
+                          multiple={path.endsWith("multiple")}
+                          onChange={(e) => setFiles(e.target.files)}
+                        />
+                        {/* the file field empties when the Request tab is left, so the chosen files are named here */}
+                        {!!files?.length && <p className="break-all text-xs">{Array.from(files, (file) => file.name).join(", ")}</p>}
+                      </>
+                    )}
+                  </section>
+                ))}
+              </>
+            ) : (
+              <>
+                <pre className="whitespace-pre-wrap break-all rounded-xl border border-border bg-muted/30 p-3 font-mono text-xs">
+                  {curlCommand()}
+                </pre>
+                <AppButton variant="outline" size="sm" leftIcon={<Copy />} onClick={copyCurl}>
+                  {t("freeApi.playground.copyCode")}
+                </AppButton>
+              </>
+            )}
+          </AppTabPanels>
           {docs ? (
             <AppButton asChild>
               <Link href={`/free-api/playground?op=${op.id}`}>{t("freeApi.overview.tryApi")}</Link>

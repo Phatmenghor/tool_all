@@ -3,7 +3,7 @@
 /* Free API page shell: the E-commerce or Movie endpoint list with one API key, plus the key and usage screens. */
 import { AlertTriangle, ChevronRight, History, KeyRound } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AppAlert, AppBadge, AppButton, AppCard, AppInput, AppLink } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -25,6 +25,8 @@ interface Props {
   embedded?: boolean;
   /** The operation an embedded screen opens on. */
   initialOp?: string;
+  /** The page's guide, related tools and so on: under the preview, beside the endpoint list. */
+  children?: ReactNode;
 }
 
 /** Which list an address shows: its own name, or that of the operation it asks for. */
@@ -34,7 +36,7 @@ const productFor = (tab: string, op?: string | null): Product => {
 };
 
 /** The Free API screen for the given route tab. */
-export default function FreeApiScreen({ tab: routeTab, embedded = false, initialOp }: Props) {
+export default function FreeApiScreen({ tab: routeTab, embedded = false, initialOp, children }: Props) {
   const { t } = useOptionalI18n();
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -113,7 +115,11 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
       {!account && (
         <>
           <AppCard className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl px-4 py-3">
-            <AppLink variant="nav" href="/free-api/my-keys" className="shrink-0 gap-2 border border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
+            <AppLink
+              variant="nav"
+              href="/free-api/my-keys"
+              className="shrink-0 gap-2 border border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+            >
               <KeyRound className="size-4" aria-hidden="true" />
               {t("freeApi.keys.create")}
             </AppLink>
@@ -128,31 +134,33 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
             />
             <AppBadge soft>{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</AppBadge>
           </AppCard>
-          <EndpointList key={product} product={product} openId={openId} onOpen={setOpenId} apiKey={apiKey} onApiKey={setApiKey} />
-          {history.length > 0 && (
-            <AppCard className={panel}>
-              <details open className="group">
-                <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-                  <History className="size-4 text-muted-foreground" aria-hidden="true" />
-                  <span className="flex-1">{t("freeApi.history.title")}</span>
-                  <AppBadge soft className="tabular-nums">
-                    {history.length}
-                  </AppBadge>
-                  <ChevronRight className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
-                </summary>
-                <div className="mt-3 max-h-60 space-y-1.5 overflow-auto">
-                  {history.map((h) => (
-                    <p key={h.id} className="break-all rounded-xl bg-muted/30 px-3 py-2 font-mono text-xs tabular-nums">
-                      {h.method} {h.url} · {h.status} · {h.millis} ms
-                    </p>
-                  ))}
-                  <AppButton variant="outline" size="sm" onClick={() => dispatch(clearHistory())}>
-                    {t("freeApi.history.clear")}
-                  </AppButton>
-                </div>
-              </details>
-            </AppCard>
-          )}
+          <EndpointList key={product} product={product} openId={openId} onOpen={setOpenId} apiKey={apiKey} onApiKey={setApiKey}>
+            {history.length > 0 && (
+              <AppCard className={panel}>
+                <details open className="group">
+                  <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                    <History className="size-4 text-muted-foreground" aria-hidden="true" />
+                    <span className="flex-1">{t("freeApi.history.title")}</span>
+                    <AppBadge soft className="tabular-nums">
+                      {history.length}
+                    </AppBadge>
+                    <ChevronRight className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
+                  </summary>
+                  <div className="mt-3 max-h-60 space-y-1.5 overflow-auto">
+                    {history.map((h) => (
+                      <p key={h.id} className="break-all rounded-xl bg-muted/30 px-3 py-2 font-mono text-xs tabular-nums">
+                        {h.method} {h.url} · {h.status} · {h.millis} ms
+                      </p>
+                    ))}
+                    <AppButton variant="outline" size="sm" onClick={() => dispatch(clearHistory())}>
+                      {t("freeApi.history.clear")}
+                    </AppButton>
+                  </div>
+                </details>
+              </AppCard>
+            )}
+            {children}
+          </EndpointList>
         </>
       )}
       {tab === "my-keys" && (
@@ -165,6 +173,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
         />
       )}
       {tab === "dashboard" && <DashboardPanel apiKey={apiKey} />}
+      {account && children}
     </section>
   );
 }
