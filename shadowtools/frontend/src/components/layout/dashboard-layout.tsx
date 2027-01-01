@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { AppButton } from "@/components/custom";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { AdminNavbar } from "./admin-navbar";
+import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { useIsMobile } from "@/redux/store/use-mobile";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
@@ -37,6 +38,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen w-full overflow-x-clip bg-background text-foreground">
+      {/* A reload starts at the top; the layout stays mounted between admin pages */}
+      <ScrollToTop />
       <DashboardSidebar
         isOpen={isSidebarOpen}
         collapsed={collapsed}

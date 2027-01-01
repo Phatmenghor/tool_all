@@ -97,10 +97,16 @@ export function AppTabs<T extends string = string>({
   const enabled = items.filter((i) => !i.disabled);
   const focusable = enabled.some((i) => i.value === value) ? value : enabled[0]?.value;
 
-  /* Keep the active tab visible when the list scrolls sideways. */
+  /* Keep the active tab visible when the list scrolls sideways. Only the list moves: scrollIntoView
+     would also scroll the page down to tabs that sit below the fold. */
   React.useEffect(() => {
-    const el = listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
-    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (!list || !el) return;
+    const box = list.getBoundingClientRect();
+    const tab = el.getBoundingClientRect();
+    if (tab.left < box.left) list.scrollLeft -= box.left - tab.left;
+    else if (tab.right > box.right) list.scrollLeft += tab.right - box.right;
   }, [value]);
 
   /* Move selection (and focus) to the neighbouring enabled tab. */
