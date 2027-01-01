@@ -2129,6 +2129,8 @@
       "partsLabel": "Request parts",
       "copyCurl": "Copy cURL",
       "copyBody": "Copy body",
+      "moreFilters": "More filters",
+      "fewerFilters": "Fewer filters",
       "zoom": "Full screen",
       "copyResponse": "Copy response",
       "tabs": {

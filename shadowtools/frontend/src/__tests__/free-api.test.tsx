@@ -177,3 +177,17 @@ it("shows no body editor, and sends none, for a call that takes no body", async 
   expect(call.data).toBeUndefined();
   expect(call.headers["Content-Type"]).toBeUndefined();
 });
+
+it("shows the main filters first and the rest on request", async () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  window.history.replaceState(null, "", "/free-api/playground?op=get_api_v1_ecommerce_products");
+  show(<FreeApi tab="playground" />);
+  expect(await screen.findByLabelText("search")).toBeInTheDocument();
+  expect(screen.queryByLabelText("startDate")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /More filters/ }));
+  fireEvent.change(screen.getByLabelText("startDate"), { target: { value: "2026-01-01" } });
+  fireEvent.click(screen.getByRole("button", { name: "Fewer filters" }));
+  // a filled filter is still in view
+  expect(screen.getByLabelText("startDate")).toHaveValue("2026-01-01");
+  expect(screen.queryByLabelText("endDate")).not.toBeInTheDocument();
+});

@@ -5,7 +5,7 @@
 import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { Copy, Download, FileDown, FileX2, Maximize2, RotateCcw, Send, SendHorizontal, Sparkles, Terminal, Undo2, X } from "lucide-react";
+import { ChevronDown, Copy, Download, FileDown, FileX2, Maximize2, RotateCcw, Send, SendHorizontal, Sparkles, Terminal, Undo2, X } from "lucide-react";
 import {
   AppBadge,
   AppButton,
@@ -57,7 +57,9 @@ type Tab = (typeof TABS)[number];
 /** Layout follows the width of the panel or card, not of the screen: the endpoint list beside it can be resized. */
 const container = "[container-type:inline-size]";
 const inputGrid = "grid grid-cols-[minmax(0,1fr)] gap-2 [@container(min-width:24rem)]:grid-cols-2";
-const queryGrid = cn(inputGrid, "[@container(min-width:40rem)]:grid-cols-3");
+const queryGrid = "grid grid-cols-[minmax(0,1fr)] gap-2 [@container(min-width:16rem)]:grid-cols-2";
+/** The filters most calls are narrowed by; the rest wait behind "More filters". */
+const MAIN_PARAMS = ["search", "page", "size"];
 /** Small controls; touch pointers keep their larger target from the shared components. */
 const smallField = "h-[var(--control-sm)] rounded-[var(--r-control-sm)]";
 
@@ -85,6 +87,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [zoom, setZoom] = useState(false);
+  const [allParams, setAllParams] = useState(false);
   const [tab, setTab] = useState<Tab>("request");
   const tabsId = useId();
   const abort = useRef<AbortController | null>(null);
@@ -106,6 +109,11 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
 
   /** API key management lives on the platform and needs the signed-in account, not an API key. */
   const accountOnly = op.path.startsWith("/api/v1/api-keys");
+  // a call without any of the main filters shows its first two instead
+  const main = MAIN_PARAMS.filter((k) => (op.query as string[]).includes(k));
+  const shownFirst: string[] = main.length ? main : op.query.slice(0, 2);
+  // a filled filter stays visible, so nothing is sent from a field that is out of sight
+  const queryFields = (op.query as string[]).filter((k) => allParams || shownFirst.includes(k) || params[k]);
   const path = op.path.replace("{id}", /^\d+$/.test(id) ? id : "0");
   const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
   const url = (accountOnly ? platformOrigin : freeApiOrigin) + path + (query ? `?${query}` : "");
@@ -402,7 +410,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
       <p className="break-words text-xs text-muted-foreground">{op.description}</p>
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
       {/* side by side only when request and response each get about 26rem */}
-      <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-3", !docs && "[@container(min-width:53rem)]:grid-cols-2")}>
+      <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-3", !docs && "[@container(min-width:40rem)]:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]")}>
         <AppCard className={cn(panel, container)}>
           <AppTabs<Tab>
             look="segmented"
@@ -441,9 +449,8 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                       </div>
                     )}
                     {value === "query" && (
-                      // its own scroll area, so a long list never pushes the headers, body and response away
-                      <div className={cn(queryGrid, "max-h-[40vh] overflow-y-auto overscroll-contain p-0.5")}>
-                        {op.query.map((k) => (
+                      <div className={queryGrid}>
+                        {queryFields.map((k) => (
                           <label key={k} className="block min-w-0 space-y-0.5 font-mono text-xs">
                             <span className="block truncate" title={k}>
                               {k}
@@ -456,6 +463,18 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                             />
                           </label>
                         ))}
+                        {op.query.length > shownFirst.length && (
+                          <AppButton
+                            variant="ghost"
+                            size="sm"
+                            className="col-span-full justify-self-start"
+                            aria-expanded={allParams}
+                            leftIcon={<ChevronDown className={cn("transition-transform", allParams && "rotate-180")} />}
+                            onClick={() => setAllParams((open) => !open)}
+                          >
+                            {allParams ? t("freeApi.playground.fewerFilters") : `${t("freeApi.playground.moreFilters")} (${op.query.length - queryFields.length})`}
+                          </AppButton>
+                        )}
                       </div>
                     )}
                     {value === "headers" && (
