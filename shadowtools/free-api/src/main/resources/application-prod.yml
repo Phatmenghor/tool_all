@@ -27,7 +27,7 @@ springdoc:
 app:
   web:
     bridge: "${FREE_BRIDGE:}"
-    public-url: "${FREE_PUBLIC_URL:http://localhost:8082}"
+    public-url: "${FREE_PUBLIC_URL:}"
   media:
     middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
     project: "${MEDIA_PROJECT:shadowtools}"

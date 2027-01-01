@@ -27,7 +27,7 @@ springdoc:
 app:
   web:
     bridge: ""
-    public-url: http://localhost:8082
+    public-url: "${FREE_PUBLIC_URL:}"
   media:
     middleware-url: http://localhost:8390
     project: shadowtools

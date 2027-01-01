@@ -108,10 +108,11 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
 
   return (
     // wide screens: the list stays in view with its own scroll; the right column scrolls with the page
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 sm:gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <AppCard className="flex max-h-[34dvh] min-h-0 min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-2 sm:max-h-[45dvh] sm:p-3 lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <AppCard className="flex max-h-[34dvh] min-h-0 min-w-0 flex-col gap-1.5 overflow-hidden rounded-2xl p-2 sm:max-h-[45dvh] lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]">
         <AppSearchInput
           aria-label={t("freeApi.sidebar.search")}
+          className="h-[var(--control-sm)]"
           placeholder={t("freeApi.sidebar.search")}
           clearLabel={t("common.clear")}
           value={search}
@@ -122,7 +123,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           {groups.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{freeApiLabel(t, "noEndpoints")}</p>}
           {groups.map(([name, ops]) => (
             <details key={name} className="group" open>
-              <summary className="flex min-h-[var(--control-md)] cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm font-medium capitalize hover:bg-muted/50 coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-[var(--control-sm)] cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-xs font-medium capitalize hover:bg-muted/50 coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
                 <ChevronRight
                   className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
                   aria-hidden="true"
@@ -135,7 +136,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
                 </span>
                 <span className="text-xs tabular-nums text-muted-foreground">{ops.length}</span>
               </summary>
-              <ul className="space-y-0.5 py-1 pl-3">
+              <ul className="pl-3">
                 {ops.map((o) => (
                   <li key={o.id}>
                     <AppButton
@@ -143,7 +144,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
                       size="sm"
                       aria-current={o === selected ? "true" : undefined}
                       className={cn(
-                        "h-auto min-h-[var(--control-sm)] w-full justify-start gap-2 whitespace-normal px-2 py-1.5 text-left font-normal coarse:min-h-[var(--touch-target)]",
+                        "h-auto min-h-[var(--control-sm)] w-full justify-start gap-2 whitespace-normal px-2 py-1 text-left font-normal coarse:min-h-[var(--touch-target)]",
                         o === selected && "bg-accent font-medium",
                       )}
                       onClick={() => choose(o.id)}
@@ -158,7 +159,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           ))}
         </div>
       </AppCard>
-      <div ref={preview} className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] space-y-4">
+      <div ref={preview} className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] space-y-3">
         <PlaygroundPanel key={selected.id} op={selected} docs={false} hideKey apiKey={apiKey} onApiKey={onApiKey} />
         {children}
       </div>

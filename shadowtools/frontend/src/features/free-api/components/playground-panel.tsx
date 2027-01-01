@@ -54,7 +54,9 @@ type Part = "path" | "query" | "headers" | "body";
 const TABS = ["request", "code"] as const;
 type Tab = (typeof TABS)[number];
 
-const inputGrid = "grid grid-cols-1 gap-3 sm:grid-cols-2";
+const inputGrid = "grid grid-cols-1 gap-2 sm:grid-cols-2";
+/** Small controls; touch pointers keep their larger target from the shared components. */
+const smallField = "h-[var(--control-sm)] rounded-[var(--r-control-sm)]";
 
 /** Write calls whose server handler reads no request body, whatever the contract example holds. */
 const NO_BODY =
@@ -63,7 +65,7 @@ const NO_BODY =
 /** Button text that small screens keep for screen readers only, leaving the icon. */
 const label = (text: string) => <span className="max-sm:sr-only">{text}</span>;
 
-const smallEmpty = "gap-2 border-dashed bg-muted/20 py-6";
+const smallEmpty = "gap-1.5 border-dashed bg-muted/20 py-3 [&>span]:h-9 [&>span]:w-9";
 
 /** Request form plus response viewer (only the read-only request in docs mode). */
 export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = false }: Props) {
@@ -257,7 +259,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const responseContent = (zoomed: boolean) => (
     <>
       {result ? (
-        <p role="status" className={cn("break-words text-sm tabular-nums", httpStatusColor(result.status))}>
+        <p role="status" className={cn("break-words text-xs tabular-nums", httpStatusColor(result.status))}>
           {message}
         </p>
       ) : (
@@ -286,6 +288,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
           <AppSelect
             aria-label={t("freeApi.playground.viewLabel")}
             className="w-full max-w-none"
+            size="sm"
             value={view}
             onValueChange={(v) => setView(v as (typeof VIEWS)[number])}
             options={VIEWS.map((x) => ({ value: x, label: t(`freeApi.playground.views.${x}`) }))}
@@ -293,7 +296,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
           <div
             className={cn(
               "overflow-auto text-xs",
-              zoomed ? "min-h-0 flex-1 rounded-xl border border-border bg-muted/30 p-3" : "max-h-[60vh]",
+              zoomed
+                ? "min-h-0 flex-1 rounded-xl border border-border bg-muted/30 p-3"
+                : "max-h-[max(18rem,calc(100dvh-var(--header-height)-14rem))]",
             )}
           >
             {view === "table" && rows.length ? (
@@ -349,10 +354,10 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   );
 
   return (
-    <div className="min-w-0 space-y-4">
+    <div className="min-w-0 space-y-3">
       {/* pinned under the app header while the panel scrolls */}
-      <div className="sticky top-[var(--header-height)] z-10 flex flex-wrap items-center gap-2 bg-background py-2">
-        <h2 className="flex min-w-0 flex-1 basis-64 items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-2 font-mono text-sm">
+      <div className="sticky top-[var(--header-height)] z-10 flex flex-wrap items-center gap-1.5 bg-background py-1.5">
+        <h2 className="flex min-w-0 flex-1 basis-64 items-center gap-2 rounded-xl border border-border bg-muted/30 px-2.5 py-1 font-mono text-xs">
           <AppBadge variant="outline" className={cn("shrink-0 font-mono", methodBadgeColors[op.method])}>
             {op.method}
           </AppBadge>
@@ -362,68 +367,77 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
         </h2>
         <AppButton
           variant="outline"
+          size="sm"
           leftIcon={<Copy />}
           title={t("freeApi.playground.copyUrl")}
           onClick={() => void copyText(url, { announce: true })}
         >
           {label(t("freeApi.playground.copyUrl"))}
         </AppButton>
-        <AppButton variant="outline" leftIcon={<Terminal />} title={t("freeApi.playground.copyCurl")} onClick={copyCurl}>
+        <AppButton variant="outline" size="sm" leftIcon={<Terminal />} title={t("freeApi.playground.copyCurl")} onClick={copyCurl}>
           {label(t("freeApi.playground.copyCurl"))}
         </AppButton>
         {!docs && (
-          <AppButton leftIcon={<Send />} disabled={busy} title={t("freeApi.playground.hint")} onClick={() => send()}>
+          <AppButton size="sm" leftIcon={<Send />} disabled={busy} title={t("freeApi.playground.hint")} onClick={() => send()}>
             {label(t("freeApi.playground.send"))}
           </AppButton>
         )}
         {busy && (
-          <AppButton variant="outline" leftIcon={<X />} title={t("freeApi.common.cancel")} onClick={() => abort.current?.abort()}>
+          <AppButton variant="outline" size="sm" leftIcon={<X />} title={t("freeApi.common.cancel")} onClick={() => abort.current?.abort()}>
             {label(t("freeApi.common.cancel"))}
           </AppButton>
         )}
       </div>
-      <p className="text-sm text-muted-foreground">{op.description}</p>
+      <p className="text-xs text-muted-foreground">{op.description}</p>
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
-      <div className={cn("grid items-start gap-4", !docs && "xl:grid-cols-2")}>
-        <AppCard className={panel}>
+      <div className={cn("grid items-start gap-3", !docs && "xl:grid-cols-2")}>
+        <AppCard className={cn(panel, "@container")}>
           <AppTabs<Tab>
             look="segmented"
             panelIdPrefix={tabsId}
             aria-label={t("freeApi.playground.partsLabel")}
             className="max-w-full overflow-x-auto"
-            tabClassName="whitespace-nowrap"
+            tabClassName="h-[var(--control-sm)] whitespace-nowrap px-3 text-xs"
             value={tab}
             onValueChange={setTab}
             items={TABS.map((value) => ({ value, label: t(`freeApi.playground.${value}`) }))}
           />
-          <AppTabPanels idPrefix={tabsId} values={TABS} activeValue={tab} className="space-y-4">
+          <AppTabPanels idPrefix={tabsId} values={TABS} activeValue={tab} className="space-y-3">
             {tab === "request" ? (
               <>
                 {!parts.length && <EmptyState title={t("freeApi.playground.noInputs")} className={smallEmpty} />}
                 {parts.map((value) => (
-                  <section key={value} className="space-y-2">
-                    <h3 className="text-sm font-semibold">{t(`freeApi.playground.tabs.${value}`)}</h3>
-                    {value === "body" && noBody ? (
-                      <EmptyState title={t("freeApi.playground.noBody")} className={smallEmpty} />
-                    ) : (
-                      <p className="text-xs text-muted-foreground">
-                        {t(`freeApi.playground.sentIn.${value === "body" && op.upload ? "upload" : value}`)}
-                      </p>
-                    )}
+                  <section key={value} className="space-y-1.5">
+                    {/* where these values are sent is a tooltip, to keep the form short */}
+                    <h3
+                      className="text-xs font-semibold"
+                      title={
+                        value === "body" && noBody
+                          ? undefined
+                          : t(`freeApi.playground.sentIn.${value === "body" && op.upload ? "upload" : value}`)
+                      }
+                    >
+                      {t(`freeApi.playground.tabs.${value}`)}
+                    </h3>
+                    {value === "body" && noBody && <EmptyState title={t("freeApi.playground.noBody")} className={smallEmpty} />}
                     {value === "path" && (
                       <div className={inputGrid}>
-                        <label className="block space-y-1 text-sm">
+                        <label className="block space-y-1 text-xs">
                           {t("freeApi.playground.idLabel")}
-                          <AppInput value={id} readOnly={docs} onChange={(e) => setId(e.target.value)} />
+                          <AppInput className={smallField} value={id} readOnly={docs} onChange={(e) => setId(e.target.value)} />
                         </label>
                       </div>
                     )}
                     {value === "query" && (
-                      <div className={inputGrid}>
+                      // its own scroll area, so a long list never pushes the headers, body and response away
+                      <div className="@2xl:grid-cols-3 grid max-h-[40vh] grid-cols-2 gap-2 overflow-y-auto overscroll-contain p-0.5">
                         {op.query.map((k) => (
-                          <label key={k} className="block min-w-0 space-y-1 font-mono text-xs">
-                            {k}
+                          <label key={k} className="block min-w-0 space-y-0.5 font-mono text-xs">
+                            <span className="block truncate" title={k}>
+                              {k}
+                            </span>
                             <AppInput
+                              className={smallField}
                               value={params[k] || ""}
                               readOnly={docs}
                               onChange={(e) => setParams({ ...params, [k]: e.target.value })}
@@ -433,11 +447,12 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                       </div>
                     )}
                     {value === "headers" && (
-                      <div className={inputGrid}>
+                      <div className={hideKey ? "grid grid-cols-1" : inputGrid}>
                         {!hideKey && (
-                          <label className="block min-w-0 space-y-1 text-sm">
+                          <label className="block min-w-0 space-y-1 text-xs">
                             {apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}
                             <AppInput
+                              className={smallField}
                               type="password"
                               autoComplete="off"
                               value={apiKey}
@@ -447,9 +462,10 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                             />
                           </label>
                         )}
-                        <label className="block min-w-0 space-y-1 text-sm">
+                        <label className="block min-w-0 space-y-1 text-xs">
                           {t("freeApi.playground.tokenLabel")}
                           <AppInput
+                            className={smallField}
                             type="password"
                             autoComplete="off"
                             value={token}
@@ -463,7 +479,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                       <>
                         <AppTextarea
                           aria-label={t("freeApi.playground.bodyLabel")}
-                          className="min-h-56 font-mono text-sm"
+                          className="min-h-40 font-mono md:text-xs"
                           readOnly={docs}
                           value={body}
                           onChange={(e) => setBody(e.target.value)}
@@ -569,7 +585,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
         {!docs && (
           <AppCard className={`${panel} resize overflow-auto`}>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold">{t("freeApi.playground.response")}</h3>
+              <h3 className="text-xs font-semibold">{t("freeApi.playground.response")}</h3>
               <AppButton
                 variant="outline"
                 size="sm"

@@ -4,7 +4,7 @@ import en from "@/i18n/messages/en.json";
 type FreeApiLabelKey = keyof typeof en.freeApi.ui;
 
 /** Spacing and radius added to AppCard for every Free API panel. */
-export const panel = "min-w-0 space-y-4 rounded-2xl p-5";
+export const panel = "min-w-0 space-y-3 rounded-2xl p-3 sm:p-4";
 
 /** Method colours: GET green, POST blue, PUT orange, PATCH purple, DELETE red. */
 export const methodColors: Record<string, string> = {

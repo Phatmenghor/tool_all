@@ -100,8 +100,8 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
       href={path}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "shrink-0 border border-border bg-card px-3 sm:px-3.5",
-        Icon && "size-[var(--control-md)] justify-center px-0 sm:size-auto",
+        "shrink-0 border border-border bg-card px-3 py-1 coarse:min-h-[var(--touch-target)]",
+        Icon && "size-[var(--control-sm)] justify-center px-0 coarse:min-w-[var(--touch-target)] sm:size-auto sm:px-3",
         active && "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
       )}
       title={Icon ? label : undefined}
@@ -120,7 +120,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
   const OwnerIcon = apiKey ? UserRound : Users;
 
   return (
-    <section className="min-w-0 space-y-4 py-4 sm:py-5" onClickCapture={embedded ? keepInPlace : undefined}>
+    <section className="min-w-0 space-y-3 py-3" onClickCapture={embedded ? keepInPlace : undefined}>
       <nav className="flex min-w-0 flex-wrap items-center gap-2" aria-label={t("freeApi.nav.label")}>
         {link("/free-api", t("freeApi.admin.keys.ecommerce"), !account && product === "ecommerce")}
         {link("/free-movie-api", t("freeApi.admin.keys.movie"), !account && product === "movie")}
@@ -137,12 +137,12 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
       )}
       {!account && (
         <>
-          <AppCard className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl p-2 sm:gap-3 sm:px-4 sm:py-3">
+          <AppCard className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl p-2">
             <AppLink
               variant="nav"
               href="/free-api/my-keys"
               title={t("freeApi.keys.create")}
-              className="size-[var(--control-md)] shrink-0 justify-center gap-2 border border-primary bg-primary px-0 text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground sm:size-auto sm:px-3.5"
+              className="size-[var(--control-sm)] shrink-0 justify-center gap-2 border border-primary bg-primary px-0 py-1 text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] sm:size-auto sm:px-3"
             >
               <Plus className="size-4 shrink-0" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">{t("freeApi.keys.create")}</span>
@@ -150,7 +150,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
             <AppInput
               type="password"
               autoComplete="off"
-              className="min-w-0 flex-1 basis-40 sm:basis-56"
+              className="h-[var(--control-sm)] min-w-0 flex-1 basis-40 rounded-[var(--r-control-sm)] sm:basis-56"
               value={apiKey}
               placeholder={t("freeApi.playground.apiKeyPlaceholder")}
               aria-label={t("freeApi.playground.apiKeyLabel")}
