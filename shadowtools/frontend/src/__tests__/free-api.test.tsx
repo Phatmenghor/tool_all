@@ -83,6 +83,12 @@ it("sends the real request with the API key header and records it in the history
   expect(await screen.findByText(/^200 · /)).toBeInTheDocument();
   expect(screen.getByText(/GET \/api\/v1\/ecommerce\/products\/all · 200/)).toBeInTheDocument();
   expect(JSON.stringify(store.getState().freeApi.history)).not.toContain("my-secret");
+  // the response also opens full screen, and closes again
+  fireEvent.click(screen.getByRole("button", { name: "Full screen" }));
+  const dialog = await screen.findByRole("dialog");
+  expect(dialog.textContent).toContain("Wireless Headphones");
+  fireEvent.keyDown(dialog, { key: "Escape" });
+  await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 });
 
 it("creates a key with the 7 day default and shows the secret once", async () => {
@@ -147,4 +153,11 @@ it("shows the request as it would be sent on the Code tab", async () => {
   expect(url).toMatch(/^http.*\/api\/v1\/ecommerce\/products/);
   expect(json).toBe('{\n  "name": "Desk"\n}');
   expect(screen.getByRole("tabpanel").textContent).not.toContain("curl");
+});
+
+it("keeps full screen off until there is a response", async () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  window.history.replaceState(null, "", "/free-api/playground");
+  show(<FreeApi tab="playground" />);
+  expect(await screen.findByRole("button", { name: "Full screen" })).toBeDisabled();
 });

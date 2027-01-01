@@ -2125,6 +2125,7 @@
       "partsLabel": "Request parts",
       "copyCurl": "Copy cURL",
       "copyBody": "Copy body",
+      "zoom": "Full screen",
       "copyResponse": "Copy response",
       "tabs": {
         "path": "Path params",

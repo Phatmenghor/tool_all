@@ -5,7 +5,7 @@
 import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { Copy, Send, Terminal } from "lucide-react";
+import { Copy, Maximize2, Send, Terminal } from "lucide-react";
 import {
   AppBadge,
   AppButton,
@@ -14,6 +14,9 @@ import {
   AppSelect,
   AppTabPanels,
   AppTabs,
+  AppDialogTitle,
+  AppDialogContent,
+  AppDialog,
   AppTextarea,
   AppImage,
   AppTable,
@@ -66,6 +69,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const [view, setView] = useState<(typeof VIEWS)[number]>("json");
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const [tab, setTab] = useState<Tab>("request");
   const tabsId = useId();
   const abort = useRef<AbortController | null>(null);
@@ -234,6 +238,72 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   }
 
   const mediaIsVideo = /(stream|video|trailer)$/.test(path);
+  /** The response, shared by the card beside the request and the full-screen view. */
+  const responseContent = (zoomed: boolean) => (
+    <>
+            <p role="status" className={cn("break-words text-sm tabular-nums", result && httpStatusColor(result.status))}>
+              {message || t("freeApi.playground.ready")}
+            </p>
+            {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
+            {/* a blob: URL cannot go through next/image */}
+            {result?.mediaUrl && !mediaIsVideo && <AppImage local src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}
+            {result && !result.mediaUrl && (
+              <>
+                <AppSelect
+                  aria-label={t("freeApi.playground.viewLabel")}
+                  className="w-full max-w-none"
+                  value={view}
+                  onValueChange={(v) => setView(v as (typeof VIEWS)[number])}
+                  options={VIEWS.map((x) => ({ value: x, label: t(`freeApi.playground.views.${x}`) }))}
+                />
+                <div className={cn("overflow-auto text-xs", zoomed ? "min-h-0 flex-1 rounded-xl border border-border bg-muted/30 p-3" : "max-h-[60vh]")}>
+                  {view === "table" && rows.length ? (
+                    <AppTable>
+                      <AppTableHead>
+                        <AppTableRow>
+                          {Object.keys(rows[0]).map((k) => (
+                            <AppTableHeaderCell key={k}>{k}</AppTableHeaderCell>
+                          ))}
+                        </AppTableRow>
+                      </AppTableHead>
+                      <AppTableBody>
+                        {rows.map((row, i) => (
+                          <AppTableRow key={i}>
+                            {Object.keys(rows[0]).map((k) => (
+                              <AppTableCell className="p-2" key={k}>
+                                {typeof row[k] === "object" ? JSON.stringify(row[k]) : String(row[k] ?? "")}
+                              </AppTableCell>
+                            ))}
+                          </AppTableRow>
+                        ))}
+                      </AppTableBody>
+                    </AppTable>
+                  ) : (
+                    <pre>
+                      {view === "headers" ? formatJson(result.headers) : view === "json" && parsed ? formatJson(parsed) : result.text}
+                    </pre>
+                  )}
+                </div>
+                {!accountOnly && !path.includes("/auth/") && (
+                  <div className="flex flex-wrap gap-2">
+                    <AppButton
+                      variant="outline"
+                      size="sm"
+                      leftIcon={<Copy />}
+                      onClick={() => void copyText(result.text, { announce: true })}
+                    >
+                      {t("freeApi.playground.copyResponse")}
+                    </AppButton>
+                    <AppButton variant="outline" size="sm" onClick={() => downloadText("response.json", result.text)}>
+                      {t("freeApi.common.download")}
+                    </AppButton>
+                  </div>
+                )}
+              </>
+            )}
+    </>
+  );
+
   return (
     <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -413,67 +483,19 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
         </AppCard>
         {!docs && (
           <AppCard className={`${panel} resize overflow-auto`}>
-            <h3 className="text-sm font-semibold">{t("freeApi.playground.response")}</h3>
-            <p role="status" className={cn("break-words text-sm tabular-nums", result && httpStatusColor(result.status))}>
-              {message || t("freeApi.playground.ready")}
-            </p>
-            {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
-            {/* a blob: URL cannot go through next/image */}
-            {result?.mediaUrl && !mediaIsVideo && <AppImage local src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}
-            {result && !result.mediaUrl && (
-              <>
-                <AppSelect
-                  aria-label={t("freeApi.playground.viewLabel")}
-                  className="w-full max-w-none"
-                  value={view}
-                  onValueChange={(v) => setView(v as (typeof VIEWS)[number])}
-                  options={VIEWS.map((x) => ({ value: x, label: t(`freeApi.playground.views.${x}`) }))}
-                />
-                <div className="max-h-[60vh] overflow-auto text-xs">
-                  {view === "table" && rows.length ? (
-                    <AppTable>
-                      <AppTableHead>
-                        <AppTableRow>
-                          {Object.keys(rows[0]).map((k) => (
-                            <AppTableHeaderCell key={k}>{k}</AppTableHeaderCell>
-                          ))}
-                        </AppTableRow>
-                      </AppTableHead>
-                      <AppTableBody>
-                        {rows.map((row, i) => (
-                          <AppTableRow key={i}>
-                            {Object.keys(rows[0]).map((k) => (
-                              <AppTableCell className="p-2" key={k}>
-                                {typeof row[k] === "object" ? JSON.stringify(row[k]) : String(row[k] ?? "")}
-                              </AppTableCell>
-                            ))}
-                          </AppTableRow>
-                        ))}
-                      </AppTableBody>
-                    </AppTable>
-                  ) : (
-                    <pre>
-                      {view === "headers" ? formatJson(result.headers) : view === "json" && parsed ? formatJson(parsed) : result.text}
-                    </pre>
-                  )}
-                </div>
-                {!accountOnly && !path.includes("/auth/") && (
-                  <div className="flex flex-wrap gap-2">
-                    <AppButton
-                      variant="outline"
-                      size="sm"
-                      leftIcon={<Copy />}
-                      onClick={() => void copyText(result.text, { announce: true })}
-                    >
-                      {t("freeApi.playground.copyResponse")}
-                    </AppButton>
-                    <AppButton variant="outline" size="sm" onClick={() => downloadText("response.json", result.text)}>
-                      {t("freeApi.common.download")}
-                    </AppButton>
-                  </div>
-                )}
-              </>
-            )}
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold">{t("freeApi.playground.response")}</h3>
+              <AppButton variant="outline" size="sm" leftIcon={<Maximize2 />} disabled={!result} onClick={() => setZoom(true)}>
+                {t("freeApi.playground.zoom")}
+              </AppButton>
+            </div>
+            <AppDialog open={zoom} onOpenChange={setZoom}>
+              <AppDialogContent aria-describedby={undefined} className="flex h-[95dvh] w-[96vw] max-w-none flex-col gap-3 overflow-hidden sm:max-w-none">
+                <AppDialogTitle className="text-sm font-semibold">{t("freeApi.playground.response")}</AppDialogTitle>
+                {zoom && responseContent(true)}
+              </AppDialogContent>
+            </AppDialog>
+            {responseContent(false)}
           </AppCard>
         )}
       </div>
