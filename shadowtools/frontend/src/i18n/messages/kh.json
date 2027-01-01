@@ -2208,7 +2208,9 @@
       "search": "ស្វែងរកការកំណត់...",
       "title": "ការគ្រប់គ្រង Free API",
       "listing": "បញ្ជី",
-      "preview": "មើលសាកល្បង"
+      "preview": "មើលសាកល្បង",
+      "previewHint": "សាកល្បង API ពិតដូចអ្នកប្រើ",
+      "openPublic": "បើកទំព័រសាធារណៈ"
     },
     "ui": {
       "quickstartTitle": "ចាប់ផ្តើមរហ័ស",

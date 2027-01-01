@@ -2208,7 +2208,9 @@
       "search": "Search settings...",
       "title": "Free API Management",
       "listing": "Listing",
-      "preview": "Preview"
+      "preview": "Preview",
+      "previewHint": "Try the real API as users do",
+      "openPublic": "Open public"
     },
     "ui": {
       "quickstartTitle": "Quick start",
