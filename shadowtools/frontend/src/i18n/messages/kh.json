@@ -2058,37 +2058,6 @@
       "in1Day": "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ១ ថ្ងៃ",
       "in3Days": "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ៣ ថ្ងៃ"
     },
-    "tutorials": {
-      "groups": {
-        "products": "ផលិតផល",
-        "accounts": "សោ និងគណនី",
-        "shop": "ឯកសារ និងការបញ្ជាទិញ",
-        "movies": "ភាពយន្ត",
-        "data": "ទិន្នន័យរបស់អ្នក"
-      },
-      "title": "មេរៀន",
-      "items": {
-        "products": "របៀបទាញយកផលិតផល",
-        "productsPaged": "ទាញយកផលិតផលជាទំព័រ",
-        "productsAll": "ទាញយកផលិតផលទាំងអស់",
-        "search": "ស្វែងរកផលិតផល",
-        "createKey": "បង្កើតសោ API",
-        "createProduct": "បង្កើតផលិតផល",
-        "updateProduct": "កែប្រែផលិតផល",
-        "deleteProduct": "លុបផលិតផល",
-        "register": "ចុះឈ្មោះអ្នកប្រើ",
-        "login": "ចូលគណនី",
-        "createRoles": "បង្កើតតួនាទី",
-        "assignRoles": "កំណត់តួនាទី",
-        "upload": "ផ្ទុកឡើងរូបភាព",
-        "cart": "បង្កើតកន្ត្រកទិញ",
-        "order": "បង្កើតការបញ្ជាទិញ",
-        "movie": "បង្កើតភាពយន្ត",
-        "watchlist": "បន្ថែមភាពយន្តទៅបញ្ជីមើល",
-        "extend": "បន្ថែមរយៈពេលរក្សាទិន្នន័យ",
-        "reset": "កំណត់ទិន្នន័យគំរូឡើងវិញ"
-      }
-    },
     "keys": {
       "copyCurl": "ចម្លង cURL",
       "title": "សោ API របស់ខ្ញុំ",
@@ -2123,6 +2092,7 @@
       "copyUrl": "ចម្លង URL",
       "personal": "ទិន្នន័យផ្ទាល់ខ្លួន",
       "guest": "ភ្ញៀវ",
+      "codeSamples": "កូដគំរូ",
       "apiKeyLabel": "សោ API",
       "apiKeyPlaceholder": "X-API-Key",
       "tokenLabel": "តូខឹនសាកល្បង",

@@ -37,12 +37,14 @@ interface Props {
   docs: boolean;
   apiKey: string;
   onApiKey: (value: string) => void;
+  /** The page already has one API key field. */
+  hideKey?: boolean;
 }
 
 const VIEWS = ["json", "raw", "headers", "table"] as const;
 
 /** Request form plus response viewer (or code samples in docs mode). */
-export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
+export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = false }: Props) {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [id, setId] = useState("1");
@@ -201,15 +203,19 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
         <AppCard className={panel}>
           {!docs && !accountOnly && (
             <>
-              <strong>{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</strong>
-              <AppInput
-                type="password"
-                autoComplete="off"
-                value={apiKey}
-                placeholder={t("freeApi.playground.apiKeyPlaceholder")}
-                aria-label={t("freeApi.playground.apiKeyLabel")}
-                onChange={(e) => onApiKey(e.target.value)}
-              />
+              {!hideKey && (
+                <>
+                  <strong>{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</strong>
+                  <AppInput
+                    type="password"
+                    autoComplete="off"
+                    value={apiKey}
+                    placeholder={t("freeApi.playground.apiKeyPlaceholder")}
+                    aria-label={t("freeApi.playground.apiKeyLabel")}
+                    onChange={(e) => onApiKey(e.target.value)}
+                  />
+                </>
+              )}
               <AppInput
                 type="password"
                 autoComplete="off"
@@ -352,6 +358,14 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
           </AppCard>
         )}
       </div>
+      {!docs && (
+        <details>
+          <summary className="cursor-pointer text-sm font-medium">{t("freeApi.playground.codeSamples")}</summary>
+          <div className="mt-3">
+            <DocsSnippets op={op} url={url} json={sendsJson} />
+          </div>
+        </details>
+      )}
       <ConfirmModal
         isOpen={confirmDelete}
         onClose={() => setConfirmDelete(false)}

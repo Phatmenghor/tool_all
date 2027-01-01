@@ -2058,37 +2058,6 @@
       "in1Day": "Expires in less than 1 day",
       "in3Days": "Expires in less than 3 days"
     },
-    "tutorials": {
-      "groups": {
-        "products": "Products",
-        "accounts": "Keys and accounts",
-        "shop": "Files and orders",
-        "movies": "Movies",
-        "data": "Your data"
-      },
-      "title": "Tutorials",
-      "items": {
-        "products": "How to get products",
-        "productsPaged": "How to get products with pagination",
-        "productsAll": "How to get all products without pagination",
-        "search": "How to search products",
-        "createKey": "How to create an API key",
-        "createProduct": "How to create a product",
-        "updateProduct": "How to update a product",
-        "deleteProduct": "How to delete a product",
-        "register": "How to register an application user",
-        "login": "How to log in",
-        "createRoles": "How to create roles",
-        "assignRoles": "How to assign roles",
-        "upload": "How to upload images",
-        "cart": "How to create a shopping cart",
-        "order": "How to create an order",
-        "movie": "How to create a movie",
-        "watchlist": "How to add movies to a watchlist",
-        "extend": "How to extend data retention",
-        "reset": "How to reset sample data"
-      }
-    },
     "keys": {
       "copyCurl": "Copy cURL",
       "title": "My API Keys",
@@ -2123,6 +2092,7 @@
       "copyUrl": "Copy URL",
       "personal": "Personal sandbox",
       "guest": "Guest mode",
+      "codeSamples": "Code samples",
       "apiKeyLabel": "API key",
       "apiKeyPlaceholder": "X-API-Key",
       "tokenLabel": "Practice token",

@@ -62,6 +62,15 @@ export function httpStatusBadgeColor(code: string): string {
 /** The first endpoint opened in the playground. */
 export const DEFAULT_OPERATION = "get_api_v1_ecommerce_products";
 
+/** The two practice APIs. */
+export type Product = "ecommerce" | "movie";
+
+/** The call each product opens on. */
+export const PRODUCT_OPERATION: Record<Product, string> = { ecommerce: DEFAULT_OPERATION, movie: "get_api_v1_movie_movies" };
+
+/** The product a route belongs to; shared routes (sign in, files ...) belong to neither. */
+export const productOf = (path: string): Product | undefined => (["ecommerce", "movie"] as const).find((p) => path.split("/")[3] === p);
+
 /** Translates a message key (from `useOptionalI18n().t`). */
 export type Translate = (key: string, vars?: Record<string, string | number>) => string;
 

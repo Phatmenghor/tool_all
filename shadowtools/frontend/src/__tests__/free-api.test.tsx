@@ -42,23 +42,24 @@ it("filters endpoints and keeps Khmer navigation", async () => {
   vi.spyOn(axios, "get").mockRejectedValue(new Error("offline"));
   show(
     <I18nPreviewScope locale="kh">
-      <FreeApi tab="docs" />
+      <FreeApi tab="movie" />
     </I18nPreviewScope>,
   );
   fireEvent.change(screen.getByLabelText("ស្វែងរក API"), { target: { value: "/movie/movies/latest" } });
-  expect(screen.getByText("ឯកសារ")).toBeInTheDocument();
-  expect(screen.getByText("movie/movies/latest")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: translator("kh")("freeApi.admin.keys.movie") })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByText("/movie/movies/latest")).toBeInTheDocument();
   await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
 });
 
-it("lists the 19 tutorials and each links to a real endpoint", () => {
+it("switches between the two APIs and expands one endpoint at a time", async () => {
   vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
   show(<FreeApi tab="" />);
-  const links = screen.getAllByRole("link").filter((a) => a.getAttribute("href")?.startsWith("/free-api/playground?op="));
-  const ids = new Set(operations.map((o) => o.id));
-  const tutorial = links.filter((a) => /^How to/.test(a.textContent || ""));
-  expect(tutorial).toHaveLength(19);
-  for (const a of tutorial) expect(ids.has(new URL(a.getAttribute("href")!, "http://x").searchParams.get("op")!)).toBe(true);
+  expect(screen.getByRole("link", { name: "E-commerce API" })).toHaveAttribute("href", "/free-api/ecommerce");
+  expect(screen.getByRole("link", { name: "Movie API" })).toHaveAttribute("href", "/free-api/movie");
+  expect(screen.queryByText("movie/movies")).toBeNull();
+  expect(screen.getAllByRole("button", { name: "Send" })).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { expanded: true, name: /GET.*ecommerce\/products/ }));
+  expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
 });
 
 it("sends the real request with the API key header and records it in the history", async () => {
