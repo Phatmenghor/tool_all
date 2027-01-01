@@ -1,5 +1,5 @@
 /** Helpers for media. */
-import { getMediaUrl } from "@/config/env";
+import { followPageHost, getMediaUrl } from "@/config/env";
 /* The ONE place that turns a stored image reference into a URL the browser can load.
  * Images live in Resource Storage and are served from NEXT_PUBLIC_MEDIA_URL as
  * /media/<project>/<yyyy-mm>/<uuid>?size=sm|md|o. The browser never talks to storage with a key:
@@ -15,10 +15,16 @@ export const MEDIA_BASE_URL = getMediaUrl();
 
 const MEDIA_PREFIX = "/media/";
 
+/** A stored media-host URL written with localhost follows the page's host, like MEDIA_BASE_URL. Other URLs are left as they are. */
+function localised(ref: string): string {
+  const moved = followPageHost(ref) ?? ref;
+  return moved.startsWith(`${MEDIA_BASE_URL}${MEDIA_PREFIX}`) ? moved : ref;
+}
+
 /** True when the reference points at Resource Storage (a /media/ path or a URL on the media host). */
 export function isMediaPath(ref?: string | null): boolean {
   if (!ref) return false;
-  return ref.startsWith(MEDIA_PREFIX) || ref.startsWith(`${MEDIA_BASE_URL}${MEDIA_PREFIX}`);
+  return ref.startsWith(MEDIA_PREFIX) || localised(ref).startsWith(`${MEDIA_BASE_URL}${MEDIA_PREFIX}`);
 }
 
 function withSize(url: string, size: ImageSize): string {
@@ -34,7 +40,7 @@ function withSize(url: string, size: ImageSize): string {
 export function mediaUrl(ref?: string | null, size: ImageSize = "o"): string | undefined {
   if (!ref) return undefined;
   if (ref.startsWith(MEDIA_PREFIX)) return withSize(`${MEDIA_BASE_URL}${ref}`, size);
-  if (isMediaPath(ref)) return withSize(ref, size);
+  if (isMediaPath(ref)) return withSize(localised(ref), size);
   return ref;
 }
 

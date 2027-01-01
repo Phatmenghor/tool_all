@@ -16,11 +16,11 @@ export function getSiteName(): string {
 }
 
 export function getMediaUrl(): string {
-  return (process.env.NEXT_PUBLIC_MEDIA_URL ?? "http://localhost:8390").replace(/\/+$/, "");
+  return (followPageHost(process.env.NEXT_PUBLIC_MEDIA_URL ?? "http://localhost:8390") ?? "").replace(/\/+$/, "");
 }
 
 export function getFreeApiUrl(): string {
-  return process.env.NEXT_PUBLIC_FREE_API_URL || "http://localhost:8082";
+  return followPageHost(process.env.NEXT_PUBLIC_FREE_API_URL || "http://localhost:8082") as string;
 }
 
 export function getGoogleClientId(): string | undefined {
@@ -29,7 +29,7 @@ export function getGoogleClientId(): string | undefined {
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
-/** In a browser opened on another machine of the network (http://<lan-ip>:3000), a localhost API URL follows the page's own host,
+/** In a browser opened on another machine of the network (http://<lan-ip>:3000), a localhost service URL follows the page's own host,
  * so the site works from any address without a rebuild. Servers, remote URLs and visits from localhost are left unchanged. */
 export function followPageHost(url: string | undefined, page?: Pick<Location, "hostname">): string | undefined {
   const where = page ?? (typeof window === "undefined" ? undefined : window.location);

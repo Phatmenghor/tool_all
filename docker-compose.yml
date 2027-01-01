@@ -22,7 +22,8 @@ services:
       MEDIA_KEY: ${SHADOWTOOLS_MEDIA_KEY:?set SHADOWTOOLS_MEDIA_KEY in .env}
       MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8390}
     ports:
-      - "127.0.0.1:8082:8082"
+      # This computer only unless .env sets FREE_API_BIND=0.0.0.0 (every device on the network).
+      - "${FREE_API_BIND:-127.0.0.1}:8082:8082"
     healthcheck:
       # bash only: installing curl in the image needs the OS package mirror, which some company networks block
       test: ["CMD", "bash", "-c", 'exec 3<>/dev/tcp/127.0.0.1/8082 && printf "GET /actuator/health HTTP/1.0\\r\\nHost: 127.0.0.1\\r\\n\\r\\n" >&3 && head -n1 <&3 | grep -q 200']
