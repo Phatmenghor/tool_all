@@ -25,26 +25,33 @@ interface Props {
   tab: string;
   /** Not used: the language comes from the i18n provider. */
   kh?: boolean;
+  /** Shown inside another page (the admin preview): the tabs change in place instead of going to /free-api. */
+  embedded?: boolean;
+  /** The operation an embedded screen opens on. */
+  initialOp?: string;
 }
 
 /** The Free API screen for the given route tab. */
-export default function FreeApiScreen({ tab }: Props) {
+export default function FreeApiScreen({ tab: routeTab, embedded = false, initialOp }: Props) {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const history = useAppSelector((s) => s.freeApi.history);
-  const [selected, setSelected] = useState(DEFAULT_OPERATION);
+  const [selected, setSelected] = useState(initialOp || DEFAULT_OPERATION);
+  const [localTab, setLocalTab] = useState(routeTab);
+  const tab = embedded ? localTab : routeTab;
   const [live, setLive] = useState<boolean | null>(null);
   const [search, setSearch] = useState("");
   const [apiKey, setApiKey] = useState("");
 
   useEffect(() => {
     const sync = () => setSelected(new URLSearchParams(location.search).get("op") || DEFAULT_OPERATION);
+    isFreeApiOnline().then(setLive);
+    if (embedded) return;
     sync();
     window.addEventListener("popstate", sync);
-    isFreeApiOnline().then(setLive);
     return () => window.removeEventListener("popstate", sync);
-  }, []);
+  }, [embedded]);
 
   const op = contract.find((x) => x.id === selected) || contract.find((x) => x.id === DEFAULT_OPERATION)!;
   const nav = [
@@ -56,13 +63,29 @@ export default function FreeApiScreen({ tab }: Props) {
   ];
 
   function select(id: string) {
-    window.history.pushState(null, "", `?op=${id}`);
+    if (!embedded) window.history.pushState(null, "", `?op=${id}`);
     setSelected(id);
+  }
+
+  /** Shows a /free-api address in place. */
+  function open(url: URL) {
+    setLocalTab(url.pathname.split("/")[2] ?? "");
+    const id = url.searchParams.get("op");
+    if (id) setSelected(id);
+  }
+
+  /** Embedded: a plain click on a /free-api link stays on this page; a modified click still opens the public one. */
+  function keepInPlace(e: React.MouseEvent) {
+    const href = (e.target as HTMLElement).closest("a")?.getAttribute("href");
+    if (!href || !/^\/free-api(\/|\?|$)/.test(href) || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(new URL(href, window.location.origin));
   }
 
   if (tab === "admin") return <AdminPanel />;
   return (
-    <section className="min-w-0 space-y-5 py-4 sm:py-5">
+    <section className="min-w-0 space-y-5 py-4 sm:py-5" onClickCapture={embedded ? keepInPlace : undefined}>
       <nav className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" aria-label={t("freeApi.nav.label")}>
         {nav.map(([path, label]) => (
           <AppLink
@@ -129,7 +152,8 @@ export default function FreeApiScreen({ tab }: Props) {
         <KeysPanel
           onUseKey={(secret) => {
             setApiKey(secret);
-            router.push(`/free-api/playground?op=${op.id}`);
+            if (embedded) setLocalTab("playground");
+            else router.push(`/free-api/playground?op=${op.id}`);
           }}
         />
       )}

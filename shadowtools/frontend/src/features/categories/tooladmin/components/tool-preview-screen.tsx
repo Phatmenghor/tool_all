@@ -11,6 +11,7 @@ import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { ToolContentPayload, ToolDetailsSection } from "@/features/categories/components/tool-details-section";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
+import { FreeApiScreen } from "@/features/free-api";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { I18nPreviewScope, useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
@@ -25,6 +26,8 @@ export function ToolPreviewScreen() {
   const { state, load } = useAdminTool(slug);
   const defaults = useMemo(() => ({ lang: locale }), [locale]);
   const [lang, setLang] = useState<Locale>(locale);
+  // read once, before the language is written back into the address
+  const [entry] = useState(() => new URLSearchParams(typeof window === "undefined" ? "" : window.location.search));
   const { initial, write } = useEncryptedRouteState(defaults, (next) => setLang(next.lang === "kh" ? "kh" : "en"));
 
   useEffect(() => {
@@ -126,7 +129,11 @@ export function ToolPreviewScreen() {
             <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{tool.categoryName}</span>
           </AppCard>
 
-          <ToolWorkspace key={tool.slug} detail={detail} previewMode />
+          {tool.slug === "free-api" ? (
+            <FreeApiScreen tab={entry.get("tab") ?? ""} initialOp={entry.get("op") ?? undefined} embedded />
+          ) : (
+            <ToolWorkspace key={tool.slug} detail={detail} previewMode />
+          )}
 
           <ToolDetailsSection locale={lang} definition={detail.definition} content={preview.content as unknown as ToolContentPayload} />
         </div>

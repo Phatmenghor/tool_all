@@ -2,6 +2,7 @@
 
 /* Free API admin page: the platform-wide settings (modules and limits) in the shared admin table, edited one at a time. */
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Edit, List, Play } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { AppButton, AppCheckboxField, AppInput } from "@/components/custom";
@@ -10,17 +11,17 @@ import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination, type TableColumn } from "@/components/shared/common/data-table";
 import { showToast } from "@/components/shared/common/show-toast";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
+import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 import { useAppDispatch } from "@/redux/store";
 import { FreeApiPolicy, fetchFreeApiPolicyService, saveFreeApiPolicyService } from "../store/thunks/free-api-thunks";
-import PreviewModal from "./preview-modal";
 import { DEFAULT_OPERATION, freeApiLabel } from "./ui";
 
 /** Upper limits the server enforces (the others share the common one). */
 const MAXIMUM: Record<string, number> = { max_days: 90 };
 const DEFAULT_MAXIMUM = 1_000_000;
-/** The call the preview opens on for an API module; other settings open on the default one. */
+/** The call the preview opens on for an API module; other settings open on the overview. */
 const PREVIEW_OPERATION: Record<string, string> = { ecommerce: DEFAULT_OPERATION, movie: "get_api_v1_movie_movies" };
 
 interface Row {
@@ -43,7 +44,10 @@ export default function AdminPanel() {
   const [draft, setDraft] = useState<string | boolean>("");
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
+  const router = useRouter();
+  /** The admin's copy of the public page, before going public. */
+  const openPreview = (operation?: string) =>
+    router.push(ROUTES.DASHBOARD.TOOL_PREVIEW("free-api") + (operation ? `?tab=playground&op=${operation}` : ""));
 
   const load = useCallback(() => {
     setLoading(true);
@@ -123,7 +127,7 @@ export default function AdminPanel() {
           <ActionButton
             icon={<Play className="h-4 w-4" />}
             tooltip={t("freeApi.admin.preview")}
-            onClick={() => setPreview(PREVIEW_OPERATION[r.key] ?? DEFAULT_OPERATION)}
+            onClick={() => openPreview(PREVIEW_OPERATION[r.key])}
           />
         </div>
       ),
@@ -141,7 +145,7 @@ export default function AdminPanel() {
         buttonHref="/admin/tools/free-api/edit"
         buttonIcon={<List className="h-3 w-3" />}
         customAddNewButton={
-          <AppButton variant="outline" className="h-10 gap-2" leftIcon={<Play />} onClick={() => setPreview(DEFAULT_OPERATION)}>
+          <AppButton variant="outline" className="h-10 gap-2" leftIcon={<Play />} onClick={() => openPreview()}>
             {t("freeApi.admin.preview")}
           </AppButton>
         }
@@ -183,7 +187,6 @@ export default function AdminPanel() {
         onPageChange={() => {}}
         showPagination={false}
       />
-      {preview && <PreviewModal initial={preview} onClose={() => setPreview(null)} />}
       <EntityFormModal
         isOpen={!!editing}
         onClose={() => setEditing(null)}
