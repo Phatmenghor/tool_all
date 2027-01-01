@@ -51,15 +51,17 @@ it("filters endpoints and keeps Khmer navigation", async () => {
   await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
 });
 
-it("switches between the two APIs and expands one endpoint at a time", async () => {
+it("switches between the two APIs and previews the chosen endpoint", async () => {
   vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
   show(<FreeApi tab="" />);
   expect(screen.getByRole("link", { name: "E-commerce API" })).toHaveAttribute("href", "/free-api");
   expect(screen.getByRole("link", { name: "Movie API" })).toHaveAttribute("href", "/free-movie-api");
   expect(screen.queryByText("movie/movies")).toBeNull();
   expect(screen.getAllByRole("button", { name: "Send" })).toHaveLength(1);
-  fireEvent.click(screen.getByRole("button", { expanded: true, name: /GET.*ecommerce\/products/ }));
-  expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /POST\s*\/ecommerce\/products$/ }));
+  expect(screen.getByRole("button", { name: /POST\s*\/ecommerce\/products$/ })).toHaveAttribute("aria-current", "true");
+  expect(screen.getAllByRole("button", { name: "Send" })).toHaveLength(1);
+  expect(screen.getByLabelText("Request JSON")).toBeInTheDocument();
 });
 
 it("sends the real request with the API key header and records it in the history", async () => {

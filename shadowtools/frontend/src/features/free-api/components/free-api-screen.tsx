@@ -112,25 +112,18 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
       )}
       {!account && (
         <>
-          <AppCard className={panel}>
-            <details className="group" open>
-              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-                <KeyRound className="size-4 text-primary" aria-hidden="true" />
-                <span className="flex-1">{t("freeApi.playground.apiKeyLabel")}</span>
-                <ChevronRight className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
-              </summary>
-              <div className="mt-3 space-y-2">
-                <AppInput
-                  type="password"
-                  autoComplete="off"
-                  value={apiKey}
-                  placeholder={t("freeApi.playground.apiKeyPlaceholder")}
-                  aria-label={t("freeApi.playground.apiKeyLabel")}
-                  onChange={(e) => setApiKey(e.target.value)}
-                />
-                <p className="text-xs text-muted-foreground">{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</p>
-              </div>
-            </details>
+          <AppCard className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl px-4 py-3">
+            <KeyRound className="size-4 shrink-0 text-primary" aria-hidden="true" />
+            <AppInput
+              type="password"
+              autoComplete="off"
+              className="min-w-0 flex-1 basis-56"
+              value={apiKey}
+              placeholder={t("freeApi.playground.apiKeyPlaceholder")}
+              aria-label={t("freeApi.playground.apiKeyLabel")}
+              onChange={(e) => setApiKey(e.target.value)}
+            />
+            <AppBadge soft>{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</AppBadge>
           </AppCard>
           <EndpointList key={product} product={product} openId={openId} onOpen={setOpenId} apiKey={apiKey} onApiKey={setApiKey} />
           {history.length > 0 && (

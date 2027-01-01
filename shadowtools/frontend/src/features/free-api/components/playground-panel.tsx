@@ -199,7 +199,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
       </AppButton>
       <p className="text-sm text-muted-foreground">{op.description}</p>
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className={cn("grid gap-4", hideKey ? "2xl:grid-cols-2" : "xl:grid-cols-2")}>
         <AppCard className={panel}>
           {!docs && !accountOnly && (
             <>
