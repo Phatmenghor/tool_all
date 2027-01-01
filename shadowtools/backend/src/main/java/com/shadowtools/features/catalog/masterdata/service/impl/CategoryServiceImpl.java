@@ -336,8 +336,12 @@ public class CategoryServiceImpl implements CategoryService {
         List<Set<UUID>> nodeFilters = new ArrayList<>();
         addNodeFilter(nodeFilters, snap, f.getCategorySlug(), 0);
         addNodeFilter(nodeFilters, snap, f.getSubcategorySlug(), 1);
+        Specification<ToolDefinition> spec = ToolSpecification.filter(f, admin, nodeFilters);
+        // The admin list pages through every tool, so it leaves the large JSON columns in the database.
         Page<ToolDefinition> page =
-                toolRepository.findAll(ToolSpecification.filter(f, admin, nodeFilters), pageable);
+                admin
+                        ? toolRepository.findListPage(spec, pageable)
+                        : toolRepository.findAll(spec, pageable);
         Map<UUID, ToolTranslation> tt =
                 admin ? Map.of() : toolTranslations(locale, page.getContent());
         Map<UUID, CategoryTranslation> ct = admin ? Map.of() : catTranslations(locale);

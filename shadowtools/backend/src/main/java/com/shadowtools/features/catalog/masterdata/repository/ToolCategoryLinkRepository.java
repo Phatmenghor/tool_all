@@ -27,8 +27,4 @@ public interface ToolCategoryLinkRepository extends JpaRepository<ToolCategoryLi
     Optional<ToolCategoryLink> findByToolIdAndCategoryId(UUID toolId, UUID categoryId);
 
     long countByCategoryIdAndIsDeletedFalse(UUID categoryId);
-
-    @org.springframework.data.jpa.repository.Query(
-            "select count(l), max(l.createdAt), max(l.updatedAt) from ToolCategoryLink l")
-    List<Object[]> changeStamp();
 }

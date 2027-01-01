@@ -22,7 +22,9 @@ import java.util.UUID;
 /** Queries the category and updates tool usage statistics. */
 @Repository
 public interface ToolDefinitionRepository
-        extends JpaRepository<ToolDefinition, UUID>, JpaSpecificationExecutor<ToolDefinition> {
+        extends JpaRepository<ToolDefinition, UUID>,
+                JpaSpecificationExecutor<ToolDefinition>,
+                ToolListRepository {
 
     @Override
     @EntityGraph(attributePaths = {"category", "subcategory", "presetOf"})
@@ -66,8 +68,15 @@ public interface ToolDefinitionRepository
                 + " false and t.active = true")
     List<ToolCountRow> findActiveCountRows();
 
-    /** Changes whenever a tool is added, removed or edited; cheap enough to ask on every request. */
-    @Query("select count(t), max(t.createdAt), max(t.updatedAt) from ToolDefinition t")
+    /**
+     * Changes whenever a tool or an extra placement is added, removed or edited; cheap enough to ask
+     * on every request. One row per table, each starting with its name; row order is not fixed.
+     */
+    @Query(
+            "select 'tools', count(t), max(t.createdAt), max(t.updatedAt) from ToolDefinition t"
+                    + " union all"
+                    + " select 'links', count(l), max(l.createdAt), max(l.updatedAt) from"
+                    + " ToolCategoryLink l")
     List<Object[]> changeStamp();
 
     @EntityGraph(attributePaths = {"category", "subcategory", "presetOf"})

@@ -115,8 +115,10 @@ public class CategoryTree {
             UUID parentId = c.getParent() == null ? null : c.getParent().getId();
             out.append(c.getId()).append(parentId).append(c.getStatus()).append(';');
         }
-        for (Object[] row : toolRepository.changeStamp()) out.append(Arrays.toString(row));
-        for (Object[] row : linkRepository.changeStamp()) out.append(Arrays.toString(row));
+        toolRepository.changeStamp().stream()
+                .map(Arrays::toString)
+                .sorted()
+                .forEach(out::append);
         return out.toString();
     }
 
