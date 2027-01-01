@@ -21,7 +21,7 @@ export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
   const { t } = useOptionalI18n();
   const path = usePathname();
   if (
-    path?.startsWith("/free-api") &&
+    (path?.startsWith("/free-api") || path === "/free-movie-api") &&
     (placement === "header" || ["/free-api/playground", "/free-api/my-keys", "/free-api/dashboard"].includes(path))
   )
     return null;

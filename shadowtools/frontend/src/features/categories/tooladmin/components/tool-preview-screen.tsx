@@ -129,8 +129,8 @@ export function ToolPreviewScreen() {
             <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{tool.categoryName}</span>
           </AppCard>
 
-          {tool.slug === "free-api" ? (
-            <FreeApiScreen tab={entry.get("tab") ?? ""} initialOp={entry.get("op") ?? undefined} embedded />
+          {tool.slug === "free-api" || tool.slug === "free-movie-api" ? (
+            <FreeApiScreen key={tool.slug} tab={entry.get("tab") ?? (tool.slug === "free-movie-api" ? "movie" : "")} initialOp={entry.get("op") ?? undefined} embedded />
           ) : (
             <ToolWorkspace key={tool.slug} detail={detail} previewMode />
           )}

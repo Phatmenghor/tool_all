@@ -119,7 +119,8 @@ class DatabaseUpgradeTest {
         Integer tools = jdbc.queryForObject("select count(*) from tool_definitions", Integer.class);
         assertThat(tableCount(jdbc)).isEqualTo(3);
 
-        Flyway.configure().dataSource(dataSource).load().migrate();
+        // up to the last schema step before later migrations add tools
+        Flyway.configure().dataSource(dataSource).target("98").load().migrate();
 
         assertThat(tools).isPositive();
         assertThat(jdbc.queryForObject("select count(*) from tool_definitions", Integer.class)).isEqualTo(tools);

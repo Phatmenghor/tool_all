@@ -120,7 +120,11 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
       />
 
       <ToolOpenTracker slug={tool.slug} name={tool.name} enabled={tool.subcategorySlug !== "security-tools"} />
-      {tool.slug === "free-api" ? <FreeApi tab="" kh={locale === "kh"} /> : <ToolWorkspace detail={d} content={content} />}
+      {tool.slug === "free-api" || tool.slug === "free-movie-api" ? (
+        <FreeApi tab={tool.slug === "free-movie-api" ? "movie" : ""} kh={locale === "kh"} />
+      ) : (
+        <ToolWorkspace detail={d} content={content} />
+      )}
 
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />
 

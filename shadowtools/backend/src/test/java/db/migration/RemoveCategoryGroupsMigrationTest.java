@@ -22,7 +22,8 @@ class RemoveCategoryGroupsMigrationTest {
         assertThat(jdbc.queryForObject("select count(*) from tool_definitions where group_id is not null", Integer.class))
                 .isPositive();
 
-        Flyway.configure().dataSource(dataSource).load().migrate();
+        // up to the last schema step before later migrations add tools
+        Flyway.configure().dataSource(dataSource).target("98").load().migrate();
 
         assertThat(jdbc.queryForObject("select count(*) from tool_definitions", Integer.class)).isEqualTo(tools);
         assertThat(jdbc.queryForObject("select count(*) from tool_categories where level = 2", Integer.class)).isZero();

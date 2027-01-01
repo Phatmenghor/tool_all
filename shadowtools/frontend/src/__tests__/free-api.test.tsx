@@ -54,8 +54,8 @@ it("filters endpoints and keeps Khmer navigation", async () => {
 it("switches between the two APIs and expands one endpoint at a time", async () => {
   vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
   show(<FreeApi tab="" />);
-  expect(screen.getByRole("link", { name: "E-commerce API" })).toHaveAttribute("href", "/free-api/ecommerce");
-  expect(screen.getByRole("link", { name: "Movie API" })).toHaveAttribute("href", "/free-api/movie");
+  expect(screen.getByRole("link", { name: "E-commerce API" })).toHaveAttribute("href", "/free-api");
+  expect(screen.getByRole("link", { name: "Movie API" })).toHaveAttribute("href", "/free-movie-api");
   expect(screen.queryByText("movie/movies")).toBeNull();
   expect(screen.getAllByRole("button", { name: "Send" })).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { expanded: true, name: /GET.*ecommerce\/products/ }));

@@ -29,7 +29,7 @@ interface Props {
 
 /** Which list an address shows: its own name, or that of the operation it asks for. */
 const productFor = (tab: string, op?: string | null): Product => {
-  if (tab === "movie" || tab === "ecommerce") return tab;
+  if (tab === "movie") return tab;
   return productOf(contract.find((x) => x.id === op)?.path ?? "") ?? "ecommerce";
 };
 
@@ -68,11 +68,11 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
   /** Embedded: a plain click on a /free-api link stays on this page; a modified click still opens the public one. */
   function keepInPlace(e: React.MouseEvent) {
     const href = (e.target as HTMLElement).closest("a")?.getAttribute("href");
-    if (!href || !/^\/free-api(\/|\?|$)/.test(href) || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!href || !/^\/free-(movie-)?api(\/|\?|$)/.test(href) || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     e.stopPropagation();
     const url = new URL(href, window.location.origin);
-    const next = url.pathname.split("/")[2] ?? "";
+    const next = url.pathname === "/free-movie-api" ? "movie" : (url.pathname.split("/")[2] ?? "");
     setLocalTab(next);
     if (next !== "my-keys" && next !== "dashboard") show(next, url.searchParams.get("op"));
   }
@@ -83,7 +83,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
     <AppLink
       key={path}
       variant="nav"
-      href={`/free-api/${path}`}
+      href={path}
       aria-current={active ? "page" : undefined}
       className={cn(
         "shrink-0 border border-border bg-card",
@@ -97,11 +97,11 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
   return (
     <section className="min-w-0 space-y-4 py-4 sm:py-5" onClickCapture={embedded ? keepInPlace : undefined}>
       <nav className="flex min-w-0 flex-wrap items-center gap-2" aria-label={t("freeApi.nav.label")}>
-        {link("ecommerce", t("freeApi.admin.keys.ecommerce"), !account && product === "ecommerce")}
-        {link("movie", t("freeApi.admin.keys.movie"), !account && product === "movie")}
+        {link("/free-api", t("freeApi.admin.keys.ecommerce"), !account && product === "ecommerce")}
+        {link("/free-movie-api", t("freeApi.admin.keys.movie"), !account && product === "movie")}
         <span className="flex gap-2 sm:ml-auto">
-          {link("my-keys", t("freeApi.nav.myKeys"), tab === "my-keys")}
-          {link("dashboard", t("freeApi.nav.dashboard"), tab === "dashboard")}
+          {link("/free-api/my-keys", t("freeApi.nav.myKeys"), tab === "my-keys")}
+          {link("/free-api/dashboard", t("freeApi.nav.dashboard"), tab === "dashboard")}
         </span>
       </nav>
       {live === false && (
@@ -164,7 +164,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
           onUseKey={(secret) => {
             setApiKey(secret);
             if (embedded) setLocalTab(product);
-            else router.push(`/free-api/${product}`);
+            else router.push(product === "movie" ? "/free-movie-api" : "/free-api");
           }}
         />
       )}

@@ -46,8 +46,10 @@ export default function AdminPanel() {
   const [saving, setSaving] = useState(false);
   const router = useRouter();
   /** The admin's copy of the public page, before going public. */
-  const openPreview = (operation?: string) =>
-    router.push(ROUTES.DASHBOARD.TOOL_PREVIEW("free-api") + (operation ? `?tab=playground&op=${operation}` : ""));
+  const openPreview = (operation?: string) => {
+    const slug = operation === PREVIEW_OPERATION.movie ? "free-movie-api" : "free-api";
+    router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(slug) + (operation ? `?tab=playground&op=${operation}` : ""));
+  };
 
   const load = useCallback(() => {
     setLoading(true);

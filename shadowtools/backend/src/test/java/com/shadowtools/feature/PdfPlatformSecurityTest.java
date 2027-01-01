@@ -168,7 +168,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                 - (families.containsKey("encoding") ? 1 : 0) - (families.containsKey("api-tools") ? 1 : 0)
                 - (families.containsKey("color-tools") ? 1 : 0)
                 - (families.containsKey("security-tools") ? 1 : 0));
-        int expectedActiveTools = 292 + families.values().stream().mapToInt(family -> family.created().size()).sum();
+        int expectedActiveTools = 293 + families.values().stream().mapToInt(family -> family.created().size()).sum();
         var activeTools = toolRepository.findAllActive();
         assertThat(activeTools).hasSize(expectedActiveTools);
         var activeIds =
