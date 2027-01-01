@@ -1,6 +1,7 @@
 package com.shadowtools.features.catalog.masterdata.repository;
 
 import com.shadowtools.enums.ToolStatus;
+import com.shadowtools.features.catalog.masterdata.dto.ToolCountRow;
 import com.shadowtools.features.catalog.masterdata.models.ToolDefinition;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -55,6 +56,15 @@ public interface ToolDefinitionRepository
             "select t from ToolDefinition t where t.isDeleted = false and t.active = true order by"
                     + " t.sortOrder")
     List<ToolDefinition> findAllActive();
+
+    /** Active tools reduced to what category counting reads. */
+    @Query(
+            "select new com.shadowtools.features.catalog.masterdata.dto.ToolCountRow(t.id, c.id, s.id,"
+                + " c.status, s.status, t.enabled, t.published, t.archived, t.status, t.strategy,"
+                + " t.engineCode, t.slug, p.id, p.strategy, p.engineCode, p.slug) from ToolDefinition t"
+                + " join t.category c join t.subcategory s left join t.presetOf p where t.isDeleted ="
+                + " false and t.active = true")
+    List<ToolCountRow> findActiveCountRows();
 
     /** Changes whenever a tool is added, removed or edited; cheap enough to ask on every request. */
     @Query("select count(t), max(t.createdAt), max(t.updatedAt) from ToolDefinition t")

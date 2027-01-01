@@ -1,9 +1,9 @@
 package com.shadowtools.features.catalog.masterdata.component;
 
 import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.features.catalog.masterdata.dto.ToolCountRow;
 import com.shadowtools.features.catalog.masterdata.models.ToolCategory;
 import com.shadowtools.features.catalog.masterdata.models.ToolCategoryLink;
-import com.shadowtools.features.catalog.masterdata.models.ToolDefinition;
 import com.shadowtools.features.catalog.masterdata.repository.ToolCategoryLinkRepository;
 import com.shadowtools.features.catalog.masterdata.repository.ToolCategoryRepository;
 import com.shadowtools.features.catalog.masterdata.repository.ToolDefinitionRepository;
@@ -43,6 +43,17 @@ public class CategoryTree {
     /** Builds a snapshot inside the caller's transaction. */
     public Snapshot load() {
         List<ToolCategory> all = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc();
+        Snapshot s = build(all);
+        count(s, all);
+        return s;
+    }
+
+    /** The hierarchy without tool counts, for callers that only need paths and subtrees. */
+    public Snapshot hierarchy() {
+        return build(categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc());
+    }
+
+    private Snapshot build(List<ToolCategory> all) {
         Map<UUID, ToolCategory> byId = new HashMap<>();
         Map<String, ToolCategory> bySlug = new HashMap<>();
         for (ToolCategory c : all) {
@@ -63,7 +74,10 @@ public class CategoryTree {
                 Comparator.comparing(ToolCategory::getSortOrder).thenComparing(ToolCategory::getName);
         roots.sort(order);
         children.values().forEach(l -> l.sort(order));
-        Snapshot s = new Snapshot(byId, bySlug, children, roots);
+        return new Snapshot(byId, bySlug, children, roots);
+    }
+
+    private void count(Snapshot s, List<ToolCategory> all) {
         String stamp = stamp(all);
         Counted last = counted;
         if (last != null && last.stamp().equals(stamp)) {
@@ -71,12 +85,11 @@ public class CategoryTree {
         } else {
             // Reads every tool row, so only after something actually changed.
             s.countTools(
-                    toolRepository.findAllActive(),
+                    toolRepository.findActiveCountRows(),
                     linkRepository.findByIsDeletedFalse(),
                     toolUsability);
             counted = new Counted(stamp, Map.copyOf(s.counts));
         }
-        return s;
     }
 
     /** Fingerprint of everything the counts depend on; read from the database, so instances agree. */
@@ -111,20 +124,20 @@ public class CategoryTree {
         }
 
         void countTools(
-                List<ToolDefinition> tools, List<ToolCategoryLink> links, ToolUsability usability) {
+                List<ToolCountRow> tools, List<ToolCategoryLink> links, ToolUsability usability) {
             Map<UUID, List<UUID>> linkedNodes = new HashMap<>();
             for (ToolCategoryLink l : links) {
                 linkedNodes
                         .computeIfAbsent(l.getTool().getId(), k -> new ArrayList<>())
                         .add(l.getCategory().getId());
             }
-            for (ToolDefinition t : tools) {
+            for (ToolCountRow t : tools) {
                 boolean usable = usability.isPubliclyConfigured(t);
                 Set<UUID> nodes = new HashSet<>();
-                addWithAncestors(nodes, t.getCategory().getId());
-                addWithAncestors(nodes, t.getSubcategory().getId());
-                UUID primary = t.getSubcategory().getId();
-                for (UUID l : linkedNodes.getOrDefault(t.getId(), List.of())) {
+                addWithAncestors(nodes, t.categoryId());
+                addWithAncestors(nodes, t.subcategoryId());
+                UUID primary = t.subcategoryId();
+                for (UUID l : linkedNodes.getOrDefault(t.id(), List.of())) {
                     addWithAncestors(nodes, l);
                 }
                 for (UUID n : nodes) {

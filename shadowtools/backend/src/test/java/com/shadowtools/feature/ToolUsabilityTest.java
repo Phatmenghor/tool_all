@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.enums.ToolStatus;
+import com.shadowtools.features.catalog.masterdata.dto.ToolCountRow;
 import com.shadowtools.features.catalog.masterdata.models.ToolCategory;
 import com.shadowtools.features.catalog.masterdata.models.ToolDefinition;
 import com.shadowtools.features.catalog.masterdata.repository.ToolDefinitionRepository;
@@ -18,6 +19,7 @@ import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -58,6 +60,22 @@ class ToolUsabilityTest extends AbstractApiTest {
                             t.getSlug(), code)
                     .isTrue();
         }
+    }
+
+    @Test
+    void countingRowsAgreeWithEntitiesForEveryActiveTool() {
+        var entities =
+                toolRepository.findAllActive().stream()
+                        .collect(
+                                Collectors.toMap(
+                                        ToolDefinition::getId,
+                                        toolUsability::isPubliclyConfigured));
+        var rows =
+                toolRepository.findActiveCountRows().stream()
+                        .collect(
+                                Collectors.toMap(
+                                        ToolCountRow::id, toolUsability::isPubliclyConfigured));
+        assertThat(rows).isNotEmpty().containsExactlyInAnyOrderEntriesOf(entities);
     }
 
     @Test

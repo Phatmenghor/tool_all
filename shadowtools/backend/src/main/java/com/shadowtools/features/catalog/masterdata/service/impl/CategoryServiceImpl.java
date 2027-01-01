@@ -329,7 +329,10 @@ public class CategoryServiceImpl implements CategoryService {
                         base.getPageNumber(),
                         base.getPageSize(),
                         base.getSort().and(Sort.by(Sort.Direction.ASC, "id")));
-        CategoryTree.Snapshot snap = categoryTree.load();
+        // Only a category filter needs the hierarchy; an unfiltered search skips it.
+        boolean byNode =
+                isSet(f.getCategorySlug()) || isSet(f.getSubcategorySlug());
+        CategoryTree.Snapshot snap = byNode ? categoryTree.hierarchy() : null;
         List<Set<UUID>> nodeFilters = new ArrayList<>();
         addNodeFilter(nodeFilters, snap, f.getCategorySlug(), 0);
         addNodeFilter(nodeFilters, snap, f.getSubcategorySlug(), 1);
@@ -344,9 +347,13 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     /** A slug of the wrong level or an unknown slug matches nothing (empty id set). */
+    private static boolean isSet(String slug) {
+        return slug != null && !slug.isBlank();
+    }
+
     private void addNodeFilter(
             List<Set<UUID>> filters, CategoryTree.Snapshot snap, String slug, int level) {
-        if (slug == null || slug.isBlank()) return;
+        if (!isSet(slug)) return;
         ToolCategory n = snap.bySlug(slug);
         filters.add(n == null || n.getLevel() != level ? Set.of() : snap.subtreeIds(n.getId()));
     }
