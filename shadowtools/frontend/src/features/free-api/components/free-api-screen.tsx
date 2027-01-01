@@ -131,7 +131,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
           <EndpointList key={product} product={product} openId={openId} onOpen={setOpenId} apiKey={apiKey} onApiKey={setApiKey} />
           {history.length > 0 && (
             <AppCard className={panel}>
-              <details className="group">
+              <details open className="group">
                 <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
                   <History className="size-4 text-muted-foreground" aria-hidden="true" />
                   <span className="flex-1">{t("freeApi.history.title")}</span>

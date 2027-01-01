@@ -67,8 +67,6 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
     ...(!query && popular.length ? [[t("freeApi.sidebar.popular"), popular] as [string, Operation[]]] : []),
     ...Object.entries(Object.groupBy(visible, groupOf)).map(([name, ops = []]) => [name, ops] as [string, Operation[]]),
   ];
-  // one group starts open: the pinned one when it holds the selected call
-  const openGroup = groups.find(([, ops]) => ops.includes(selected))?.[0];
 
   return (
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
@@ -84,7 +82,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
         <div className="min-h-0 flex-1 overflow-auto">
           {groups.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{freeApiLabel(t, "noEndpoints")}</p>}
           {groups.map(([name, ops]) => (
-            <details key={name} name={query ? undefined : "endpoint-group"} className="group" open={!!query || name === openGroup}>
+            <details key={name} className="group" open>
               <summary className="flex min-h-[var(--control-md)] cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm font-medium capitalize hover:bg-muted/50 coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate">

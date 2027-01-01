@@ -238,7 +238,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
             </label>
           )}
           {(op.query.length > 0 || (!docs && !accountOnly)) && (
-            <details className="group rounded-xl border border-border/60 px-3 py-2">
+            <details open className="group rounded-xl border border-border/60 px-3 py-2">
               <summary className="flex min-h-[var(--control-sm)] cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
                 <span className="flex-1">{t("freeApi.playground.options")}</span>
@@ -373,7 +373,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
         )}
       </div>
       {!docs && (
-        <details>
+        <details open>
           <summary className="cursor-pointer text-sm font-medium">{t("freeApi.playground.codeSamples")}</summary>
           <div className="mt-3">
             <DocsSnippets op={op} url={url} json={sendsJson} />
