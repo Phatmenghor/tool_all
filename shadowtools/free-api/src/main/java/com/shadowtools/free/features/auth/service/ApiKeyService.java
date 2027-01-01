@@ -47,6 +47,9 @@ public interface ApiKeyService {
     /** Checks a presented key and returns its sandbox id; guests (no key) get 0 when allowed. */
     long authenticate(String key, boolean guest);
 
+    /** The one sandbox every E-commerce and Movie call without a key works in. */
+    long sharedSandbox();
+
     ApiKeyResponse describe(long id);
 
     ApiKeyUsageResponse usageOf(long id);

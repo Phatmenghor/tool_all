@@ -2091,7 +2091,7 @@
     "playground": {
       "copyUrl": "Copy URL",
       "personal": "Personal sandbox",
-      "guest": "Guest mode",
+      "guest": "Shared default key",
       "codeSamples": "Code samples",
       "apiKeyLabel": "API key",
       "apiKeyPlaceholder": "X-API-Key",
@@ -2130,6 +2130,7 @@
       "s429": "Rate limit reached"
     },
     "sidebar": {
+      "popular": "Popular",
       "search": "Search endpoints"
     },
     "dashboard": {

@@ -93,7 +93,9 @@ class ResourceEndpointsTest extends ApiTestSupport {
                 .isZero();
         call("GET", base + "?fields=password").key(key).expect(400);
         call("GET", base + "/9999999").key(key).expect(404);
-        call("POST", base).body(Map.of()).expect(401);
+        // E-commerce and Movie take a call without a key into the shared sandbox; the rest refuse it
+        boolean shared = base.startsWith("ecommerce/") || base.startsWith("movie/");
+        call("POST", base).body(Map.of()).expect(shared ? 400 : 401);
         call("POST", base).key(key).body(Map.of()).expect(400);
 
         ObjectNode row = call("GET", base + "/1").key(key).expect(200).path("data").deepCopy();
@@ -126,10 +128,10 @@ class ResourceEndpointsTest extends ApiTestSupport {
         call("PATCH", tail).key(key).body(Map.of("description", "Test")).expect(200);
         assertThat(call("GET", tail).key(key).expect(200).path("data").path("description").asText())
                 .isEqualTo("Test");
-        call("PUT", tail).body(row).expect(401);
+        call("PUT", shared ? base + "/9999999" : tail).body(row).expect(shared ? 404 : 401);
         call("PATCH", base + "/9999999").key(key).body(Map.of("description", "x")).expect(404);
         call("DELETE", base + "/9999999").key(key).expect(404);
-        call("DELETE", tail).expect(401);
+        call("DELETE", shared ? base + "/9999999" : tail).expect(shared ? 404 : 401);
         call("DELETE", tail).key(key).expect(200);
         call("GET", tail).key(key).expect(404);
     }
@@ -165,7 +167,8 @@ class ResourceEndpointsTest extends ApiTestSupport {
                                 var ok = call(route[0], path).key(key);
                                 if (!get) ok.body(body);
                                 ok.expect(path.endsWith("checkout") ? 201 : 200);
-                                if (!get) call(route[0], path).body(body).expect(401);
+                                boolean shared = path.startsWith("ecommerce/") || path.startsWith("movie/");
+                                if (!get && !shared) call(route[0], path).body(body).expect(401);
                             }));
         }
         return tests.values().stream();
@@ -177,13 +180,20 @@ class ResourceEndpointsTest extends ApiTestSupport {
         call("PATCH", "ecommerce/products/1").key(key).body(Map.of("price", -1)).expect(400);
         call("DELETE", "roles/1").key(key).expect(409);
         call("PATCH", "users/1").key(key).body(Map.of("roleId", 2)).expect(409);
-        for (String path :
-                List.of(
-                        "users",
-                        "roles",
-                        "ecommerce/orders",
-                        "movie/histories",
-                        "movie/dashboard/summary")) call("GET", path).expect(401);
+        for (String path : List.of("users", "roles")) call("GET", path).expect(401);
+    }
+
+    @Test
+    void callsWithoutAKeyShareOneSandboxThatPersonalKeysDoNotSee() throws Exception {
+        var id = call("POST", "ecommerce/brands").body(Map.of("name", "Shared brand")).expect(201).path("data").path("id").asLong();
+
+        assertThat(call("GET", "ecommerce/brands/" + id).expect(200).path("data").path("name").asText())
+                .isEqualTo("Shared brand");
+        call("GET", "ecommerce/brands/" + id).key(newKey().getSecret()).expect(404);
+        call("POST", "auth/register")
+                .body(Map.of("username", "shared_user", "email", "shared@example.com", "password", "practice-password-1"))
+                .expect(401);
+        call("DELETE", "ecommerce/brands/" + id).expect(200);
     }
 
     @Test

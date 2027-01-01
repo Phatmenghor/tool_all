@@ -17,7 +17,7 @@
     "id": "delete_api_v1_ecommerce_addresses_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/addresses/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -31,7 +31,7 @@
     "id": "delete_api_v1_ecommerce_banners_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/banners/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -45,7 +45,7 @@
     "id": "delete_api_v1_ecommerce_brands_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/brands/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -59,7 +59,7 @@
     "id": "delete_api_v1_ecommerce_cart_items_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/cart-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -73,7 +73,7 @@
     "id": "delete_api_v1_ecommerce_carts_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/carts/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -87,7 +87,7 @@
     "id": "delete_api_v1_ecommerce_categories_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/categories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -101,7 +101,7 @@
     "id": "delete_api_v1_ecommerce_coupons_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/coupons/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -115,7 +115,7 @@
     "id": "delete_api_v1_ecommerce_order_items_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/order-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -129,7 +129,7 @@
     "id": "delete_api_v1_ecommerce_orders_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/orders/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -143,7 +143,7 @@
     "id": "delete_api_v1_ecommerce_payments_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/payments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -157,7 +157,7 @@
     "id": "delete_api_v1_ecommerce_products_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/products/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -171,7 +171,7 @@
     "id": "delete_api_v1_ecommerce_reviews_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/reviews/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -185,7 +185,7 @@
     "id": "delete_api_v1_ecommerce_wishlists_id",
     "method": "DELETE",
     "path": "/api/v1/ecommerce/wishlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -213,7 +213,7 @@
     "id": "delete_api_v1_movie_actors_id",
     "method": "DELETE",
     "path": "/api/v1/movie/actors/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -227,7 +227,7 @@
     "id": "delete_api_v1_movie_banners_id",
     "method": "DELETE",
     "path": "/api/v1/movie/banners/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -241,7 +241,7 @@
     "id": "delete_api_v1_movie_comments_id",
     "method": "DELETE",
     "path": "/api/v1/movie/comments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -255,7 +255,7 @@
     "id": "delete_api_v1_movie_countries_id",
     "method": "DELETE",
     "path": "/api/v1/movie/countries/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -269,7 +269,7 @@
     "id": "delete_api_v1_movie_directors_id",
     "method": "DELETE",
     "path": "/api/v1/movie/directors/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -283,7 +283,7 @@
     "id": "delete_api_v1_movie_favorites_id",
     "method": "DELETE",
     "path": "/api/v1/movie/favorites/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -297,7 +297,7 @@
     "id": "delete_api_v1_movie_genres_id",
     "method": "DELETE",
     "path": "/api/v1/movie/genres/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -311,7 +311,7 @@
     "id": "delete_api_v1_movie_histories_id",
     "method": "DELETE",
     "path": "/api/v1/movie/histories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -325,7 +325,7 @@
     "id": "delete_api_v1_movie_movies_id",
     "method": "DELETE",
     "path": "/api/v1/movie/movies/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -339,7 +339,7 @@
     "id": "delete_api_v1_movie_ratings_id",
     "method": "DELETE",
     "path": "/api/v1/movie/ratings/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -353,7 +353,7 @@
     "id": "delete_api_v1_movie_reviews_id",
     "method": "DELETE",
     "path": "/api/v1/movie/reviews/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -367,7 +367,7 @@
     "id": "delete_api_v1_movie_watchlists_id",
     "method": "DELETE",
     "path": "/api/v1/movie/watchlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -494,7 +494,7 @@
     "id": "get_api_v1_ecommerce_addresses",
     "method": "GET",
     "path": "/api/v1/ecommerce/addresses",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -520,7 +520,7 @@
     "id": "get_api_v1_ecommerce_addresses_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/addresses/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -544,7 +544,7 @@
     "id": "get_api_v1_ecommerce_addresses_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/addresses/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -703,7 +703,7 @@
     "id": "get_api_v1_ecommerce_cart_items",
     "method": "GET",
     "path": "/api/v1/ecommerce/cart-items",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -731,7 +731,7 @@
     "id": "get_api_v1_ecommerce_cart_items_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/cart-items/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -757,7 +757,7 @@
     "id": "get_api_v1_ecommerce_cart_items_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/cart-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -771,7 +771,7 @@
     "id": "get_api_v1_ecommerce_carts",
     "method": "GET",
     "path": "/api/v1/ecommerce/carts",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -797,7 +797,7 @@
     "id": "get_api_v1_ecommerce_carts_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/carts/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -821,7 +821,7 @@
     "id": "get_api_v1_ecommerce_carts_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/carts/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -835,7 +835,7 @@
     "id": "get_api_v1_ecommerce_carts_id_items",
     "method": "GET",
     "path": "/api/v1/ecommerce/carts/{id}/items",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -929,7 +929,7 @@
     "id": "get_api_v1_ecommerce_coupons",
     "method": "GET",
     "path": "/api/v1/ecommerce/coupons",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -956,7 +956,7 @@
     "id": "get_api_v1_ecommerce_coupons_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/coupons/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -981,7 +981,7 @@
     "id": "get_api_v1_ecommerce_coupons_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/coupons/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -995,7 +995,7 @@
     "id": "get_api_v1_ecommerce_dashboard_low_stock",
     "method": "GET",
     "path": "/api/v1/ecommerce/dashboard/low-stock",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1009,7 +1009,7 @@
     "id": "get_api_v1_ecommerce_dashboard_recent_orders",
     "method": "GET",
     "path": "/api/v1/ecommerce/dashboard/recent-orders",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1023,7 +1023,7 @@
     "id": "get_api_v1_ecommerce_dashboard_revenue",
     "method": "GET",
     "path": "/api/v1/ecommerce/dashboard/revenue",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1037,7 +1037,7 @@
     "id": "get_api_v1_ecommerce_dashboard_sales",
     "method": "GET",
     "path": "/api/v1/ecommerce/dashboard/sales",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1051,7 +1051,7 @@
     "id": "get_api_v1_ecommerce_dashboard_summary",
     "method": "GET",
     "path": "/api/v1/ecommerce/dashboard/summary",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1065,7 +1065,7 @@
     "id": "get_api_v1_ecommerce_dashboard_top_products",
     "method": "GET",
     "path": "/api/v1/ecommerce/dashboard/top-products",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1079,7 +1079,7 @@
     "id": "get_api_v1_ecommerce_order_items",
     "method": "GET",
     "path": "/api/v1/ecommerce/order-items",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1107,7 +1107,7 @@
     "id": "get_api_v1_ecommerce_order_items_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/order-items/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1133,7 +1133,7 @@
     "id": "get_api_v1_ecommerce_order_items_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/order-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1147,7 +1147,7 @@
     "id": "get_api_v1_ecommerce_orders",
     "method": "GET",
     "path": "/api/v1/ecommerce/orders",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1174,7 +1174,7 @@
     "id": "get_api_v1_ecommerce_orders_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/orders/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1199,7 +1199,7 @@
     "id": "get_api_v1_ecommerce_orders_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/orders/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1213,7 +1213,7 @@
     "id": "get_api_v1_ecommerce_orders_id_items",
     "method": "GET",
     "path": "/api/v1/ecommerce/orders/{id}/items",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1227,7 +1227,7 @@
     "id": "get_api_v1_ecommerce_payments",
     "method": "GET",
     "path": "/api/v1/ecommerce/payments",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1254,7 +1254,7 @@
     "id": "get_api_v1_ecommerce_payments_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/payments/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1279,7 +1279,7 @@
     "id": "get_api_v1_ecommerce_payments_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/payments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1473,7 +1473,7 @@
     "id": "get_api_v1_ecommerce_wishlists",
     "method": "GET",
     "path": "/api/v1/ecommerce/wishlists",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1500,7 +1500,7 @@
     "id": "get_api_v1_ecommerce_wishlists_all",
     "method": "GET",
     "path": "/api/v1/ecommerce/wishlists/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1525,7 +1525,7 @@
     "id": "get_api_v1_ecommerce_wishlists_id",
     "method": "GET",
     "path": "/api/v1/ecommerce/wishlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1809,7 +1809,7 @@
     "id": "get_api_v1_movie_continue_watching",
     "method": "GET",
     "path": "/api/v1/movie/continue-watching",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1903,7 +1903,7 @@
     "id": "get_api_v1_movie_dashboard_recent_movies",
     "method": "GET",
     "path": "/api/v1/movie/dashboard/recent-movies",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1917,7 +1917,7 @@
     "id": "get_api_v1_movie_dashboard_summary",
     "method": "GET",
     "path": "/api/v1/movie/dashboard/summary",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1931,7 +1931,7 @@
     "id": "get_api_v1_movie_dashboard_top_genres",
     "method": "GET",
     "path": "/api/v1/movie/dashboard/top-genres",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1945,7 +1945,7 @@
     "id": "get_api_v1_movie_dashboard_top_movies",
     "method": "GET",
     "path": "/api/v1/movie/dashboard/top-movies",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1959,7 +1959,7 @@
     "id": "get_api_v1_movie_dashboard_top_rated",
     "method": "GET",
     "path": "/api/v1/movie/dashboard/top-rated",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -1973,7 +1973,7 @@
     "id": "get_api_v1_movie_dashboard_views",
     "method": "GET",
     "path": "/api/v1/movie/dashboard/views",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2067,7 +2067,7 @@
     "id": "get_api_v1_movie_favorites",
     "method": "GET",
     "path": "/api/v1/movie/favorites",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2094,7 +2094,7 @@
     "id": "get_api_v1_movie_favorites_all",
     "method": "GET",
     "path": "/api/v1/movie/favorites/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2119,7 +2119,7 @@
     "id": "get_api_v1_movie_favorites_id",
     "method": "GET",
     "path": "/api/v1/movie/favorites/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2213,7 +2213,7 @@
     "id": "get_api_v1_movie_histories",
     "method": "GET",
     "path": "/api/v1/movie/histories",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2240,7 +2240,7 @@
     "id": "get_api_v1_movie_histories_all",
     "method": "GET",
     "path": "/api/v1/movie/histories/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2265,7 +2265,7 @@
     "id": "get_api_v1_movie_histories_id",
     "method": "GET",
     "path": "/api/v1/movie/histories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2677,7 +2677,7 @@
     "id": "get_api_v1_movie_watchlists",
     "method": "GET",
     "path": "/api/v1/movie/watchlists",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2704,7 +2704,7 @@
     "id": "get_api_v1_movie_watchlists_all",
     "method": "GET",
     "path": "/api/v1/movie/watchlists/all",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -2729,7 +2729,7 @@
     "id": "get_api_v1_movie_watchlists_id",
     "method": "GET",
     "path": "/api/v1/movie/watchlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3114,7 +3114,7 @@
     "id": "patch_api_v1_ecommerce_addresses_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/addresses/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3132,7 +3132,7 @@
     "id": "patch_api_v1_ecommerce_banners_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/banners/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3149,7 +3149,7 @@
     "id": "patch_api_v1_ecommerce_brands_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/brands/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3166,7 +3166,7 @@
     "id": "patch_api_v1_ecommerce_cart_items_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/cart-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3186,7 +3186,7 @@
     "id": "patch_api_v1_ecommerce_carts_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/carts/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3204,7 +3204,7 @@
     "id": "patch_api_v1_ecommerce_categories_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/categories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3221,7 +3221,7 @@
     "id": "patch_api_v1_ecommerce_coupons_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/coupons/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3240,7 +3240,7 @@
     "id": "patch_api_v1_ecommerce_order_items_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/order-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3260,7 +3260,7 @@
     "id": "patch_api_v1_ecommerce_orders_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/orders/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3279,7 +3279,7 @@
     "id": "patch_api_v1_ecommerce_payments_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/payments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3298,7 +3298,7 @@
     "id": "patch_api_v1_ecommerce_products_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/products/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3319,7 +3319,7 @@
     "id": "patch_api_v1_ecommerce_reviews_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/reviews/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3339,7 +3339,7 @@
     "id": "patch_api_v1_ecommerce_wishlists_id",
     "method": "PATCH",
     "path": "/api/v1/ecommerce/wishlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3358,7 +3358,7 @@
     "id": "patch_api_v1_movie_actors_id",
     "method": "PATCH",
     "path": "/api/v1/movie/actors/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3375,7 +3375,7 @@
     "id": "patch_api_v1_movie_banners_id",
     "method": "PATCH",
     "path": "/api/v1/movie/banners/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3392,7 +3392,7 @@
     "id": "patch_api_v1_movie_comments_id",
     "method": "PATCH",
     "path": "/api/v1/movie/comments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3411,7 +3411,7 @@
     "id": "patch_api_v1_movie_countries_id",
     "method": "PATCH",
     "path": "/api/v1/movie/countries/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3428,7 +3428,7 @@
     "id": "patch_api_v1_movie_directors_id",
     "method": "PATCH",
     "path": "/api/v1/movie/directors/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3445,7 +3445,7 @@
     "id": "patch_api_v1_movie_favorites_id",
     "method": "PATCH",
     "path": "/api/v1/movie/favorites/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3464,7 +3464,7 @@
     "id": "patch_api_v1_movie_genres_id",
     "method": "PATCH",
     "path": "/api/v1/movie/genres/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3481,7 +3481,7 @@
     "id": "patch_api_v1_movie_histories_id",
     "method": "PATCH",
     "path": "/api/v1/movie/histories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3500,7 +3500,7 @@
     "id": "patch_api_v1_movie_movies_id",
     "method": "PATCH",
     "path": "/api/v1/movie/movies/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3527,7 +3527,7 @@
     "id": "patch_api_v1_movie_ratings_id",
     "method": "PATCH",
     "path": "/api/v1/movie/ratings/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3547,7 +3547,7 @@
     "id": "patch_api_v1_movie_reviews_id",
     "method": "PATCH",
     "path": "/api/v1/movie/reviews/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3567,7 +3567,7 @@
     "id": "patch_api_v1_movie_watchlists_id",
     "method": "PATCH",
     "path": "/api/v1/movie/watchlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3854,7 +3854,7 @@
     "id": "post_api_v1_ecommerce_addresses",
     "method": "POST",
     "path": "/api/v1/ecommerce/addresses",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3872,7 +3872,7 @@
     "id": "post_api_v1_ecommerce_banners",
     "method": "POST",
     "path": "/api/v1/ecommerce/banners",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3889,7 +3889,7 @@
     "id": "post_api_v1_ecommerce_brands",
     "method": "POST",
     "path": "/api/v1/ecommerce/brands",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3906,7 +3906,7 @@
     "id": "post_api_v1_ecommerce_cart_items",
     "method": "POST",
     "path": "/api/v1/ecommerce/cart-items",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3926,7 +3926,7 @@
     "id": "post_api_v1_ecommerce_carts",
     "method": "POST",
     "path": "/api/v1/ecommerce/carts",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3944,7 +3944,7 @@
     "id": "post_api_v1_ecommerce_categories",
     "method": "POST",
     "path": "/api/v1/ecommerce/categories",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3961,7 +3961,7 @@
     "id": "post_api_v1_ecommerce_checkout",
     "method": "POST",
     "path": "/api/v1/ecommerce/checkout",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3977,7 +3977,7 @@
     "id": "post_api_v1_ecommerce_coupons",
     "method": "POST",
     "path": "/api/v1/ecommerce/coupons",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -3996,7 +3996,7 @@
     "id": "post_api_v1_ecommerce_coupons_validate",
     "method": "POST",
     "path": "/api/v1/ecommerce/coupons/validate",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4012,7 +4012,7 @@
     "id": "post_api_v1_ecommerce_order_items",
     "method": "POST",
     "path": "/api/v1/ecommerce/order-items",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4032,7 +4032,7 @@
     "id": "post_api_v1_ecommerce_orders",
     "method": "POST",
     "path": "/api/v1/ecommerce/orders",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4051,7 +4051,7 @@
     "id": "post_api_v1_ecommerce_orders_id_cancel",
     "method": "POST",
     "path": "/api/v1/ecommerce/orders/{id}/cancel",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4070,7 +4070,7 @@
     "id": "post_api_v1_ecommerce_payments",
     "method": "POST",
     "path": "/api/v1/ecommerce/payments",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4089,7 +4089,7 @@
     "id": "post_api_v1_ecommerce_products",
     "method": "POST",
     "path": "/api/v1/ecommerce/products",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4110,7 +4110,7 @@
     "id": "post_api_v1_ecommerce_reviews",
     "method": "POST",
     "path": "/api/v1/ecommerce/reviews",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4130,7 +4130,7 @@
     "id": "post_api_v1_ecommerce_wishlists",
     "method": "POST",
     "path": "/api/v1/ecommerce/wishlists",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4177,7 +4177,7 @@
     "id": "post_api_v1_movie_actors",
     "method": "POST",
     "path": "/api/v1/movie/actors",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4194,7 +4194,7 @@
     "id": "post_api_v1_movie_banners",
     "method": "POST",
     "path": "/api/v1/movie/banners",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4211,7 +4211,7 @@
     "id": "post_api_v1_movie_comments",
     "method": "POST",
     "path": "/api/v1/movie/comments",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4230,7 +4230,7 @@
     "id": "post_api_v1_movie_countries",
     "method": "POST",
     "path": "/api/v1/movie/countries",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4247,7 +4247,7 @@
     "id": "post_api_v1_movie_directors",
     "method": "POST",
     "path": "/api/v1/movie/directors",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4264,7 +4264,7 @@
     "id": "post_api_v1_movie_favorites",
     "method": "POST",
     "path": "/api/v1/movie/favorites",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4283,7 +4283,7 @@
     "id": "post_api_v1_movie_genres",
     "method": "POST",
     "path": "/api/v1/movie/genres",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4300,7 +4300,7 @@
     "id": "post_api_v1_movie_histories",
     "method": "POST",
     "path": "/api/v1/movie/histories",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4319,7 +4319,7 @@
     "id": "post_api_v1_movie_movies",
     "method": "POST",
     "path": "/api/v1/movie/movies",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4346,7 +4346,7 @@
     "id": "post_api_v1_movie_ratings",
     "method": "POST",
     "path": "/api/v1/movie/ratings",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4366,7 +4366,7 @@
     "id": "post_api_v1_movie_reviews",
     "method": "POST",
     "path": "/api/v1/movie/reviews",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4386,7 +4386,7 @@
     "id": "post_api_v1_movie_watchlists",
     "method": "POST",
     "path": "/api/v1/movie/watchlists",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4551,7 +4551,7 @@
     "id": "put_api_v1_ecommerce_addresses_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/addresses/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4569,7 +4569,7 @@
     "id": "put_api_v1_ecommerce_banners_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/banners/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4586,7 +4586,7 @@
     "id": "put_api_v1_ecommerce_brands_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/brands/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4603,7 +4603,7 @@
     "id": "put_api_v1_ecommerce_cart_items_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/cart-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4623,7 +4623,7 @@
     "id": "put_api_v1_ecommerce_carts_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/carts/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4641,7 +4641,7 @@
     "id": "put_api_v1_ecommerce_categories_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/categories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4658,7 +4658,7 @@
     "id": "put_api_v1_ecommerce_coupons_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/coupons/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4677,7 +4677,7 @@
     "id": "put_api_v1_ecommerce_order_items_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/order-items/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4697,7 +4697,7 @@
     "id": "put_api_v1_ecommerce_orders_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/orders/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4716,7 +4716,7 @@
     "id": "put_api_v1_ecommerce_payments_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/payments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4735,7 +4735,7 @@
     "id": "put_api_v1_ecommerce_products_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/products/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4756,7 +4756,7 @@
     "id": "put_api_v1_ecommerce_reviews_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/reviews/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4776,7 +4776,7 @@
     "id": "put_api_v1_ecommerce_wishlists_id",
     "method": "PUT",
     "path": "/api/v1/ecommerce/wishlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4795,7 +4795,7 @@
     "id": "put_api_v1_movie_actors_id",
     "method": "PUT",
     "path": "/api/v1/movie/actors/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4812,7 +4812,7 @@
     "id": "put_api_v1_movie_banners_id",
     "method": "PUT",
     "path": "/api/v1/movie/banners/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4829,7 +4829,7 @@
     "id": "put_api_v1_movie_comments_id",
     "method": "PUT",
     "path": "/api/v1/movie/comments/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4848,7 +4848,7 @@
     "id": "put_api_v1_movie_countries_id",
     "method": "PUT",
     "path": "/api/v1/movie/countries/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4865,7 +4865,7 @@
     "id": "put_api_v1_movie_directors_id",
     "method": "PUT",
     "path": "/api/v1/movie/directors/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4882,7 +4882,7 @@
     "id": "put_api_v1_movie_favorites_id",
     "method": "PUT",
     "path": "/api/v1/movie/favorites/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4901,7 +4901,7 @@
     "id": "put_api_v1_movie_genres_id",
     "method": "PUT",
     "path": "/api/v1/movie/genres/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4918,7 +4918,7 @@
     "id": "put_api_v1_movie_histories_id",
     "method": "PUT",
     "path": "/api/v1/movie/histories/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4937,7 +4937,7 @@
     "id": "put_api_v1_movie_movies_id",
     "method": "PUT",
     "path": "/api/v1/movie/movies/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4964,7 +4964,7 @@
     "id": "put_api_v1_movie_ratings_id",
     "method": "PUT",
     "path": "/api/v1/movie/ratings/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -4984,7 +4984,7 @@
     "id": "put_api_v1_movie_reviews_id",
     "method": "PUT",
     "path": "/api/v1/movie/reviews/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []
@@ -5004,7 +5004,7 @@
     "id": "put_api_v1_movie_watchlists_id",
     "method": "PUT",
     "path": "/api/v1/movie/watchlists/{id}",
-    "description": "Requires a personal sandbox key.",
+    "description": "No key needed: without one the shared sandbox is used. Send your own key to keep data private.",
     "security": [
       {
         "sandbox": []

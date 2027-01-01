@@ -58,8 +58,11 @@ it("switches between the two APIs and previews the chosen endpoint", async () =>
   expect(screen.getByRole("link", { name: "Movie API" })).toHaveAttribute("href", "/free-movie-api");
   expect(screen.queryByText("movie/movies")).toBeNull();
   expect(screen.getAllByRole("button", { name: "Send" })).toHaveLength(1);
-  fireEvent.click(screen.getByRole("button", { name: /POST\s*\/ecommerce\/products$/ }));
-  expect(screen.getByRole("button", { name: /POST\s*\/ecommerce\/products$/ })).toHaveAttribute("aria-current", "true");
+  // the call is listed twice: pinned under Popular and in its own group
+  const post = () => screen.getAllByRole("button", { name: /POST\s*\/ecommerce\/products$/ });
+  expect(post()).toHaveLength(2);
+  fireEvent.click(post()[0]);
+  for (const button of post()) expect(button).toHaveAttribute("aria-current", "true");
   expect(screen.getAllByRole("button", { name: "Send" })).toHaveLength(1);
   expect(screen.getByLabelText("Request JSON")).toBeInTheDocument();
 });

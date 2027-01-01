@@ -100,7 +100,8 @@ class SpecComplianceTest extends ApiTestSupport {
 
     @Test
     void writesNeedAKeyAndInvalidBodiesReportTheField() throws Exception {
-        JsonNode missing = call("POST", "ecommerce/brands").body(Map.of("name", "x")).expect(401);
+        // E-commerce and Movie writes use the shared sandbox without a key; roles and users still need one
+        JsonNode missing = call("POST", "roles").body(Map.of("name", "x", "code", "X")).expect(401);
         assertThat(missing.path("errorCode").asText()).isEqualTo("API_KEY_REQUIRED");
         var key = newKey();
         JsonNode bad = call("POST", "ecommerce/brands").key(key.getSecret()).body(Map.of("bogus", "x")).expect(400);

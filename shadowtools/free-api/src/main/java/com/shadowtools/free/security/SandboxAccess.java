@@ -36,7 +36,10 @@ public class SandboxAccess {
             String resource) {
         require(policy.isEnabled(module), 503, "MODULE_DISABLED");
         boolean publicRead = request.getMethod().equals("GET") && GUEST_READABLE.contains(resource);
-        long box = keys.authenticate(request.getHeader(HeaderNames.API_KEY), publicRead);
+        String key = request.getHeader(HeaderNames.API_KEY);
+        // The practice APIs work without a key; sign-up, users and files stay behind a personal one
+        boolean shared = key == null && (module.equals("ecommerce") || module.equals("movie"));
+        long box = shared ? keys.sharedSandbox() : keys.authenticate(key, publicRead);
         request.setAttribute(RequestStatsFilter.BOX_ATTRIBUTE, box);
         String header = request.getHeader("Authorization");
         if (header != null && !module.equals("auth")) {

@@ -17,6 +17,13 @@ const groupOf = (op: Operation) => {
   return parts[productOf(op.path) ? 4 : 3];
 };
 
+/** The calls most people want first, pinned above the resource groups. */
+const POPULAR: Record<Product, string[]> = {
+  ecommerce: ["products", "products/{id}", "categories", "brands", "orders"].map((x) => `get ecommerce/${x}`).concat("post ecommerce/products", "post ecommerce/checkout"),
+  movie: ["movies", "movies/{id}", "genres", "actors", "directors"].map((x) => `get movie/${x}`).concat("post movie/movies", "post movie/reviews"),
+};
+const callOf = (op: Operation) => `${op.method.toLowerCase()} ${op.path.slice("/api/v1/".length)}`;
+
 interface Props {
   product: Product;
   /** The endpoint shown on the right. */
@@ -43,7 +50,14 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
     .filter((o) => (productOf(o.path) ?? product) === product)
     .filter((o) => `${o.method} ${o.path}`.toLowerCase().includes(query))
     .sort((a, b) => Number(!productOf(a.path)) - Number(!productOf(b.path)));
-  const groups = Object.entries(Object.groupBy(visible, groupOf));
+  const popular = POPULAR[product].flatMap((call) => visible.filter((o) => callOf(o) === call));
+  const groups: [string, Operation[]][] = [
+    // a search already narrows the list, so nothing is repeated at the top then
+    ...(!query && popular.length ? [[t("freeApi.sidebar.popular"), popular] as [string, Operation[]]] : []),
+    ...Object.entries(Object.groupBy(visible, groupOf)).map(([name, ops = []]) => [name, ops] as [string, Operation[]]),
+  ];
+  // one group starts open: the pinned one when it holds the selected call
+  const openGroup = groups.find(([, ops]) => ops.includes(selected))?.[0];
 
   return (
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
@@ -58,8 +72,8 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
         />
         <div className="min-h-0 flex-1 overflow-auto">
           {groups.length === 0 && <p className="py-6 text-center text-sm text-muted-foreground">{freeApiLabel(t, "noEndpoints")}</p>}
-          {groups.map(([name, ops = []]) => (
-            <details key={name} className="group" open={!!query || ops.includes(selected)}>
+          {groups.map(([name, ops]) => (
+            <details key={name} className="group" open={!!query || name === openGroup}>
               <summary className="flex min-h-[var(--control-md)] cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-sm font-medium capitalize hover:bg-muted/50 coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate">{name.replaceAll("-", " ")}</span>

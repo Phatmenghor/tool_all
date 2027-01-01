@@ -2091,7 +2091,7 @@
     "playground": {
       "copyUrl": "ចម្លង URL",
       "personal": "ទិន្នន័យផ្ទាល់ខ្លួន",
-      "guest": "ភ្ញៀវ",
+      "guest": "សោរួមលំនាំដើម",
       "codeSamples": "កូដគំរូ",
       "apiKeyLabel": "សោ API",
       "apiKeyPlaceholder": "X-API-Key",
@@ -2130,6 +2130,7 @@
       "s429": "លើសកម្រិតកំណត់"
     },
     "sidebar": {
+      "popular": "ពេញនិយម",
       "search": "ស្វែងរក API"
     },
     "dashboard": {

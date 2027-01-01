@@ -50,4 +50,6 @@ public interface ApiKeyRepository extends JpaRepository<ApiKey, Long>, JpaSpecif
 
     @Query("select k.nextId from ApiKey k where k.id = :id")
     long nextId(@Param("id") long id);
+
+    Optional<ApiKey> findFirstByOwnerId(String ownerId);
 }

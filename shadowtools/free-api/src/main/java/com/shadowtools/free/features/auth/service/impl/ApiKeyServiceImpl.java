@@ -41,6 +41,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class ApiKeyServiceImpl implements ApiKeyService {
 
+    private static final String SHARED_OWNER = "shared-default";
+
     private final ApiKeyRepository keys;
     private final ApiKeyMapper mapper;
     private final SandboxDataRepository data;
@@ -190,6 +192,19 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         keys.recordHit(found.getId(), clock.millis());
 
         return found.getId();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public long sharedSandbox() {
+        return keys.findFirstByOwnerId(SHARED_OWNER).orElseThrow().getId();
+    }
+
+    /** Anyone can write to the shared sandbox, so it goes back to the samples every night. */
+    @Scheduled(cron = "0 0 0 * * *", zone = "UTC")
+    @Transactional
+    public void resetShared() {
+        wiper.wipe(sharedSandbox());
     }
 
     @Override
