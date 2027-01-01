@@ -1,13 +1,16 @@
 /* ExamplesPanel: the Examples tab, every basic and advanced example of the tool's documentation in one list. */
 "use client";
 
+import { useToolDoc } from "./use-tool-doc";
+
 import { EmptyState } from "@/components/site/empty-state";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { DocExamples } from "./tool-documentation";
 import type { DocText, ToolDoc } from "./types";
 
 /** All examples of a doc; an empty state when the tool has none. */
-export function ExamplesPanel({ doc }: { doc: ToolDoc }) {
+export function ExamplesPanel({ doc: initial }: { doc: ToolDoc }) {
+  const doc = useToolDoc(initial);
   const { t, locale } = useOptionalI18n();
   const pick = (x: DocText) => (locale === "kh" && x.kh.trim() ? x.kh : x.en);
   const { basic, advanced } = doc.examples;

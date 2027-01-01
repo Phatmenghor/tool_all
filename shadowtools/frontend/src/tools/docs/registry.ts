@@ -1,4 +1,6 @@
-/* Registry: tool slug -> hand-written ToolDoc. Doc modules export arrays that are listed in DOC_SOURCES below (append one line per module). */
+// Synchronous entry point for coverage checks and tests. Workspace panels use family-loader.
+import { clearDocs, registerDocs } from "./doc-cache";
+export { getRegisteredDoc, registerDocs, registeredDocSlugs } from "./doc-cache";
 import type { ToolDoc } from "./types";
 import { NGINX_DOCS } from "./nginx";
 import { XML_DOCS } from "./xml";
@@ -35,33 +37,9 @@ export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [
   GIT_DOCS,
 ];
 
-let index: Map<string, ToolDoc> | null = null;
-
-function load(): Map<string, ToolDoc> {
-  if (!index) {
-    index = new Map();
-    for (const source of DOC_SOURCES) for (const doc of source) index.set(doc.slug, doc);
-  }
-  return index;
-}
-
-/** The hand-written doc of a tool, if any. */
-export function getRegisteredDoc(slug: string): ToolDoc | undefined {
-  return load().get(slug);
-}
-
-/** Slugs that have a hand-written doc. */
-export function registeredDocSlugs(): string[] {
-  return [...load().keys()];
-}
-
-/** Registers docs at runtime (tests and lazily loaded modules). */
-export function registerDocs(docs: readonly ToolDoc[]): void {
-  const map = load();
-  for (const doc of docs) map.set(doc.slug, doc);
-}
-
-/** Forgets runtime registrations (tests). */
 export function resetDocRegistry(): void {
-  index = null;
+  clearDocs();
+  for (const docs of DOC_SOURCES) registerDocs(docs);
 }
+
+resetDocRegistry();

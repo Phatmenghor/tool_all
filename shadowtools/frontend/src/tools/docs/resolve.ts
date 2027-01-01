@@ -2,7 +2,7 @@
 import type { ToolContentPayload } from "@/features/categories/components/tool-details-section";
 import type { ToolDetail } from "@/features/categories";
 import { buildFallbackDoc } from "./fallback";
-import { getRegisteredDoc } from "./registry";
+import { getRegisteredDoc } from "./doc-cache";
 import type { DocSource, ToolDoc } from "./types";
 
 /** The doc of a tool and where it came from. */

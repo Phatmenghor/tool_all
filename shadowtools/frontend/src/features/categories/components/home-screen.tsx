@@ -1,12 +1,14 @@
 /* Home screen: hero, browse by category, popular tools and all tools (server component). */
+import { Suspense } from "react";
 import { Globe, ShieldCheck, Zap } from "lucide-react";
-import { AdSlot, AppIcon, FadeIn, PageSection, SearchBox } from "@/components/custom";
+import { AdSlot, AppIcon, AppSkeleton, CategoryGridSkeleton, ToolGridSkeleton, FadeIn, PageSection, SearchBox } from "@/components/custom";
 import { HeroArt } from "@/components/site/hero-art";
 import { JsonLd } from "@/components/site/json-ld";
 import { PopularTools } from "@/features/tool-usage/components/popular-tools";
 import { getT } from "@/i18n/server";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { CategoryGrid } from "@/components/site/category-grid";
+import type { CategoryNode } from "@/features/categories";
 import { categoryServerService } from "@/features/categories/categories.service";
 import { ToolsExplorer } from "@/features/categories/components/tools-explorer";
 import { BATCH_SIZE } from "@/lib/list-batch";
@@ -14,9 +16,7 @@ import { BATCH_SIZE } from "@/lib/list-batch";
 /** The public home page content. */
 export async function HomeScreen() {
   const { t, locale } = await getT();
-  const { tree, popular, firstPage, settings } = await categoryServerService.getHomePageData(BATCH_SIZE);
-  const adsEnabled = settings["ads.enabled"] === "true";
-  const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
+  const firstPage = categoryServerService.getToolsPage(BATCH_SIZE).catch(() => undefined);
 
   return (
     <div className="dn-stack space-y-10 lg:space-y-14">
@@ -59,32 +59,75 @@ export async function HomeScreen() {
         </div>
       </section>
 
-      {/* Every category with its subcategories; totals count top-level categories only */}
-      {tree.length > 0 && (
-        <FadeIn delay={0.05}>
-          <PageSection
-            title={t("home.browseCategories")}
-            description={t("home.categorySummary", {
-              categories: numbers.format(tree.length),
-              // distinct tools: some are listed in two categories, so adding the category counts would count them twice
-              tools: numbers.format(firstPage?.totalElements ?? tree.reduce((n, c) => n + c.implementedTools, 0)),
-            })}
-          >
-            <CategoryGrid categories={tree} emptyTitle={t("category.noCategories")} />
-          </PageSection>
-        </FadeIn>
-      )}
-
-      {/* Popular Tools: ranked by real usage, topped up from the catalog's popular list, mixed across families */}
-      <FadeIn delay={0.05}>
-        <PopularTools fallback={popular} limit={12} varied />
-      </FadeIn>
-
-      {/* Future Inline Ad Placement */}
-      <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.inline"] || settings["ads.slot.header"]} placement="inline" />
-
-      {/* All tools: the /tools explorer (search, category filter, infinite scroll), first batch rendered by the server */}
-      <ToolsExplorer embedded initialData={firstPage} />
+      <Suspense fallback={<HomeSectionSkeleton categories />}>
+        <HomeCategories firstPage={firstPage} locale={locale} t={t} />
+      </Suspense>
+      <Suspense fallback={<HomeSectionSkeleton />}>
+        <HomePopular />
+      </Suspense>
+      <Suspense fallback={null}>
+        <HomeAd />
+      </Suspense>
+      <Suspense fallback={<HomeSectionSkeleton />}>
+        <HomeExplorer firstPage={firstPage} />
+      </Suspense>
     </div>
   );
+}
+
+export function HomeSectionSkeleton({ categories = false }: { categories?: boolean }) {
+  return (
+    <section className="space-y-4" aria-busy="true">
+      <AppSkeleton className="h-7 w-48 rounded-lg" />
+      {categories ? <CategoryGridSkeleton count={6} /> : <ToolGridSkeleton count={12} />}
+    </section>
+  );
+}
+
+type CatalogProps = {
+  firstPage: Promise<Awaited<ReturnType<typeof categoryServerService.getToolsPage>> | undefined>;
+};
+
+async function HomeCategories({ firstPage, locale, t }: CatalogProps & Awaited<ReturnType<typeof getT>>) {
+  const [tree, page] = await Promise.all([categoryServerService.getTree().catch((): CategoryNode[] => []), firstPage]);
+  if (!tree.length) return null;
+  const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
+  return (
+    <FadeIn delay={0.05}>
+      <PageSection
+        title={t("home.browseCategories")}
+        description={t("home.categorySummary", {
+          categories: numbers.format(tree.length),
+          // distinct tools: some are listed in two categories, so adding the category counts would count them twice
+          tools: numbers.format(page?.totalElements ?? tree.reduce((n, c) => n + c.implementedTools, 0)),
+        })}
+      >
+        <CategoryGrid categories={tree} emptyTitle={t("category.noCategories")} />
+      </PageSection>
+    </FadeIn>
+  );
+}
+
+async function HomePopular() {
+  const popular = await categoryServerService.getPopularTools(40).catch(() => []);
+  return (
+    <FadeIn delay={0.05}>
+      <PopularTools fallback={popular} limit={12} varied />
+    </FadeIn>
+  );
+}
+
+async function HomeAd() {
+  const settings = await categoryServerService.getPublicSettings();
+  return (
+    <AdSlot
+      enabled={settings["ads.enabled"] === "true"}
+      slotId={settings["ads.slot.inline"] || settings["ads.slot.header"]}
+      placement="inline"
+    />
+  );
+}
+
+async function HomeExplorer({ firstPage }: CatalogProps) {
+  return <ToolsExplorer embedded initialData={await firstPage} />;
 }

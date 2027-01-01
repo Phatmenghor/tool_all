@@ -1,6 +1,8 @@
 /* ToolDocumentation: the Documentation tab of a tool page. Sections with anchors, copy buttons, EN/KH, syntax-highlighted blocks. */
 "use client";
 
+import { useToolDoc } from "./use-tool-doc";
+
 import { useEffect, useMemo } from "react";
 import { Link as LinkIcon } from "lucide-react";
 import { AppAlert } from "@/components/custom/app-alert";
@@ -65,7 +67,9 @@ function Bullets({ items, pick }: { items: readonly DocText[]; pick: Pick }) {
 }
 
 /** The full documentation view of one tool. */
-export function ToolDocumentation({ doc, source = "registry" }: ToolDocumentationProps) {
+export function ToolDocumentation({ doc: initial, source: origin = "registry" }: ToolDocumentationProps) {
+  const doc = useToolDoc(initial);
+  const source = doc === initial ? origin : "registry";
   const { t, locale } = useOptionalI18n();
   const lang: DocLocale = locale === "kh" ? "kh" : "en";
   const pick: Pick = (x) => (x[lang] && x[lang].trim() ? x[lang] : x.en);

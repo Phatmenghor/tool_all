@@ -1,4 +1,5 @@
 /* Shared tool detail page with workspace, how-to steps, FAQ, and related tools. */
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { FreeApiScreen as FreeApi } from "@/features/free-api";
@@ -95,13 +96,6 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
     ...trail,
     { name: tool.name, href: path },
   ];
-  // Tools of the same subcategory fill the "related" row when the tool has no curated related list.
-  const siblings =
-    d.related.length === 0 && tool.subcategorySlug
-      ? (await sameSubcategory(tool.subcategorySlug)).filter((r) => r.slug !== tool.slug).slice(0, 8)
-      : [];
-  const related = d.related.length > 0 ? d.related : siblings;
-
   return (
     <div className="space-y-3 sm:space-y-4">
       <ScrollToTop />
@@ -138,18 +132,29 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
         <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
       </div>
 
-      {related.length > 0 && (
-        <section aria-labelledby="related" className="space-y-4 pt-6 lg:pt-8 min-[1920px]:space-y-5 min-[1920px]:pt-12">
-          <h2 id="related" className="title-section">
-            {t("tool.related")}
-          </h2>
-          <div className="ui-card-grid">
-            {related.map((r) => (
-              <ToolCard key={r.id} tool={r} />
-            ))}
-          </div>
-        </section>
-      )}
+      <Suspense key={tool.slug} fallback={null}>
+        <RelatedTools detail={d} title={t("tool.related")} />
+      </Suspense>
     </div>
+  );
+}
+
+async function RelatedTools({ detail: { tool, related }, title }: { detail: ToolDetail; title: string }) {
+  const tools =
+    related.length || !tool.subcategorySlug
+      ? related
+      : (await sameSubcategory(tool.subcategorySlug)).filter((r) => r.slug !== tool.slug).slice(0, 8);
+  if (!tools.length) return null;
+  return (
+    <section aria-labelledby="related" className="space-y-4 pt-6 lg:pt-8 min-[1920px]:space-y-5 min-[1920px]:pt-12">
+      <h2 id="related" className="title-section">
+        {title}
+      </h2>
+      <div className="ui-card-grid">
+        {tools.map((r) => (
+          <ToolCard key={r.id} tool={r} />
+        ))}
+      </div>
+    </section>
   );
 }
