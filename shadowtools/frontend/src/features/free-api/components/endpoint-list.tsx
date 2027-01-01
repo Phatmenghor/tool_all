@@ -158,7 +158,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           ))}
         </div>
       </AppCard>
-      <div ref={preview} className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)]">
+      <div ref={preview} className="min-w-0 space-y-4 scroll-mt-[calc(var(--header-height)+0.75rem)]">
         <PlaygroundPanel key={selected.id} op={selected} docs={false} hideKey apiKey={apiKey} onApiKey={onApiKey} />
         {children}
       </div>

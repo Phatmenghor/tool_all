@@ -102,6 +102,15 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
     ...(op.query.length ? ["query" as const] : []),
     ...(hasBody ? ["body" as const] : []),
   ];
+  const fullUrl = () => new URL(url, window.location.origin).href;
+  const prettyBody = () => {
+    try {
+      return formatJson(JSON.parse(body));
+    } catch {
+      return body; // shown as typed until it is valid JSON
+    }
+  };
+
   /** The request exactly as the fields stand; the signed-in account's own token is never copied. */
   function curlCommand() {
     const headers: [string, string][] = [];
@@ -109,17 +118,11 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
     if (!accountOnly && token) headers.push(["Authorization", `Bearer ${token}`]);
     if (sendsJson) headers.push(["Content-Type", "application/json"]);
     const field = path.endsWith("multiple") ? "files" : "file";
-    let pretty = body;
-    try {
-      pretty = formatJson(JSON.parse(body));
-    } catch {
-      /* shown as typed until it is valid JSON */
-    }
     return buildCurl({
       method: op.method,
-      url: new URL(url, window.location.origin).href,
+      url: fullUrl(),
       headers,
-      body: sendsJson ? pretty : undefined,
+      body: sendsJson ? prettyBody() : undefined,
       files: op.upload ? Array.from(files ?? [], (file) => `${field}=@${file.name}`) : [],
     });
   }
@@ -384,12 +387,17 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
               </>
             ) : (
               <>
-                <pre className="whitespace-pre-wrap break-all rounded-xl border border-border bg-muted/30 p-3 font-mono text-xs">
-                  {curlCommand()}
-                </pre>
-                <AppButton variant="outline" size="sm" leftIcon={<Copy />} onClick={copyCurl}>
-                  {t("freeApi.playground.copyCode")}
-                </AppButton>
+                {[
+                  { label: t("freeApi.playground.copyUrl"), text: fullUrl() },
+                  ...(sendsJson ? [{ label: t("freeApi.playground.copyBody"), text: prettyBody() }] : []),
+                ].map((block) => (
+                  <div key={block.label} className="space-y-2">
+                    <pre className="whitespace-pre-wrap break-all rounded-xl border border-border bg-muted/30 p-3 font-mono text-xs">{block.text}</pre>
+                    <AppButton variant="outline" size="sm" leftIcon={<Copy />} onClick={() => void copyText(block.text, { announce: true })}>
+                      {block.label}
+                    </AppButton>
+                  </div>
+                ))}
               </>
             )}
           </AppTabPanels>

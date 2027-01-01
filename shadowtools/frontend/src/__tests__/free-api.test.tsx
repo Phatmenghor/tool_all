@@ -143,8 +143,8 @@ it("shows the request as it would be sent on the Code tab", async () => {
   show(<FreeApi tab="playground" />);
   fireEvent.change(await screen.findByLabelText("Request JSON"), { target: { value: '{"name":"Desk"}' } });
   fireEvent.click(screen.getByRole("tab", { name: "Code" }));
-  const code = screen.getByRole("tabpanel").querySelector("pre")!;
-  expect(code.textContent).toContain("curl -X POST 'http");
-  expect(code.textContent).toContain(`--data-raw '{\n  "name": "Desk"\n}'`);
-  expect(code.textContent).not.toContain("X-API-Key");
+  const [url, json] = Array.from(screen.getByRole("tabpanel").querySelectorAll("pre"), (pre) => pre.textContent);
+  expect(url).toMatch(/^http.*\/api\/v1\/ecommerce\/products/);
+  expect(json).toBe('{\n  "name": "Desk"\n}');
+  expect(screen.getByRole("tabpanel").textContent).not.toContain("curl");
 });

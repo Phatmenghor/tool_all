@@ -2121,7 +2121,6 @@
       "request": "Request",
       "response": "Response",
       "code": "Code",
-      "copyCode": "Copy code",
       "noInputs": "This request needs no input.",
       "partsLabel": "Request parts",
       "copyCurl": "Copy cURL",
