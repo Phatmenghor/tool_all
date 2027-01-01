@@ -161,3 +161,19 @@ it("keeps full screen off until there is a response", async () => {
   show(<FreeApi tab="playground" />);
   expect(await screen.findByRole("button", { name: "Full screen" })).toBeDisabled();
 });
+
+it("shows no body editor, and sends none, for a call that takes no body", async () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  const answer = new Blob([JSON.stringify({ success: true, data: null })], { type: "application/json" });
+  const sender = vi.spyOn(freeApiClient, "request").mockResolvedValue({ status: 200, data: answer, headers: {} });
+  window.history.replaceState(null, "", "/free-api/playground?op=post_api_v1_sandbox_reset_movie");
+  show(<FreeApi tab="playground" />);
+  expect(await screen.findByText("No body needed")).toBeInTheDocument();
+  expect(screen.queryByLabelText("Request JSON")).toBeNull();
+  expect(screen.getByText("Press Send to see the answer here.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  expect(await screen.findByText("No data returned")).toBeInTheDocument();
+  const call = sender.mock.calls[0][0] as { data?: unknown; headers: Record<string, string> };
+  expect(call.data).toBeUndefined();
+  expect(call.headers["Content-Type"]).toBeUndefined();
+});

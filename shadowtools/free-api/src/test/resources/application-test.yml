@@ -11,6 +11,7 @@ springdoc:
 app:
   web:
     bridge: "${TEST_FREE_BRIDGE:test-bridge-token-0123456789-abcdefghij}"
+    public-url: https://api.example.com/
   media:
     middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
     project: "${TEST_MEDIA_PROJECT:shadowtools}"

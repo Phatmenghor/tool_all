@@ -108,8 +108,8 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
 
   return (
     // wide screens: the list stays in view with its own scroll; the right column scrolls with the page
-    <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      <AppCard className="flex max-h-[45dvh] min-h-0 min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-3 lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 sm:gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <AppCard className="flex max-h-[34dvh] min-h-0 min-w-0 flex-col gap-2 overflow-hidden rounded-2xl p-2 sm:max-h-[45dvh] sm:p-3 lg:sticky lg:top-[calc(var(--header-height)+0.75rem)] lg:max-h-[calc(100dvh-var(--header-height)-1.5rem)]">
         <AppSearchInput
           aria-label={t("freeApi.sidebar.search")}
           placeholder={t("freeApi.sidebar.search")}
@@ -158,7 +158,7 @@ export default function EndpointList({ product, openId, onOpen, apiKey, onApiKey
           ))}
         </div>
       </AppCard>
-      <div ref={preview} className="min-w-0 space-y-4 scroll-mt-[calc(var(--header-height)+0.75rem)]">
+      <div ref={preview} className="min-w-0 scroll-mt-[calc(var(--header-height)+0.75rem)] space-y-4">
         <PlaygroundPanel key={selected.id} op={selected} docs={false} hideKey apiKey={apiKey} onApiKey={onApiKey} />
         {children}
       </div>

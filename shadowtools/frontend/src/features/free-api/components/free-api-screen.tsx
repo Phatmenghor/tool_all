@@ -1,7 +1,18 @@
 "use client";
 
 /* Free API page shell: the E-commerce or Movie endpoint list with one API key, plus the key and usage screens. */
-import { AlertTriangle, ChevronRight, History, KeyRound } from "lucide-react";
+import {
+  AlertTriangle,
+  ChevronRight,
+  History,
+  KeyRound,
+  LayoutDashboard,
+  Plus,
+  Trash2,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { AppAlert, AppBadge, AppButton, AppCard, AppInput, AppLink } from "@/components/custom";
@@ -81,29 +92,41 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
 
   if (tab === "admin") return <AdminPanel />;
   const account = tab === "my-keys" || tab === "dashboard";
-  const link = (path: string, label: string, active: boolean) => (
+  /** Under sm a link with an icon shows only that icon; the label stays as its name. */
+  const link = (path: string, label: string, active: boolean, Icon?: LucideIcon) => (
     <AppLink
       key={path}
       variant="nav"
       href={path}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "shrink-0 border border-border bg-card",
+        "shrink-0 border border-border bg-card px-3 sm:px-3.5",
+        Icon && "size-[var(--control-md)] justify-center px-0 sm:size-auto",
         active && "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
       )}
+      title={Icon ? label : undefined}
     >
-      {label}
+      {Icon ? (
+        <>
+          <Icon className="size-4 shrink-0" aria-hidden="true" />
+          <span className="sr-only sm:not-sr-only">{label}</span>
+        </>
+      ) : (
+        label
+      )}
     </AppLink>
   );
+  const owner = apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest");
+  const OwnerIcon = apiKey ? UserRound : Users;
 
   return (
     <section className="min-w-0 space-y-4 py-4 sm:py-5" onClickCapture={embedded ? keepInPlace : undefined}>
       <nav className="flex min-w-0 flex-wrap items-center gap-2" aria-label={t("freeApi.nav.label")}>
         {link("/free-api", t("freeApi.admin.keys.ecommerce"), !account && product === "ecommerce")}
         {link("/free-movie-api", t("freeApi.admin.keys.movie"), !account && product === "movie")}
-        <span className="flex gap-2 sm:ml-auto">
-          {link("/free-api/my-keys", t("freeApi.nav.myKeys"), tab === "my-keys")}
-          {link("/free-api/dashboard", t("freeApi.nav.dashboard"), tab === "dashboard")}
+        <span className="ml-auto flex gap-2">
+          {link("/free-api/my-keys", t("freeApi.nav.myKeys"), tab === "my-keys", KeyRound)}
+          {link("/free-api/dashboard", t("freeApi.nav.dashboard"), tab === "dashboard", LayoutDashboard)}
         </span>
       </nav>
       {live === false && (
@@ -114,25 +137,29 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
       )}
       {!account && (
         <>
-          <AppCard className="flex min-w-0 flex-wrap items-center gap-3 rounded-2xl px-4 py-3">
+          <AppCard className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl p-2 sm:gap-3 sm:px-4 sm:py-3">
             <AppLink
               variant="nav"
               href="/free-api/my-keys"
-              className="shrink-0 gap-2 border border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
+              title={t("freeApi.keys.create")}
+              className="size-[var(--control-md)] shrink-0 justify-center gap-2 border border-primary bg-primary px-0 text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground sm:size-auto sm:px-3.5"
             >
-              <KeyRound className="size-4" aria-hidden="true" />
-              {t("freeApi.keys.create")}
+              <Plus className="size-4 shrink-0" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">{t("freeApi.keys.create")}</span>
             </AppLink>
             <AppInput
               type="password"
               autoComplete="off"
-              className="min-w-0 flex-1 basis-56"
+              className="min-w-0 flex-1 basis-40 sm:basis-56"
               value={apiKey}
               placeholder={t("freeApi.playground.apiKeyPlaceholder")}
               aria-label={t("freeApi.playground.apiKeyLabel")}
               onChange={(e) => setApiKey(e.target.value)}
             />
-            <AppBadge soft>{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</AppBadge>
+            <AppBadge soft className="shrink-0 gap-1 p-2 sm:px-2.5 sm:py-0.5" title={owner}>
+              <OwnerIcon className="size-4 sm:hidden" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">{owner}</span>
+            </AppBadge>
           </AppCard>
           <EndpointList key={product} product={product} openId={openId} onOpen={setOpenId} apiKey={apiKey} onApiKey={setApiKey}>
             {history.length > 0 && (
@@ -152,8 +179,9 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
                         {h.method} {h.url} · {h.status} · {h.millis} ms
                       </p>
                     ))}
-                    <AppButton variant="outline" size="sm" onClick={() => dispatch(clearHistory())}>
-                      {t("freeApi.history.clear")}
+                    <AppButton variant="outline" size="sm" title={t("freeApi.history.clear")} onClick={() => dispatch(clearHistory())}>
+                      <Trash2 className="size-4 sm:hidden" aria-hidden="true" />
+                      <span className="sr-only sm:not-sr-only">{t("freeApi.history.clear")}</span>
                     </AppButton>
                   </div>
                 </details>
