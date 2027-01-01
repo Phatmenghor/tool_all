@@ -15,7 +15,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import type { CategorySummary } from "@/features/categories";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
-import { useAppDispatch, useAppSelector } from "@/redux/store";
+import { useAppSelector } from "@/redux/store";
 import {
   CATEGORIES_LIST_ENDPOINT,
   createCategory,
@@ -25,7 +25,7 @@ import {
   updateCategory,
 } from "../services/categories-admin.service";
 import type { CategoryDetail, CategoryPayload } from "../store/models/category-payload";
-import { fetchAdminCategoryTreeService } from "../store/thunks/admin-thunks";
+import { useAdminCategoryTree } from "../hooks/use-admin-category-tree";
 import { CategoryFormModal } from "./category-form-modal";
 
 /** The server leaves empty fields out: name them, so a cleared value does not survive the row merge. */
@@ -54,15 +54,12 @@ interface Props {
 
 export function CategoryList({ parent, allSubcategories = false }: Props) {
   const { t } = useOptionalI18n();
-  const dispatch = useAppDispatch();
   const tree = useAppSelector((s) => s.admin.tree);
   const parentId = parent?.id;
   const level = parent ? parent.level + 1 : allSubcategories ? 1 : 0;
 
   // the parent column, filter and form select need the category names
-  useEffect(() => {
-    if (allSubcategories) void dispatch(fetchAdminCategoryTreeService());
-  }, [allSubcategories, dispatch]);
+  useAdminCategoryTree(allSubcategories);
 
   const mapParams = useCallback(
     (p: Record<string, unknown>) => ({

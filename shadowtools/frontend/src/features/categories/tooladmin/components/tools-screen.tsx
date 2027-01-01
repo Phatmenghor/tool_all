@@ -1,7 +1,7 @@
 "use client";
 
 /** Page for the admin/tools route. */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { toolsTableColumns } from "@/components/tables";
 import { AppButton } from "@/components/custom";
@@ -18,7 +18,7 @@ import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { useAdminToolsState } from "@/features/categories/tooladmin/store/selectors/tooladmin-selectors";
 import { TOOL_DEFAULT_FILTERS, toolsActions, type ToolFilters } from "@/features/categories/tooladmin/store/slice/tooladmin-slices";
 import { deleteAdminToolService, fetchAdminToolsService } from "@/features/categories/tooladmin/store/thunks/tooladmin-thunks";
-import { fetchAdminCategoryTreeService } from "@/features/categories/admin/store/thunks/admin-thunks";
+import { useAdminCategoryTree } from "@/features/categories/admin/hooks/use-admin-category-tree";
 import { ToolSummary } from "@/features/categories";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
@@ -47,9 +47,7 @@ export function ToolsScreen() {
   const categories = useAppSelector((s) => s.admin.tree);
   const [deleting, setDeleting] = useState<ToolSummary | null>(null);
 
-  useEffect(() => {
-    dispatch(fetchAdminCategoryTreeService());
-  }, [dispatch]);
+  useAdminCategoryTree();
   const page = useCrudListPage<ToolSummary, typeof filters>({
     filters,
     defaults: TOOL_DEFAULT_FILTERS,

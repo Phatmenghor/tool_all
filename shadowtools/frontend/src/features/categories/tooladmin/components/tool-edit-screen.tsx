@@ -16,7 +16,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { useRouter } from "@/hooks/use-router";
 import { applyListChange } from "@/lib/list-patch";
-import { fetchAdminCategoryTreeService } from "@/features/categories/admin/store/thunks/admin-thunks";
+import { useAdminCategoryTree } from "@/features/categories/admin/hooks/use-admin-category-tree";
 import { updateAdminToolService } from "@/features/categories/tooladmin/store/thunks/tooladmin-thunks";
 import { moveToolPlacement } from "@/features/categories/admin/services/categories-admin.service";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
@@ -73,9 +73,7 @@ export function ToolEditScreen() {
     write(routeState);
   }, [routeState, write]);
 
-  useEffect(() => {
-    void dispatch(fetchAdminCategoryTreeService());
-  }, [dispatch]);
+  useAdminCategoryTree();
 
   // Drop stale edit modal ids from ?q= once preview content finishes loading
   useEffect(() => {

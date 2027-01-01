@@ -9,4 +9,7 @@ export type { AdminDashboard };
 
 export const fetchAdminDashboardService = createApiThunk<AdminDashboard, void>("admin/dashboard", fetchAdminDashboard);
 
-export const fetchAdminCategoryTreeService = createApiThunk<CategoryNode[], void>("admin/categories/tree", fetchAdminCategoryTree);
+/** The argument is the id of the signed-in user the tree is loaded for. Screens load it through useAdminCategoryTree. */
+export const fetchAdminCategoryTreeService = createApiThunk<CategoryNode[], string>("admin/categories/tree", () =>
+  fetchAdminCategoryTree(),
+);
