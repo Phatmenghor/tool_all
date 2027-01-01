@@ -59,7 +59,7 @@ const container = "[container-type:inline-size]";
 const inputGrid = "grid grid-cols-[minmax(0,1fr)] gap-2 [@container(min-width:24rem)]:grid-cols-2";
 const queryGrid = "grid grid-cols-[minmax(0,1fr)] gap-2 [@container(min-width:16rem)]:grid-cols-2";
 /** The filters most calls are narrowed by; the rest wait behind "More filters". */
-const MAIN_PARAMS = ["search", "page", "size"];
+const MAIN_PARAMS = ["search", "sort", "page", "size"];
 /** Small controls; touch pointers keep their larger target from the shared components. */
 const smallField = "h-[var(--control-sm)] rounded-[var(--r-control-sm)]";
 
@@ -109,11 +109,14 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
 
   /** API key management lives on the platform and needs the signed-in account, not an API key. */
   const accountOnly = op.path.startsWith("/api/v1/api-keys");
-  // a call without any of the main filters shows its first two instead
+  // always four when the call has them (two full rows): the main ones, then its next filters
   const main = MAIN_PARAMS.filter((k) => (op.query as string[]).includes(k));
-  const shownFirst: string[] = main.length ? main : op.query.slice(0, 2);
+  const shownFirst = [...main, ...(op.query as string[]).filter((k) => !main.includes(k))].slice(0, 4);
   // a filled filter stays visible, so nothing is sent from a field that is out of sight
-  const queryFields = (op.query as string[]).filter((k) => allParams || shownFirst.includes(k) || params[k]);
+  const queryFields = [
+    ...shownFirst,
+    ...(op.query as string[]).filter((k) => !shownFirst.includes(k) && (allParams || params[k])),
+  ];
   const path = op.path.replace("{id}", /^\d+$/.test(id) ? id : "0");
   const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
   const url = (accountOnly ? platformOrigin : freeApiOrigin) + path + (query ? `?${query}` : "");
@@ -465,14 +468,19 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                         ))}
                         {op.query.length > shownFirst.length && (
                           <AppButton
-                            variant="ghost"
+                            variant="outline"
                             size="sm"
-                            className="col-span-full justify-self-start"
+                            className="col-span-full w-full justify-center gap-2 border-dashed text-muted-foreground hover:text-foreground"
                             aria-expanded={allParams}
-                            leftIcon={<ChevronDown className={cn("transition-transform", allParams && "rotate-180")} />}
                             onClick={() => setAllParams((open) => !open)}
                           >
-                            {allParams ? t("freeApi.playground.fewerFilters") : `${t("freeApi.playground.moreFilters")} (${op.query.length - queryFields.length})`}
+                            <ChevronDown className={cn("size-4 transition-transform", allParams && "rotate-180")} aria-hidden="true" />
+                            {allParams ? t("freeApi.playground.fewerFilters") : t("freeApi.playground.moreFilters")}
+                            {!allParams && (
+                              <AppBadge soft className="tabular-nums">
+                                {op.query.length - queryFields.length}
+                              </AppBadge>
+                            )}
                           </AppButton>
                         )}
                       </div>
