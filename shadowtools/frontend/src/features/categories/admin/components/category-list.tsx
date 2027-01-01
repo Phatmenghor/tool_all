@@ -6,13 +6,13 @@ import { Plus } from "lucide-react";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { AppRemoteMultiSelect } from "@/components/custom";
-import { useDetailLocale } from "@/components/shared/common/detail-locale-switch";
+import { DetailLocaleSwitch } from "@/components/shared/common/detail-locale-switch";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { categoriesTableColumns } from "@/components/tables/categories-table";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { translator } from "@/i18n";
+import type { Locale } from "@/i18n";
 import type { CategorySummary } from "@/features/categories";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
@@ -78,16 +78,19 @@ export function CategoryList({ parent, allSubcategories = false }: Props) {
     mapParams,
   });
   const parentIds = splitIds(list.filters.parentIds ?? "");
-  const [detailLocale, localeSwitch] = useDetailLocale();
+  // the dialog's own EN / KH choice for the server texts; never the site language
+  const [detailLocale, setDetailLocale] = useState<Locale>("en");
   const [detail, setDetail] = useState<CategoryDetail | null>(null);
   const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
   useEffect(() => {
     setDetail(null);
+    setDetailLocale("en");
     if (!viewId) return;
     let live = true;
     fetchAdminCategory(viewId).then(
       (d) => live && setDetail(d),
-      () => undefined,
+      // without the texts, show the row as the list has it
+      () => live && setDetail({ id: viewId } as CategoryDetail),
     );
     return () => {
       live = false;
@@ -131,19 +134,6 @@ export function CategoryList({ parent, allSubcategories = false }: Props) {
     parentName: allSubcategories ? (c) => tree.find((x) => x.id === c.parentId)?.name ?? c.parentSlug ?? "---" : undefined,
     handlers: { edit: (c) => list.openAction("edit", c.id), remove: del.setDeleting },
   });
-
-  // the detail dialog's own words follow its language switch, not the site language
-  const dt = translator(detailLocale);
-  const titleKey = level === 0 ? "admin.categories.title" : "admin.categories.subcategories";
-  const detailView = {
-    locale: detailLocale,
-    title: dt("table.detailsOf", { title: dt(titleKey) }),
-    labels: Object.fromEntries(
-      categoriesTableColumns({ t: dt, level, handlers: { edit: () => undefined, remove: () => undefined } })
-        .filter((c) => c.key !== "actions")
-        .map((c) => [c.key, c.label]),
-    ),
-  };
 
   const creating = list.ui.action === "create";
   const save = async (id: string | null, payload: CategoryPayload) => {
@@ -206,8 +196,8 @@ export function CategoryList({ parent, allSubcategories = false }: Props) {
         onPageChange={list.setPage}
         detailHide={DETAIL_HIDE}
         detailItem={inLocale}
-        detailHeaderActions={() => localeSwitch}
-        detailView={detailView}
+        detailLoading={!!viewId && detail?.id !== viewId}
+        detailHeaderActions={() => <DetailLocaleSwitch value={detailLocale} onChange={setDetailLocale} />}
         viewKey={list.ui.action === "view" ? (list.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(c) => list.openAction("edit", c.id)}

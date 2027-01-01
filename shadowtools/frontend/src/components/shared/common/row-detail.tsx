@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { AppImage } from "@/components/custom/app-image";
+import { AppSkeleton } from "@/components/custom/app-skeleton";
 import { AuditSection, DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
 import type { AppModalSize } from "@/components/custom/app-modal";
 import { translator, DEFAULT_LOCALE } from "@/i18n";
@@ -162,6 +163,7 @@ export function RecordDetailModal({
   extra,
   fields,
   headerActions,
+  loading = false,
 }: {
   data: unknown;
   title: string;
@@ -173,6 +175,8 @@ export function RecordDetailModal({
   fields?: DetailFields;
   /** Controls shown in the dialog header (e.g. a language switch). */
   headerActions?: ReactNode;
+  /** Placeholders instead of the record while it is still arriving. */
+  loading?: boolean;
 }) {
   const { t } = useOptionalI18n();
   if (!data || typeof data !== "object") return null;
@@ -184,6 +188,16 @@ export function RecordDetailModal({
   const audit = [...auditKeys, ...("lastLoginAt" in record && !auditKeys.includes("lastLoginAt") ? ["lastLoginAt"] : [])];
   const last = fields?.last ?? [];
   const info = entries.filter(([k]) => !audit.includes(k)).sort(([a], [b]) => (last.includes(a) ? 1 : 0) - (last.includes(b) ? 1 : 0));
+  if (loading) {
+    return (
+      <DetailModal isOpen onClose={onClose} title={title} size={detailSizeFor(info)}>
+        <div className="space-y-3" aria-busy="true">
+          <AppSkeleton className="h-6 w-1/3" />
+          <AppSkeleton className="h-40 w-full rounded-2xl" />
+        </div>
+      </DetailModal>
+    );
+  }
   return (
     <DetailModal
       isOpen

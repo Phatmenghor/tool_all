@@ -1,13 +1,14 @@
 // src/app/(dashboard)/layout.tsx
 import DashboardLayout from "@/components/layout/dashboard-layout";
 import { StaffGuard } from "@/components/shared/common/staff-guard";
-import { getT } from "@/i18n/server";
+import { AdminEnglishScope } from "@/context/i18n-provider";
+import { translator } from "@/i18n";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-/** Dashboard metadata in the visitor's language. */
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getT();
+/** Dashboard metadata, English like the rest of the admin area. */
+export function generateMetadata(): Metadata {
+  const t = translator("en");
   const name = t("adminNav.dashboard");
   return {
     title: { template: `%s | ${name}`, default: name },
@@ -18,10 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function DashboardGroupLayout({ children }: { children: ReactNode }) {
   return (
-    <DashboardLayout>
-      <StaffGuard>
-        <div className="flex-1 space-y-4">{children}</div>
-      </StaffGuard>
-    </DashboardLayout>
+    <AdminEnglishScope>
+      <DashboardLayout>
+        <StaffGuard>
+          <div className="flex-1 space-y-4">{children}</div>
+        </StaffGuard>
+      </DashboardLayout>
+    </AdminEnglishScope>
   );
 }

@@ -101,6 +101,16 @@ export function useOptionalI18n(): {
     : { locale: DEFAULT_LOCALE, setLocale: () => undefined, t: FALLBACK_T };
 }
 
+/** The admin area's own words (labels, messages, dates) are always English; content from the API has its own switch. */
+export function AdminEnglishScope({ children }: { children: ReactNode }) {
+  const site = useContext(I18nContext)?.locale ?? DEFAULT_LOCALE;
+  useEffect(() => {
+    setErrorLocale("en");
+    return () => setErrorLocale(site);
+  }, [site]);
+  return <I18nPreviewScope locale="en">{children}</I18nPreviewScope>;
+}
+
 /** Renders children in a fixed language WITHOUT touching cookies, storage or the document (admin EN / KH preview). */
 export function I18nPreviewScope({ locale, children }: { locale: Locale; children: ReactNode }) {
   const parent = useContext(I18nContext);

@@ -10,8 +10,7 @@ import { cn } from "@/lib/utils";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { RecordDetailModal, RowDetail, type DetailFields } from "./row-detail";
-import { I18nPreviewScope, useOptionalI18n } from "@/context/i18n-provider";
-import type { Locale } from "@/i18n";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { scrollPageToTop } from "@/lib/scroll";
 
 /** Page sizes offered by the table footer. */
@@ -63,8 +62,8 @@ interface DataTableWithPaginationProps<T = unknown> {
   /** Replaces the record shown in the controlled detail dialog (e.g. its text in another language). */
   detailItem?: (item: T) => T;
   detailHeaderActions?: (item: T) => ReactNode;
-  /** Shows the controlled detail dialog in its own language, whatever the site language is. */
-  detailView?: { locale: Locale; title: string; labels: Record<string, string> };
+  /** The controlled detail dialog shows placeholders until its texts have arrived. */
+  detailLoading?: boolean;
   /** Custom rendering / labels / ordering for the controlled detail dialog's Information section. */
   detailFields?: DetailFields;
   loading?: boolean;
@@ -106,7 +105,7 @@ export function DataTableWithPagination<T = unknown>({
   detailExtra,
   detailHeaderActions,
   detailItem,
-  detailView,
+  detailLoading,
   detailFields,
   loading = false,
   emptyMessage,
@@ -517,21 +516,20 @@ export function DataTableWithPagination<T = unknown>({
         onViewKeyChange &&
         (() => {
           const i = tableData.findIndex((r, idx) => String(getRowKey(r, idx)) === viewKey);
-          if (i < 0) return null;
-          const modal = (
+          return i >= 0 ? (
             <RecordDetailModal
               data={detailItem ? detailItem(tableData[i]) : tableData[i]}
               hide={detailHide}
               auditKeys={detailAudit}
-              title={detailView?.title ?? (tableTitle ? t("table.detailsOf", { title: tableTitle }) : t("table.details"))}
+              title={tableTitle ? t("table.detailsOf", { title: tableTitle }) : t("table.details")}
               onClose={() => onViewKeyChange(null)}
               onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined}
               extra={detailExtra?.(tableData[i])}
               headerActions={detailHeaderActions?.(tableData[i])}
-              fields={{ ...detailFields, labels: { ...columnLabels, ...detailFields?.labels, ...detailView?.labels } }}
+              loading={detailLoading}
+              fields={{ ...detailFields, labels: { ...columnLabels, ...detailFields?.labels } }}
             />
-          );
-          return detailView ? <I18nPreviewScope locale={detailView.locale}>{modal}</I18nPreviewScope> : modal;
+          ) : null;
         })()}
     </div>
   );
