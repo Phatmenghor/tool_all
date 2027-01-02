@@ -15,7 +15,7 @@ import { useClientEngine } from "@/workspace/hooks/use-engine";
 import type { ToolExample } from "@/workspace/lib/examples";
 import { loadFamilySamples, type FamilyExample } from "@/workspace/lib/family-samples";
 import { inferShape } from "@/workspace/lib/infer";
-import { showJson, showResultJson } from "@/workspace/lib/auto-format";
+import { showJson } from "@/workspace/lib/auto-format";
 import { getToolScreen } from "@/workspace/registry";
 import { DocCodeBlock } from "./doc-code-block";
 import { ExampleOutput } from "./example-output";
@@ -60,7 +60,7 @@ function CaseCard({
   // Input and output stand the same height, both as tall as the longer of the two.
   const inputLines = inputs.length === 1 ? inputs[0].code.split("\n").length : undefined;
   const outputText = result && "output" in result ? (result.output.text ?? result.output.html) : undefined;
-  const pairLines = inputLines && outputText ? Math.max(inputLines, showResultJson(slug, outputText).split("\n").length) : undefined;
+  const pairLines = inputLines && outputText ? Math.max(inputLines, showJson(slug, outputText).split("\n").length) : undefined;
 
   useEffect(() => {
     if (!run) return;

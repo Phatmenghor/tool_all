@@ -8,7 +8,7 @@ import { AppButton } from "@/components/custom/app-button";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ClientToolOutput } from "@/tools/types";
-import { showResultJson } from "@/workspace/lib/auto-format";
+import { showJson } from "@/workspace/lib/auto-format";
 import type { CodeLanguage } from "@/workspace/lib/types";
 import { DocCodeBlock } from "./doc-code-block";
 
@@ -42,7 +42,7 @@ export function ExampleOutput({
   const { t } = useOptionalI18n();
   const image = useImageUrl(output.file);
   const label = t("toolDocs.outputLabel");
-  const raw = showResultJson(slug, output.text ?? output.html ?? (typeof output.file?.content === "string" ? output.file.content : ""));
+  const raw = showJson(slug, output.text ?? output.html ?? (typeof output.file?.content === "string" ? output.file.content : ""));
   const report = !output.text && output.json ? output.json : null;
   const style = reportStyleFor(slug);
 

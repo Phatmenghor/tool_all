@@ -12,7 +12,7 @@ import { AppSimpleTable } from "@/components/custom/app-table";
 import { EmptyState } from "@/components/site/empty-state";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { showJson, showResultJson } from "@/workspace/lib/auto-format";
+import { showJson } from "@/workspace/lib/auto-format";
 import { DocCodeBlock } from "./doc-code-block";
 import type { DocExample, DocLocale, DocSource, DocText, ToolDoc } from "./types";
 
@@ -65,7 +65,7 @@ export function DocExamples({
           <h3 className="text-sm font-semibold">{pick(e.title)}</h3>
           {e.description && <p className="text-sm text-muted-foreground">{pick(e.description)}</p>}
           <DocCodeBlock code={showJson(slug, e.code)} language={e.language} label={pick(e.title)} />
-          {e.output && <DocCodeBlock code={showResultJson(slug, e.output)} language="text" label={pick(e.title)} />}
+          {e.output && <DocCodeBlock code={showJson(slug, e.output)} language="text" label={pick(e.title)} />}
         </div>
       ))}
     </div>

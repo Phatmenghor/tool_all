@@ -39,6 +39,3 @@ export function formatJsonText(text: string): string {
 
 /** Text as a tool's example shows it. */
 export const showJson = (slug: string, text: string): string => (keepsLayout(slug) ? text : formatJsonText(text));
-
-/** The same for an example's result; a canonicalizer's one-line form is the answer itself. */
-export const showResultJson = (slug: string, text: string): string => (/canonical/.test(slug) ? text : showJson(slug, text));
