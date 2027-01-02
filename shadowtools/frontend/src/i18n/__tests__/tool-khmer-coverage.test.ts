@@ -1,5 +1,5 @@
 /* Khmer mode must show no English label text for any of the client tools.
- * `fixtures/tool-details.json` is a snapshot of the live tool-detail + guide content API (all 291 client tools): labels, help, choices,
+ * `fixtures/tool-details.json` is a snapshot of the live tool-detail + guide content API (all 338 client tools): labels, help, choices,
  * file boxes, example labels, and the Khmer guide sections and FAQs. */
 import { describe, expect, it } from "vitest";
 import type { ToolDetail } from "@/features/categories";
@@ -73,8 +73,8 @@ function shownTexts(detail: ToolDetail): string[] {
 }
 
 describe("Khmer mode shows no English tool text", () => {
-  it("covers all 291 client tools", () => {
-    expect(tools).toHaveLength(291);
+  it("covers all 338 client tools", () => {
+    expect(tools).toHaveLength(338);
   });
 
   it("has Khmer labels, help, choices and file boxes for every tool", () => {

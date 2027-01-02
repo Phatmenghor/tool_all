@@ -15,6 +15,9 @@ import org.flywaydb.core.Flyway;
 
 /** Fixture expectations from manifests whose family seed migration ran in the test database. */
 public final class SeededToolFamilies {
+
+    /** JSON tools added after the families below; every count of seeded tools includes them. */
+    public static final int JSON_EXPANSION_TOOLS = 47;
     public record Family(String parent, Set<String> created, Set<String> linked, Set<String> moved) {}
 
     private SeededToolFamilies() {}

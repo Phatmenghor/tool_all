@@ -10316,5 +10316,3080 @@
       ],
       "output": "text"
     }
+  },
+  {
+    "code": "json_145",
+    "slug": "json-to-c",
+    "categoryCode": "cat_json",
+    "name": "JSON to C",
+    "khName": "បម្លែង JSON ទៅជា C",
+    "shortDescription": "Generate C struct declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា C ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-c",
+    "status": "READY",
+    "sortOrder": 145,
+    "group": "lang",
+    "keywords": "JSON,C,struct,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to C - Free Online | ShadowTools",
+    "seoDescription": "Generate C struct declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_146",
+    "slug": "json-to-zig",
+    "categoryCode": "cat_json",
+    "name": "JSON to Zig",
+    "khName": "បម្លែង JSON ទៅជា Zig",
+    "shortDescription": "Generate Zig struct declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Zig ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-zig",
+    "status": "READY",
+    "sortOrder": 146,
+    "group": "lang",
+    "keywords": "JSON,Zig,struct,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to Zig - Free Online | ShadowTools",
+    "seoDescription": "Generate Zig struct declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_147",
+    "slug": "json-to-fsharp",
+    "categoryCode": "cat_json",
+    "name": "JSON to F#",
+    "khName": "បម្លែង JSON ទៅជា F#",
+    "shortDescription": "Generate F# record declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា F# ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-fsharp",
+    "status": "READY",
+    "sortOrder": 147,
+    "group": "lang",
+    "keywords": "JSON,F#,record,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to F# - Free Online | ShadowTools",
+    "seoDescription": "Generate F# record declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_148",
+    "slug": "json-to-ocaml",
+    "categoryCode": "cat_json",
+    "name": "JSON to OCaml",
+    "khName": "បម្លែង JSON ទៅជា OCaml",
+    "shortDescription": "Generate OCaml record declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា OCaml ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-ocaml",
+    "status": "READY",
+    "sortOrder": 148,
+    "group": "lang",
+    "keywords": "JSON,OCaml,record,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to OCaml - Free Online | ShadowTools",
+    "seoDescription": "Generate OCaml record declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_149",
+    "slug": "json-to-julia",
+    "categoryCode": "cat_json",
+    "name": "JSON to Julia",
+    "khName": "បម្លែង JSON ទៅជា Julia",
+    "shortDescription": "Generate Julia struct declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Julia ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-julia",
+    "status": "READY",
+    "sortOrder": 149,
+    "group": "lang",
+    "keywords": "JSON,Julia,struct,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to Julia - Free Online | ShadowTools",
+    "seoDescription": "Generate Julia struct declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_150",
+    "slug": "json-to-nim",
+    "categoryCode": "cat_json",
+    "name": "JSON to Nim",
+    "khName": "បម្លែង JSON ទៅជា Nim",
+    "shortDescription": "Generate Nim object declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Nim ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-nim",
+    "status": "READY",
+    "sortOrder": 150,
+    "group": "lang",
+    "keywords": "JSON,Nim,object,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to Nim - Free Online | ShadowTools",
+    "seoDescription": "Generate Nim object declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_151",
+    "slug": "json-to-crystal",
+    "categoryCode": "cat_json",
+    "name": "JSON to Crystal",
+    "khName": "បម្លែង JSON ទៅជា Crystal",
+    "shortDescription": "Generate Crystal struct declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Crystal ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-crystal",
+    "status": "READY",
+    "sortOrder": 151,
+    "group": "lang",
+    "keywords": "JSON,Crystal,record,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to Crystal - Free Online | ShadowTools",
+    "seoDescription": "Generate Crystal struct declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_152",
+    "slug": "json-to-d",
+    "categoryCode": "cat_json",
+    "name": "JSON to D",
+    "khName": "បម្លែង JSON ទៅជា D",
+    "shortDescription": "Generate D struct declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា D ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-d",
+    "status": "READY",
+    "sortOrder": 152,
+    "group": "lang",
+    "keywords": "JSON,D,struct,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to D - Free Online | ShadowTools",
+    "seoDescription": "Generate D struct declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_153",
+    "slug": "json-to-clojure",
+    "categoryCode": "cat_json",
+    "name": "JSON to Clojure",
+    "khName": "បម្លែង JSON ទៅជា Clojure",
+    "shortDescription": "Generate Clojure defrecord declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Clojure ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-clojure",
+    "status": "READY",
+    "sortOrder": 153,
+    "group": "lang",
+    "keywords": "JSON,Clojure,defrecord,type inference,code generator",
+    "limitations": "Field types are comments and Clojure does not enforce them.",
+    "seoTitle": "JSON to Clojure - Free Online | ShadowTools",
+    "seoDescription": "Generate Clojure defrecord declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_154",
+    "slug": "json-to-erlang",
+    "categoryCode": "cat_json",
+    "name": "JSON to Erlang",
+    "khName": "បម្លែង JSON ទៅជា Erlang",
+    "shortDescription": "Generate Erlang map declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Erlang ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-erlang",
+    "status": "READY",
+    "sortOrder": 154,
+    "group": "lang",
+    "keywords": "JSON,Erlang,map,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to Erlang - Free Online | ShadowTools",
+    "seoDescription": "Generate Erlang map declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_155",
+    "slug": "json-to-pascal",
+    "categoryCode": "cat_json",
+    "name": "JSON to Pascal",
+    "khName": "បម្លែង JSON ទៅជា Pascal",
+    "shortDescription": "Generate Pascal record declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា Pascal ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-pascal",
+    "status": "READY",
+    "sortOrder": 155,
+    "group": "lang",
+    "keywords": "JSON,Pascal,record,type inference,code generator",
+    "limitations": "Optional fields use Variant and lose their specific type.",
+    "seoTitle": "JSON to Pascal - Free Online | ShadowTools",
+    "seoDescription": "Generate Pascal record declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_156",
+    "slug": "json-to-powershell",
+    "categoryCode": "cat_json",
+    "name": "JSON to PowerShell",
+    "khName": "បម្លែង JSON ទៅជា PowerShell",
+    "shortDescription": "Generate PowerShell class declarations from a JSON sample.",
+    "khShortDesc": "បង្កើតសេចក្ដីប្រកាសប្រភេទទិន្នន័យក្នុងភាសា PowerShell ពីគំរូ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-to-powershell",
+    "status": "READY",
+    "sortOrder": 156,
+    "group": "lang",
+    "keywords": "JSON,PowerShell,class,type inference,code generator",
+    "limitations": "Types are inferred only from the supplied sample.",
+    "seoTitle": "JSON to PowerShell - Free Online | ShadowTools",
+    "seoDescription": "Generate PowerShell class declarations from a JSON sample.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON sample",
+          "labelKh": "គំរូ JSON",
+          "required": true,
+          "placeholder": "{\"id\":104,\"title\":\"Notebook\"}",
+          "example": "{\n  \"id\": 104,\n  \"title\": \"Notebook\",\n  \"items\": [\n    {\n      \"color\": \"Blue\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"Red\"\n    }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 104,\n  \"title\": \"សៀវភៅ\",\n  \"items\": [\n    {\n      \"color\": \"ខៀវ\",\n      \"quantity\": 2\n    },\n    {\n      \"color\": \"ក្រហម\"\n    }\n  ]\n}"
+        },
+        {
+          "name": "rootName",
+          "type": "text",
+          "label": "Main type name",
+          "labelKh": "ឈ្មោះប្រភេទចម្បង",
+          "default": "Root",
+          "placeholder": "Order"
+        },
+        {
+          "name": "allOptional",
+          "type": "boolean",
+          "label": "Make all fields optional",
+          "labelKh": "កំណត់ឱ្យវាលទាំងអស់អាចទុកចោលបាន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_157",
+    "slug": "json-array-join",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Join",
+    "khName": "ភ្ជាប់ធាតុ (JSON)",
+    "shortDescription": "Join items into text with a separator.",
+    "khShortDesc": "ភ្ជាប់ធាតុជាអត្ថបទដោយប្រើសញ្ញាបំបែក។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-join",
+    "status": "READY",
+    "sortOrder": 157,
+    "group": "lang",
+    "keywords": "JSON,array,join,ភ្ជាប់ធាតុ",
+    "limitations": "Nested values remain JSON.",
+    "seoTitle": "JSON Array Join - Free Online | ShadowTools",
+    "seoDescription": "Join items into text with a separator.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "separator",
+          "label": "Separator",
+          "labelKh": "សញ្ញាបំបែក",
+          "type": "text",
+          "default": ", "
+        },
+        {
+          "name": "skipNull",
+          "label": "Skip null",
+          "labelKh": "រំលងតម្លៃ null",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_158",
+    "slug": "json-array-intersection",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Intersection",
+    "khName": "រកធាតុរួម (JSON)",
+    "shortDescription": "Find values present in every array.",
+    "khShortDesc": "រកតម្លៃដែលមាននៅគ្រប់អារេ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-intersection",
+    "status": "READY",
+    "sortOrder": 158,
+    "group": "lang",
+    "keywords": "JSON,array,intersection,រកធាតុរួម",
+    "limitations": "Case folding applies only to whole string items.",
+    "seoTitle": "JSON Array Intersection - Free Online | ShadowTools",
+    "seoDescription": "Find values present in every array.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "Array of arrays",
+          "labelKh": "អារេនៃអារេ",
+          "required": true,
+          "placeholder": "[[\"Tea\",\"Rice\"],[\"Rice\",\"Milk\"]]",
+          "example": "[[\"Tea\",\"Rice\"],[\"Rice\",\"Milk\"]]",
+          "exampleKh": "[[\"តែ\",\"អង្ករ\"],[\"អង្ករ\",\"ទឹកដោះគោ\"]]"
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore case for string items",
+          "labelKh": "មិនបែងចែកអក្សរធំនិងតូចក្នុងធាតុជាអត្ថបទ",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_159",
+    "slug": "json-array-union",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Union",
+    "khName": "បញ្ចូលអារេចូលគ្នា (JSON)",
+    "shortDescription": "Combine arrays without duplicates.",
+    "khShortDesc": "បញ្ចូលអារេចូលគ្នាដោយដកធាតុស្ទួន។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-union",
+    "status": "READY",
+    "sortOrder": 159,
+    "group": "lang",
+    "keywords": "JSON,array,union,បញ្ចូលអារេចូលគ្នា",
+    "limitations": "Case folding applies only to whole string items.",
+    "seoTitle": "JSON Array Union - Free Online | ShadowTools",
+    "seoDescription": "Combine arrays without duplicates.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "Array of arrays",
+          "labelKh": "អារេនៃអារេ",
+          "required": true,
+          "placeholder": "[[\"Tea\",\"Rice\"],[\"Rice\",\"Milk\"]]",
+          "example": "[[\"Tea\",\"Rice\"],[\"Rice\",\"Milk\"]]",
+          "exampleKh": "[[\"តែ\",\"អង្ករ\"],[\"អង្ករ\",\"ទឹកដោះគោ\"]]"
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore case for string items",
+          "labelKh": "មិនបែងចែកអក្សរធំនិងតូចក្នុងធាតុជាអត្ថបទ",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_160",
+    "slug": "json-array-difference",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Difference",
+    "khName": "រកផលដកនៃអារេ (JSON)",
+    "shortDescription": "Keep distinct values found only in the first array.",
+    "khShortDesc": "រក្សាតម្លៃមិនស្ទួនដែលមានតែក្នុងអារេទីមួយ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-difference",
+    "status": "READY",
+    "sortOrder": 160,
+    "group": "lang",
+    "keywords": "JSON,array,difference,រកផលដកនៃអារេ",
+    "limitations": "Case folding applies only to whole string items.",
+    "seoTitle": "JSON Array Difference - Free Online | ShadowTools",
+    "seoDescription": "Keep distinct values found only in the first array.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "Array of arrays",
+          "labelKh": "អារេនៃអារេ",
+          "required": true,
+          "placeholder": "[[\"Tea\",\"Rice\"],[\"Rice\",\"Milk\"]]",
+          "example": "[[\"Tea\",\"Rice\"],[\"Rice\",\"Milk\"]]",
+          "exampleKh": "[[\"តែ\",\"អង្ករ\"],[\"អង្ករ\",\"ទឹកដោះគោ\"]]"
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore case for string items",
+          "labelKh": "មិនបែងចែកអក្សរធំនិងតូចក្នុងធាតុជាអត្ថបទ",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_161",
+    "slug": "json-array-distinct",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Distinct",
+    "khName": "ដកធាតុស្ទួន (JSON)",
+    "shortDescription": "Keep the first occurrence of each value.",
+    "khShortDesc": "រក្សាទុកតម្លៃនីមួយៗតែម្តងនៅទីតាំងដំបូង។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-distinct",
+    "status": "READY",
+    "sortOrder": 161,
+    "group": "lang",
+    "keywords": "JSON,array,distinct,ដកធាតុស្ទួន",
+    "limitations": "Case folding applies only to whole string items.",
+    "seoTitle": "JSON Array Distinct - Free Online | ShadowTools",
+    "seoDescription": "Keep the first occurrence of each value.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore case for string items",
+          "labelKh": "មិនបែងចែកអក្សរធំនិងតូចក្នុងធាតុជាអត្ថបទ",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_162",
+    "slug": "json-array-chunk",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Chunk",
+    "khName": "បែងចែកអារេជាក្រុម (JSON)",
+    "shortDescription": "Split items into groups of a chosen size.",
+    "khShortDesc": "បែងចែកធាតុជាក្រុមតាមទំហំដែលបានជ្រើស។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-chunk",
+    "status": "READY",
+    "sortOrder": 162,
+    "group": "lang",
+    "keywords": "JSON,array,chunk,បែងចែកអារេជាក្រុម",
+    "limitations": "The last group may be shorter.",
+    "seoTitle": "JSON Array Chunk - Free Online | ShadowTools",
+    "seoDescription": "Split items into groups of a chosen size.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "size",
+          "label": "Items per group",
+          "labelKh": "ចំនួនធាតុក្នុងមួយក្រុម",
+          "type": "number",
+          "default": 2
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_163",
+    "slug": "json-array-shuffle",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Shuffle",
+    "khName": "ច្របល់លំដាប់ធាតុ (JSON)",
+    "shortDescription": "Shuffle items reproducibly using a numeric seed.",
+    "khShortDesc": "ច្របល់លំដាប់ធាតុដោយប្រើលេខដំបូងដើម្បីអាចទទួលលទ្ធផលដដែល។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-shuffle",
+    "status": "READY",
+    "sortOrder": 163,
+    "group": "lang",
+    "keywords": "JSON,array,shuffle,ច្របល់លំដាប់ធាតុ",
+    "limitations": "Do not use this shuffle for security decisions.",
+    "seoTitle": "JSON Array Shuffle - Free Online | ShadowTools",
+    "seoDescription": "Shuffle items reproducibly using a numeric seed.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "seed",
+          "label": "Seed (0–4294967295)",
+          "labelKh": "លេខដំបូង (០–៤២៩៤៩៦៧២៩៥)",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_164",
+    "slug": "json-array-slice",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Slice",
+    "khName": "កាត់យកផ្នែកនៃអារេ (JSON)",
+    "shortDescription": "Extract a range using zero-based positions.",
+    "khShortDesc": "យកធាតុមួយចន្លោះដោយរាប់ទីតាំងពីសូន្យ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-slice",
+    "status": "READY",
+    "sortOrder": 164,
+    "group": "lang",
+    "keywords": "JSON,array,slice,កាត់យកផ្នែកនៃអារេ",
+    "limitations": "The end position is excluded.",
+    "seoTitle": "JSON Array Slice - Free Online | ShadowTools",
+    "seoDescription": "Extract a range using zero-based positions.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "start",
+          "label": "Start index",
+          "labelKh": "ទីតាំងចាប់ផ្ដើម",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "end",
+          "label": "End index (exclusive)",
+          "labelKh": "ទីតាំងបញ្ចប់ (មិនរាប់បញ្ចូល)",
+          "type": "number",
+          "default": "",
+          "placeholder": "3"
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_165",
+    "slug": "json-array-reverse",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Reverse",
+    "khName": "បញ្ច្រាសអារេ (JSON)",
+    "shortDescription": "Reverse the order of array items.",
+    "khShortDesc": "បញ្ច្រាសលំដាប់ធាតុក្នុងអារេ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-reverse",
+    "status": "READY",
+    "sortOrder": 165,
+    "group": "lang",
+    "keywords": "JSON,array,reverse,បញ្ច្រាសអារេ",
+    "limitations": "Nested arrays retain their order.",
+    "seoTitle": "JSON Array Reverse - Free Online | ShadowTools",
+    "seoDescription": "Reverse the order of array items.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_166",
+    "slug": "json-array-frequency",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Frequency",
+    "khName": "រាប់ប្រេកង់ធាតុ (JSON)",
+    "shortDescription": "Count occurrences of each distinct value.",
+    "khShortDesc": "រាប់ចំនួនដងដែលតម្លៃនីមួយៗលេចឡើង។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-frequency",
+    "status": "READY",
+    "sortOrder": 166,
+    "group": "lang",
+    "keywords": "JSON,array,frequency,រាប់ប្រេកង់ធាតុ",
+    "limitations": "Case folding applies only to whole string items.",
+    "seoTitle": "JSON Array Frequency - Free Online | ShadowTools",
+    "seoDescription": "Count occurrences of each distinct value.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "example": "[\"Tea\",\"Rice\",\"Tea\",\"Milk\",\"Rice\"]",
+          "exampleKh": "[\"តែ\",\"អង្ករ\",\"តែ\",\"ទឹកដោះគោ\",\"អង្ករ\"]"
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore case for string items",
+          "labelKh": "មិនបែងចែកអក្សរធំនិងតូចក្នុងធាតុជាអត្ថបទ",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "mostFirst",
+          "label": "Most frequent first",
+          "labelKh": "បង្ហាញតម្លៃដែលកើតញឹកញាប់បំផុតមុន",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_167",
+    "slug": "json-array-zip",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Zip",
+    "khName": "ផ្គុំធាតុតាមទីតាំង (JSON)",
+    "shortDescription": "Group items at matching positions across arrays.",
+    "khShortDesc": "ផ្គុំធាតុដែលមានទីតាំងដូចគ្នាពីអារេផ្សេងៗ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-zip",
+    "status": "READY",
+    "sortOrder": 167,
+    "group": "lang",
+    "keywords": "JSON,array,zip,ផ្គុំធាតុតាមទីតាំង",
+    "limitations": "Without padding the shortest row determines the length.",
+    "seoTitle": "JSON Array Zip - Free Online | ShadowTools",
+    "seoDescription": "Group items at matching positions across arrays.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "Array of arrays",
+          "labelKh": "អារេនៃអារេ",
+          "required": true,
+          "placeholder": "[[\"Tea\",\"Rice\"],[12,18]]",
+          "example": "[[\"Tea\",\"Rice\"],[12,18]]",
+          "exampleKh": "[[\"តែ\",\"អង្ករ\"],[12,18]]"
+        },
+        {
+          "name": "pad",
+          "label": "Pad shorter rows with null",
+          "labelKh": "បំពេញជួរដេកខ្លីដោយ null",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_168",
+    "slug": "json-array-transpose",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Transpose",
+    "khName": "ប្ដូរជួរដេកនិងជួរឈរ (JSON)",
+    "shortDescription": "Turn matrix rows into columns.",
+    "khShortDesc": "ប្ដូរជួរដេកម៉ាទ្រីសទៅជាជួរឈរ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-transpose",
+    "status": "READY",
+    "sortOrder": 168,
+    "group": "lang",
+    "keywords": "JSON,array,transpose,ប្ដូរជួរដេកនិងជួរឈរ",
+    "limitations": "Uneven rows require padding.",
+    "seoTitle": "JSON Array Transpose - Free Online | ShadowTools",
+    "seoDescription": "Turn matrix rows into columns.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "Array of arrays",
+          "labelKh": "អារេនៃអារេ",
+          "required": true,
+          "placeholder": "[[\"Tea\",\"Rice\"],[12,18]]",
+          "example": "[[\"Tea\",\"Rice\"],[12,18]]",
+          "exampleKh": "[[\"តែ\",\"អង្ករ\"],[12,18]]"
+        },
+        {
+          "name": "pad",
+          "label": "Pad shorter rows with null",
+          "labelKh": "បំពេញជួរដេកខ្លីដោយ null",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_169",
+    "slug": "json-array-statistics",
+    "categoryCode": "cat_json",
+    "name": "JSON Array Statistics",
+    "khName": "គណនាស្ថិតិ (JSON)",
+    "shortDescription": "Calculate sum, average, minimum, maximum and median.",
+    "khShortDesc": "គណនាផលបូក មធ្យមភាគ អប្បបរមា អតិបរមា និងមេដ្យាន។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-array-statistics",
+    "status": "READY",
+    "sortOrder": 169,
+    "group": "lang",
+    "keywords": "JSON,array,statistics,គណនាស្ថិតិ",
+    "limitations": "Floating-point arithmetic can round decimal results.",
+    "seoTitle": "JSON Array Statistics - Free Online | ShadowTools",
+    "seoDescription": "Calculate sum, average, minimum, maximum and median.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array",
+          "labelKh": "អារេ JSON",
+          "required": true,
+          "placeholder": "[12,18,24,32]",
+          "example": "[12,18,24,32]",
+          "exampleKh": "[12,18,24,32]"
+        },
+        {
+          "name": "skipOther",
+          "label": "Skip non-numbers",
+          "labelKh": "រំលងធាតុដែលមិនមែនជាលេខ",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compact",
+          "label": "Compact JSON",
+          "labelKh": "បង្ហាញ JSON ក្នុងមួយបន្ទាត់",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_170",
+    "slug": "json-secret-detector",
+    "categoryCode": "cat_json",
+    "name": "JSON Secret Detector",
+    "khName": "កម្មវិធីរកព័ត៌មានសម្ងាត់ក្នុង JSON",
+    "shortDescription": "Find likely passwords, tokens and keys with JSON paths and masked previews.",
+    "khShortDesc": "រកពាក្យសម្ងាត់ ថូខឹន និងសោតាមផ្លូវ JSON និងបង្ហាញតម្លៃដែលបានលាក់មួយផ្នែក។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-secret-detector",
+    "status": "READY",
+    "sortOrder": 170,
+    "group": "lang",
+    "keywords": "json,secret,detector",
+    "limitations": "Unusual names and formats may escape detection.",
+    "seoTitle": "JSON Secret Detector - Free Online | ShadowTools",
+    "seoDescription": "Find likely passwords, tokens and keys with JSON paths and masked previews.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"product\":\"Tea\",\"apiKey\":\"DEMO_ONLY\",\"password\":\"REDACTED\"}",
+          "exampleKh": "{\"product\":\"តែ\",\"apiKey\":\"DEMO_ONLY\",\"password\":\"REDACTED\"}"
+        },
+        {
+          "name": "patterns",
+          "type": "boolean",
+          "label": "Check value patterns",
+          "labelKh": "ពិនិត្យទម្រង់តម្លៃ",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_171",
+    "slug": "json-pii-detector",
+    "categoryCode": "cat_json",
+    "name": "JSON PII Detector",
+    "khName": "កម្មវិធីរកទិន្នន័យផ្ទាល់ខ្លួនក្នុង JSON",
+    "shortDescription": "Locate possible emails, phone numbers, US Social Security numbers and IPv4 addresses.",
+    "khShortDesc": "រកអ៊ីមែល លេខទូរសព្ទ លេខសន្តិសុខសង្គមអាមេរិក និងអាសយដ្ឋាន IPv4។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-pii-detector",
+    "status": "READY",
+    "sortOrder": 171,
+    "group": "lang",
+    "keywords": "json,pii,detector",
+    "limitations": "Only complete string values are checked.",
+    "seoTitle": "JSON PII Detector - Free Online | ShadowTools",
+    "seoDescription": "Locate possible emails, phone numbers, US Social Security numbers and IPv4 addresses.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"shop\":\"Tea\",\"email\":\"shop@example.invalid\"}",
+          "exampleKh": "{\"shop\":\"តែ\",\"email\":\"shop@example.invalid\"}"
+        },
+        {
+          "name": "phones",
+          "type": "boolean",
+          "label": "Check phone numbers",
+          "labelKh": "ពិនិត្យលេខទូរសព្ទ",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_172",
+    "slug": "json-duplicate-key-detector",
+    "categoryCode": "cat_json",
+    "name": "JSON Duplicate Key Detector",
+    "khName": "កម្មវិធីរកសោស្ទួនក្នុង JSON",
+    "shortDescription": "Find repeated keys and their line numbers.",
+    "khShortDesc": "រកសោស្ទួន និងលេខជួរដេក។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-duplicate-key-detector",
+    "status": "READY",
+    "sortOrder": 172,
+    "group": "lang",
+    "keywords": "json,duplicate,key,detector",
+    "limitations": "Keys in separate objects are independent.",
+    "seoTitle": "JSON Duplicate Key Detector - Free Online | ShadowTools",
+    "seoDescription": "Find repeated keys and their line numbers.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"item\":\"Tea\",\"qty\":1,\"qty\":2}",
+          "exampleKh": "{\"item\":\"តែ\",\"qty\":1,\"qty\":2}"
+        },
+        {
+          "name": "countOnly",
+          "type": "boolean",
+          "label": "Show count only",
+          "labelKh": "បង្ហាញតែចំនួន",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_173",
+    "slug": "json-prototype-pollution-detector",
+    "categoryCode": "cat_json",
+    "name": "JSON Prototype Pollution Detector",
+    "khName": "កម្មវិធីរកសោដែលអាចប៉ះពាល់ដល់គំរូដើមក្នុង JSON",
+    "shortDescription": "Locate risky JavaScript property names.",
+    "khShortDesc": "រកឈ្មោះលក្ខណៈសម្បត្តិ JavaScript ដែលមានហានិភ័យ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-prototype-pollution-detector",
+    "status": "READY",
+    "sortOrder": 173,
+    "group": "lang",
+    "keywords": "json,prototype,pollution,detector",
+    "limitations": "A match alone does not prove a vulnerability.",
+    "seoTitle": "JSON Prototype Pollution Detector - Free Online | ShadowTools",
+    "seoDescription": "Locate risky JavaScript property names.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"item\":\"Tea\",\"__proto__\":{},\"constructor\":{}}",
+          "exampleKh": "{\"item\":\"តែ\",\"__proto__\":{},\"constructor\":{}}"
+        },
+        {
+          "name": "extended",
+          "type": "boolean",
+          "label": "Include constructor and prototype",
+          "labelKh": "រាប់បញ្ចូល constructor និង prototype",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_174",
+    "slug": "json-type-detector",
+    "categoryCode": "cat_json",
+    "name": "JSON Type Detector",
+    "khName": "កម្មវិធីកំណត់ប្រភេទទិន្នន័យក្នុង JSON",
+    "shortDescription": "List JSON types by path.",
+    "khShortDesc": "បង្ហាញប្រភេទទិន្នន័យតាមផ្លូវ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-type-detector",
+    "status": "READY",
+    "sortOrder": 174,
+    "group": "lang",
+    "keywords": "json,type,detector",
+    "limitations": "Only the last value of each repeated key is analyzed.",
+    "seoTitle": "JSON Type Detector - Free Online | ShadowTools",
+    "seoDescription": "List JSON types by path.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "[{\"item\":\"Tea\",\"qty\":2},{\"Item\":\"Tea\",\"qty\":null}]",
+          "exampleKh": "[{\"item\":\"តែ\",\"qty\":2},{\"Item\":\"តែ\",\"qty\":null}]"
+        },
+        {
+          "name": "nested",
+          "type": "boolean",
+          "label": "Include nested values",
+          "labelKh": "រាប់បញ្ចូលតម្លៃខាងក្នុង",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_175",
+    "slug": "json-field-frequency",
+    "categoryCode": "cat_json",
+    "name": "JSON Field Frequency",
+    "khName": "ប្រេកង់ឈ្មោះវាលក្នុង JSON",
+    "shortDescription": "Count field names across objects.",
+    "khShortDesc": "រាប់ឈ្មោះវាលក្នុងវត្ថុទាំងអស់។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-field-frequency",
+    "status": "READY",
+    "sortOrder": 175,
+    "group": "lang",
+    "keywords": "json,field,frequency",
+    "limitations": "Only the last value of each repeated key is analyzed.",
+    "seoTitle": "JSON Field Frequency - Free Online | ShadowTools",
+    "seoDescription": "Count field names across objects.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "[{\"item\":\"Tea\",\"qty\":2},{\"Item\":\"Tea\",\"qty\":null}]",
+          "exampleKh": "[{\"item\":\"តែ\",\"qty\":2},{\"Item\":\"តែ\",\"qty\":null}]"
+        },
+        {
+          "name": "ignoreCase",
+          "type": "boolean",
+          "label": "Ignore letter case",
+          "labelKh": "មិនបែងចែកអក្សរធំតូច",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_176",
+    "slug": "json-value-frequency",
+    "categoryCode": "cat_json",
+    "name": "JSON Value Frequency",
+    "khName": "ប្រេកង់តម្លៃក្នុង JSON",
+    "shortDescription": "Count scalar values including null.",
+    "khShortDesc": "រាប់តម្លៃឯកតា រួមទាំង null។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-value-frequency",
+    "status": "READY",
+    "sortOrder": 176,
+    "group": "lang",
+    "keywords": "json,value,frequency",
+    "limitations": "Arrays and objects are traversed but excluded from counts.",
+    "seoTitle": "JSON Value Frequency - Free Online | ShadowTools",
+    "seoDescription": "Count scalar values including null.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "[\"Tea\",\"Tea\",\"tea\",null]",
+          "exampleKh": "[\"តែ\",\"តែ\",\"tea\",null]"
+        },
+        {
+          "name": "ignoreCase",
+          "type": "boolean",
+          "label": "Ignore letter case",
+          "labelKh": "មិនបែងចែកអក្សរធំតូច",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_177",
+    "slug": "json-null-field-analyzer",
+    "categoryCode": "cat_json",
+    "name": "JSON Null Field Analyzer",
+    "khName": "កម្មវិធីវិភាគវាលទទេក្នុង JSON",
+    "shortDescription": "Locate null and empty values.",
+    "khShortDesc": "រកតម្លៃ null និងតម្លៃទទេ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-null-field-analyzer",
+    "status": "READY",
+    "sortOrder": 177,
+    "group": "lang",
+    "keywords": "json,null,field,analyzer",
+    "limitations": "Only the last value of each repeated key is analyzed.",
+    "seoTitle": "JSON Null Field Analyzer - Free Online | ShadowTools",
+    "seoDescription": "Locate null and empty values.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"item\":\"Tea\",\"price\":null,\"tags\":[],\"note\":\"\",\"details\":{}}",
+          "exampleKh": "{\"item\":\"តែ\",\"price\":null,\"tags\":[],\"note\":\"\",\"details\":{}}"
+        },
+        {
+          "name": "strings",
+          "type": "boolean",
+          "label": "Empty strings",
+          "labelKh": "ខ្សែអក្សរទទេ",
+          "default": true
+        },
+        {
+          "name": "arrays",
+          "type": "boolean",
+          "label": "Empty arrays",
+          "labelKh": "អារេទទេ",
+          "default": true
+        },
+        {
+          "name": "objects",
+          "type": "boolean",
+          "label": "Empty objects",
+          "labelKh": "វត្ថុទទេ",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_178",
+    "slug": "json-sha256-hash",
+    "categoryCode": "cat_json",
+    "name": "JSON SHA-2 Hash",
+    "khName": "កម្មវិធីគណនាតម្លៃហាស SHA-2 សម្រាប់ JSON",
+    "shortDescription": "Hash UTF-8 JSON and return hexadecimal digits.",
+    "khShortDesc": "គណនាតម្លៃហាសពី JSON ជា UTF-8 ហើយបង្ហាញជាលេខគោលដប់ប្រាំមួយ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-sha256-hash",
+    "status": "READY",
+    "sortOrder": 178,
+    "group": "lang",
+    "keywords": "json,sha256,hash",
+    "limitations": "Normalization uses JavaScript number precision.",
+    "seoTitle": "JSON SHA-2 Hash - Free Online | ShadowTools",
+    "seoDescription": "Hash UTF-8 JSON and return hexadecimal digits.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"product\":\"Tea\", \"amount\":12}",
+          "exampleKh": "{\"product\":\"តែ\", \"amount\":12}"
+        },
+        {
+          "name": "algorithm",
+          "type": "select",
+          "label": "Algorithm",
+          "labelKh": "ក្បួនគណនា",
+          "default": "sha256",
+          "options": [
+            {
+              "value": "sha256",
+              "label": "SHA-256",
+              "labelKh": "ក្បួន SHA-256"
+            },
+            {
+              "value": "sha384",
+              "label": "SHA-384",
+              "labelKh": "ក្បួន SHA-384"
+            },
+            {
+              "value": "sha512",
+              "label": "SHA-512",
+              "labelKh": "ក្បួន SHA-512"
+            }
+          ]
+        },
+        {
+          "name": "canonical",
+          "type": "boolean",
+          "label": "Sort keys and normalize JSON",
+          "labelKh": "តម្រៀបសោ និងកែទម្រង់ JSON ឱ្យមានស្តង់ដារ",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_179",
+    "slug": "json-hmac-generator",
+    "categoryCode": "cat_json",
+    "name": "JSON HMAC Generator",
+    "khName": "កម្មវិធីបង្កើត HMAC សម្រាប់ JSON",
+    "shortDescription": "Compute a hexadecimal HMAC using a UTF-8 key.",
+    "khShortDesc": "គណនា HMAC ជាលេខគោលដប់ប្រាំមួយដោយប្រើសោ UTF-8។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-hmac-generator",
+    "status": "READY",
+    "sortOrder": 179,
+    "group": "lang",
+    "keywords": "json,hmac,generator",
+    "limitations": "The public demo key is for examples only.",
+    "seoTitle": "JSON HMAC Generator - Free Online | ShadowTools",
+    "seoDescription": "Compute a hexadecimal HMAC using a UTF-8 key.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON input",
+          "labelKh": "ទិន្នន័យ JSON",
+          "required": true,
+          "placeholder": "Paste JSON here",
+          "example": "{\"product\":\"Tea\", \"amount\":12}",
+          "exampleKh": "{\"product\":\"តែ\", \"amount\":12}"
+        },
+        {
+          "name": "key",
+          "type": "text",
+          "label": "Key (replace demo value)",
+          "labelKh": "សោ (សូមប្ដូរតម្លៃសាកល្បង)",
+          "default": "PUBLIC-DEMO-ONLY",
+          "placeholder": "Enter a UTF-8 key"
+        },
+        {
+          "name": "algorithm",
+          "type": "select",
+          "label": "Algorithm",
+          "labelKh": "ក្បួនគណនា",
+          "default": "sha256",
+          "options": [
+            {
+              "value": "sha256",
+              "label": "SHA-256",
+              "labelKh": "ក្បួន SHA-256"
+            },
+            {
+              "value": "sha384",
+              "label": "SHA-384",
+              "labelKh": "ក្បួន SHA-384"
+            },
+            {
+              "value": "sha512",
+              "label": "SHA-512",
+              "labelKh": "ក្បួន SHA-512"
+            }
+          ]
+        },
+        {
+          "name": "canonical",
+          "type": "boolean",
+          "label": "Sort keys and normalize JSON",
+          "labelKh": "តម្រៀបសោ និងកែទម្រង់ JSON ឱ្យមានស្តង់ដារ",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_180",
+    "slug": "json-object-pick",
+    "categoryCode": "cat_json",
+    "name": "JSON Object Pick",
+    "khName": "ជ្រើសរើសវាល JSON Object",
+    "shortDescription": "Keep only the keys or dot paths you choose from a JSON object or an array of objects.",
+    "khShortDesc": "រក្សាទុកតែសោ ឬផ្លូវចំណុចដែលអ្នកជ្រើសរើសពី JSON object ឬអារ៉េនៃ object។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-object-pick",
+    "status": "READY",
+    "sortOrder": 180,
+    "group": "lang",
+    "keywords": "json object pick,pick keys,select fields,whitelist keys,subset object,extract fields",
+    "limitations": "Runs in your browser up to 5 million characters and requires an object or an array of objects.",
+    "seoTitle": "JSON Object Pick - Free Online | ShadowTools",
+    "seoDescription": "Keep only the keys or dot paths you choose from a JSON object or an array of objects.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON object or array",
+          "labelKh": "JSON object ឬអារ៉េ",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"id\": 1, \"name\": \"Sok\", \"email\": \"sok@example.com\"}",
+          "example": "{\n  \"id\": 1001,\n  \"name\": \"Sokha Chan\",\n  \"email\": \"sokha@example.com\",\n  \"role\": \"editor\",\n  \"address\": {\n    \"city\": \"Phnom Penh\",\n    \"country\": \"Cambodia\"\n  }\n}",
+          "exampleKh": "{\n  \"id\": 1001,\n  \"name\": \"សុខា ចាន់\",\n  \"email\": \"sokha@example.com\",\n  \"role\": \"អ្នកកែសម្រួល\",\n  \"address\": {\n    \"city\": \"ភ្នំពេញ\",\n    \"country\": \"កម្ពុជា\"\n  }\n}"
+        },
+        {
+          "name": "keys",
+          "type": "text",
+          "label": "Keys or paths to keep (comma-separated)",
+          "labelKh": "សោ ឬផ្លូវដែលត្រូវរក្សាទុក (បំបែកដោយក្បៀស)",
+          "default": "id, name, address.city",
+          "placeholder": "id, name, address.city"
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "label": "Pick keys recursively in nested objects",
+          "labelKh": "ជ្រើសរើសសោដដែលៗក្នុង object ជ្រៅ",
+          "default": false
+        },
+        {
+          "name": "missing",
+          "type": "select",
+          "label": "Missing keys",
+          "labelKh": "សោដែលបាត់",
+          "default": "skip",
+          "options": [
+            {
+              "value": "skip",
+              "label": "Skip missing keys",
+              "labelKh": "រំលងសោដែលបាត់"
+            },
+            {
+              "value": "null",
+              "label": "Fill with null",
+              "labelKh": "បំពេញដោយ null"
+            },
+            {
+              "value": "error",
+              "label": "Show error",
+              "labelKh": "បង្ហាញកំហុស"
+            }
+          ]
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_181",
+    "slug": "json-object-omit",
+    "categoryCode": "cat_json",
+    "name": "JSON Object Omit",
+    "khName": "លុបវាលពី JSON Object",
+    "shortDescription": "Remove selected keys or dot paths from a JSON object or every object in an array.",
+    "khShortDesc": "លុបសោ ឬផ្លូវចំណុចដែលបានជ្រើសចេញពី JSON object ឬគ្រប់ object ក្នុងអារ៉េ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-object-omit",
+    "status": "READY",
+    "sortOrder": 181,
+    "group": "lang",
+    "keywords": "json object omit,remove keys,delete fields,strip properties,blacklist keys,exclude fields",
+    "limitations": "Runs in your browser up to 5 million characters and requires an object or an array of objects.",
+    "seoTitle": "JSON Object Omit - Free Online | ShadowTools",
+    "seoDescription": "Remove selected keys or dot paths from a JSON object or every object in an array.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON object or array",
+          "labelKh": "JSON object ឬអារ៉េ",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"id\": 1, \"password\": \"demo\"}",
+          "example": "{\n  \"id\": 1001,\n  \"name\": \"Sokha Chan\",\n  \"password\": \"hashed-example-value\",\n  \"secret\": \"demo-token\",\n  \"profile\": {\n    \"city\": \"Phnom Penh\",\n    \"secret\": \"nested-demo\"\n  }\n}",
+          "exampleKh": "{\n  \"id\": 1001,\n  \"name\": \"សុខា ចាន់\",\n  \"password\": \"hashed-example-value\",\n  \"secret\": \"demo-token\",\n  \"profile\": {\n    \"city\": \"ភ្នំពេញ\",\n    \"secret\": \"nested-demo\"\n  }\n}"
+        },
+        {
+          "name": "keys",
+          "type": "text",
+          "label": "Keys or paths to remove (comma-separated)",
+          "labelKh": "សោ ឬផ្លូវដែលត្រូវលុប (បំបែកដោយក្បៀស)",
+          "default": "password, secret",
+          "placeholder": "password, secret, meta.internal"
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "label": "Remove from nested objects too",
+          "labelKh": "លុបពី object ជ្រៅផងដែរ",
+          "default": true
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "label": "Case-sensitive key match",
+          "labelKh": "ប្រកាន់អក្សរធំ-តូចសម្រាប់សោ",
+          "default": true
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_182",
+    "slug": "json-key-value-swap",
+    "categoryCode": "cat_json",
+    "name": "JSON Key-Value Swap",
+    "khName": "ប្តូរសោ និងតម្លៃ JSON",
+    "shortDescription": "Invert a JSON object so its values become keys and its keys become values.",
+    "khShortDesc": "ត្រឡប់ JSON object ដោយឱ្យតម្លៃក្លាយជាសោ ហើយសោក្លាយជាតម្លៃ។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-key-value-swap",
+    "status": "READY",
+    "sortOrder": 182,
+    "group": "lang",
+    "keywords": "json key value swap,invert json,flip keys and values,reverse map,transpose object",
+    "limitations": "JSON keys must be strings, so numbers, booleans, nulls and nested structures are converted to strings unless skipped.",
+    "seoTitle": "JSON Key-Value Swap - Free Online | ShadowTools",
+    "seoDescription": "Invert a JSON object so its values become keys and its keys become values.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON object or array",
+          "labelKh": "JSON object ឬអារ៉េ",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"en\": \"English\", \"km\": \"Khmer\"}",
+          "example": "{\n  \"en\": \"English\",\n  \"km\": \"Khmer\",\n  \"fr\": \"French\"\n}",
+          "exampleKh": "{\n  \"en\": \"អង់គ្លេស\",\n  \"km\": \"ខ្មែរ\",\n  \"fr\": \"បារាំង\"\n}"
+        },
+        {
+          "name": "duplicates",
+          "type": "select",
+          "label": "Duplicate values",
+          "labelKh": "តម្លៃស្ទួនគ្នា",
+          "default": "last",
+          "options": [
+            {
+              "value": "last",
+              "label": "Keep last key",
+              "labelKh": "រក្សាសោចុងក្រោយ"
+            },
+            {
+              "value": "first",
+              "label": "Keep first key",
+              "labelKh": "រក្សាសោដំបូង"
+            },
+            {
+              "value": "array",
+              "label": "Group keys into arrays",
+              "labelKh": "ផ្គុំសោជាអារ៉េ"
+            },
+            {
+              "value": "error",
+              "label": "Show error",
+              "labelKh": "បង្ហាញកំហុស"
+            }
+          ]
+        },
+        {
+          "name": "nonPrimitive",
+          "type": "select",
+          "label": "Nested objects and arrays",
+          "labelKh": "Object និងអារ៉េជ្រៅ",
+          "default": "stringify",
+          "options": [
+            {
+              "value": "stringify",
+              "label": "Stringify as key",
+              "labelKh": "បំប្លែងជាអត្ថបទសោ"
+            },
+            {
+              "value": "skip",
+              "label": "Skip",
+              "labelKh": "រំលង"
+            },
+            {
+              "value": "error",
+              "label": "Show error",
+              "labelKh": "បង្ហាញកំហុស"
+            }
+          ]
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "label": "Swap inside nested objects instead",
+          "labelKh": "ប្តូរនៅខាងក្នុង object ជ្រៅជំនួសវិញ",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_183",
+    "slug": "json-key-prefix",
+    "categoryCode": "cat_json",
+    "name": "JSON Key Prefix & Suffix",
+    "khName": "បន្ថែម ឬលុបបុព្វបទ និងបច្ច័យសោ JSON",
+    "shortDescription": "Add or remove a prefix and suffix on every key in a JSON document.",
+    "khShortDesc": "បន្ថែម ឬលុបបុព្វបទ និងបច្ច័យលើគ្រប់សោក្នុងឯកសារ JSON។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-key-prefix",
+    "status": "READY",
+    "sortOrder": 183,
+    "group": "lang",
+    "keywords": "json key prefix,json key suffix,rename json keys,prepend key,append key,strip key prefix",
+    "limitations": "If adding or removing a prefix or suffix makes two keys identical, the later key overwrites the earlier one and shows a warning.",
+    "seoTitle": "JSON Key Prefix & Suffix - Free Online | ShadowTools",
+    "seoDescription": "Add or remove a prefix and suffix on every key in a JSON document.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON",
+          "labelKh": "JSON",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"id\": 1, \"name\": \"Sok\"}",
+          "example": "{\n  \"id\": 1001,\n  \"name\": \"Sokha\",\n  \"profile\": {\n    \"city\": \"Phnom Penh\",\n    \"active\": true\n  }\n}",
+          "exampleKh": "{\n  \"id\": 1001,\n  \"name\": \"សុខា\",\n  \"profile\": {\n    \"city\": \"ភ្នំពេញ\",\n    \"active\": true\n  }\n}"
+        },
+        {
+          "name": "prefix",
+          "type": "text",
+          "label": "Key prefix",
+          "labelKh": "បុព្វបទសោ",
+          "default": "app_",
+          "placeholder": "app_"
+        },
+        {
+          "name": "suffix",
+          "type": "text",
+          "label": "Key suffix",
+          "labelKh": "បច្ច័យសោ",
+          "default": "",
+          "placeholder": "_v1"
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "label": "Action",
+          "labelKh": "សកម្មភាព",
+          "default": "add",
+          "options": [
+            {
+              "value": "add",
+              "label": "Add prefix / suffix",
+              "labelKh": "បន្ថែមបុព្វបទ / បច្ច័យ"
+            },
+            {
+              "value": "remove",
+              "label": "Remove prefix / suffix",
+              "labelKh": "លុបបុព្វបទ / បច្ច័យ"
+            }
+          ]
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "label": "Include nested objects",
+          "labelKh": "រួមបញ្ចូល object ជ្រៅ",
+          "default": true
+        },
+        {
+          "name": "skipExisting",
+          "type": "boolean",
+          "label": "Skip keys that already have the prefix or suffix",
+          "labelKh": "រំលងសោដែលមានបុព្វបទ ឬបច្ច័យរួចហើយ",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_184",
+    "slug": "json-type-converter",
+    "categoryCode": "cat_json",
+    "name": "JSON Type Converter",
+    "khName": "ឧបករណ៍បំប្លែងប្រភេទទិន្នន័យ JSON",
+    "shortDescription": "Convert JSON string values into numbers, booleans or nulls automatically, or cast values to a chosen type.",
+    "khShortDesc": "បំប្លែងតម្លៃអត្ថបទ JSON ទៅជាលេខ បូលីន ឬ null ដោយស្វ័យប្រវត្តិ ឬបំប្លែងទៅប្រភេទដែលអ្នកជ្រើសរើស។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-type-converter",
+    "status": "READY",
+    "sortOrder": 184,
+    "group": "lang",
+    "keywords": "json type converter,string to number json,cast json types,parse json strings,coerce types,boolean converter",
+    "limitations": "Strings with leading zeros such as postal codes stay strings in auto mode, and integers above JavaScript's safe limit stay strings by default to avoid precision loss.",
+    "seoTitle": "JSON Type Converter - Free Online | ShadowTools",
+    "seoDescription": "Convert JSON string values into numbers, booleans or nulls automatically, or cast values to a chosen type.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON",
+          "labelKh": "JSON",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"price\": \"19.95\", \"active\": \"true\"}",
+          "example": "{\n  \"id\": \"1001\",\n  \"name\": \"Sokha\",\n  \"price\": \"19.95\",\n  \"active\": \"true\",\n  \"note\": \"null\",\n  \"postalCode\": \"01205\"\n}",
+          "exampleKh": "{\n  \"id\": \"1001\",\n  \"name\": \"សុខា\",\n  \"price\": \"19.95\",\n  \"active\": \"true\",\n  \"note\": \"null\",\n  \"postalCode\": \"01205\"\n}"
+        },
+        {
+          "name": "mode",
+          "type": "select",
+          "label": "Conversion mode",
+          "labelKh": "របៀបបំប្លែង",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto-infer numbers, booleans & null",
+              "labelKh": "ស្វ័យប្រវត្តិ (លេខ បូលីន និង null)"
+            },
+            {
+              "value": "toString",
+              "label": "Primitives to strings",
+              "labelKh": "តម្លៃមូលដ្ឋានទៅជាអត្ថបទ"
+            },
+            {
+              "value": "toNumber",
+              "label": "Strings & booleans to numbers",
+              "labelKh": "អត្ថបទ និងបូលីនទៅជាលេខ"
+            },
+            {
+              "value": "toBoolean",
+              "label": "Strings & numbers to booleans",
+              "labelKh": "អត្ថបទ និងលេខទៅជាបូលីន"
+            }
+          ]
+        },
+        {
+          "name": "fields",
+          "type": "text",
+          "label": "Limit to fields (optional, comma-separated)",
+          "labelKh": "កំណត់ត្រឹមវាលជាក់លាក់ (ស្រេចចិត្ត បំបែកដោយក្បៀស)",
+          "default": "",
+          "placeholder": "price, active"
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "label": "Convert nested objects and arrays",
+          "labelKh": "បំប្លែងក្នុង object និងអារ៉េជ្រៅ",
+          "default": true
+        },
+        {
+          "name": "preserveLargeIntegers",
+          "type": "boolean",
+          "label": "Keep unsafe large integers as strings",
+          "labelKh": "រក្សាចំនួនគត់ធំលើសដែនជាអត្ថបទ",
+          "default": true
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_185",
+    "slug": "json-null-value-replacer",
+    "categoryCode": "cat_json",
+    "name": "JSON Null & Empty Value Replacer",
+    "khName": "ឧបករណ៍ជំនួសតម្លៃ Null និងទទេក្នុង JSON",
+    "shortDescription": "Replace null values—and optionally empty strings, whitespace, empty arrays or empty objects—with a fallback value.",
+    "khShortDesc": "ជំនួសតម្លៃ null និងអាចជ្រើសជំនួសអត្ថបទទទេ ចន្លោះទទេ អារ៉េទទេ ឬ object ទទេ ដោយតម្លៃជំនួស។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-null-value-replacer",
+    "status": "READY",
+    "sortOrder": 185,
+    "group": "lang",
+    "keywords": "json null replacer,replace null json,replace empty values,fallback value,clean null fields,empty string replacer",
+    "limitations": "Turn on 'Parse replacement as JSON' when you want a number, boolean, array or object instead of a text string.",
+    "seoTitle": "JSON Null & Empty Value Replacer - Free Online | ShadowTools",
+    "seoDescription": "Replace null values—and optionally empty strings, whitespace, empty arrays or empty objects—with a fallback value.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON",
+          "labelKh": "JSON",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"name\": \"Sok\", \"nickname\": null}",
+          "example": "{\n  \"id\": 1001,\n  \"name\": \"Sokha\",\n  \"nickname\": null,\n  \"bio\": \"\",\n  \"tags\": [],\n  \"scores\": [10, null, 20]\n}",
+          "exampleKh": "{\n  \"id\": 1001,\n  \"name\": \"សុខា\",\n  \"nickname\": null,\n  \"bio\": \"\",\n  \"tags\": [],\n  \"scores\": [10, null, 20]\n}"
+        },
+        {
+          "name": "replacement",
+          "type": "text",
+          "label": "Replacement value",
+          "labelKh": "តម្លៃជំនួស",
+          "default": "N/A",
+          "placeholder": "N/A, 0, false, or []"
+        },
+        {
+          "name": "parseAsJson",
+          "type": "boolean",
+          "label": "Parse replacement as JSON",
+          "labelKh": "អានតម្លៃជំនួសជា JSON",
+          "default": false
+        },
+        {
+          "name": "replaceEmptyStrings",
+          "type": "boolean",
+          "label": "Also replace empty strings (\"\")",
+          "labelKh": "ជំនួសអត្ថបទទទេ (\"\") ផងដែរ",
+          "default": false
+        },
+        {
+          "name": "replaceWhitespaceStrings",
+          "type": "boolean",
+          "label": "Also replace whitespace-only strings",
+          "labelKh": "ជំនួសអត្ថបទដែលមានតែដកឃ្លាផងដែរ",
+          "default": false
+        },
+        {
+          "name": "replaceEmptyArrays",
+          "type": "boolean",
+          "label": "Also replace empty arrays ([])",
+          "labelKh": "ជំនួសអារ៉េទទេ ([]) ផងដែរ",
+          "default": false
+        },
+        {
+          "name": "replaceEmptyObjects",
+          "type": "boolean",
+          "label": "Also replace empty objects ({})",
+          "labelKh": "ជំនួស object ទទេ ({}) ផងដែរ",
+          "default": false
+        },
+        {
+          "name": "recursive",
+          "type": "boolean",
+          "label": "Replace inside nested objects and arrays",
+          "labelKh": "ជំនួសនៅក្នុង object និងអារ៉េជ្រៅ",
+          "default": true
+        },
+        {
+          "name": "inArrays",
+          "type": "boolean",
+          "label": "Replace matching items inside arrays",
+          "labelKh": "ជំនួសធាតុដែលត្រូវគ្នាក្នុងអារ៉េ",
+          "default": true
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_186",
+    "slug": "json-default-value-injector",
+    "categoryCode": "cat_json",
+    "name": "JSON Default Value Injector",
+    "khName": "ឧបករណ៍បញ្ចូលតម្លៃលំនាំដើម JSON",
+    "shortDescription": "Fill missing fields (and optionally null or empty fields) in a JSON object or array of objects from a defaults object.",
+    "khShortDesc": "បំពេញវាលដែលបាត់ (និងវាល null ឬទទេតាមជម្រើស) ក្នុង JSON object ឬអារ៉េនៃ object ដោយប្រើ object តម្លៃលំនាំដើម។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-default-value-injector",
+    "status": "READY",
+    "sortOrder": 186,
+    "group": "lang",
+    "keywords": "json default value injector,fill missing fields,default values json,apply defaults,merge defaults",
+    "limitations": "Existing non-null values such as false or 0 are always preserved; defaults must be a valid JSON object.",
+    "seoTitle": "JSON Default Value Injector - Free Online | ShadowTools",
+    "seoDescription": "Fill missing fields (and optionally null or empty fields) in a JSON object or array of objects from a defaults object.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON object or array",
+          "labelKh": "JSON object ឬអារ៉េ",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example [{\"id\": 1, \"name\": \"Sok\"}]",
+          "example": "[\n  { \"id\": 1, \"name\": \"Sok\", \"role\": null },\n  { \"id\": 2, \"name\": \"Dara\", \"role\": \"admin\", \"active\": false }\n]",
+          "exampleKh": "[\n  { \"id\": 1, \"name\": \"សុខ\", \"role\": null },\n  { \"id\": 2, \"name\": \"ដារ៉ា\", \"role\": \"អ្នកគ្រប់គ្រង\", \"active\": false }\n]"
+        },
+        {
+          "name": "defaults",
+          "type": "text",
+          "label": "Defaults JSON object",
+          "labelKh": "JSON object តម្លៃលំនាំដើម",
+          "default": "{\"role\": \"member\", \"active\": true, \"country\": \"Cambodia\"}",
+          "placeholder": "{\"role\": \"member\", \"active\": true}"
+        },
+        {
+          "name": "replaceNulls",
+          "type": "boolean",
+          "label": "Fill keys whose value is null",
+          "labelKh": "បំពេញសោដែលមានតម្លៃ null",
+          "default": true
+        },
+        {
+          "name": "replaceEmptyStrings",
+          "type": "boolean",
+          "label": "Fill keys whose value is empty string (\"\")",
+          "labelKh": "បំពេញសោដែលមានតម្លៃអត្ថបទទទេ (\"\")",
+          "default": false
+        },
+        {
+          "name": "deep",
+          "type": "boolean",
+          "label": "Inject defaults into nested objects",
+          "labelKh": "បញ្ចូលតម្លៃលំនាំដើមក្នុង object ជ្រៅ",
+          "default": true
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_187",
+    "slug": "json-key-path-extractor",
+    "categoryCode": "cat_json",
+    "name": "JSON Key Path Extractor",
+    "khName": "ឧបករណ៍ទាញយកផ្លូវសោ JSON",
+    "shortDescription": "List every key path in a JSON document as dot notation, JSONPath or RFC 6901 JSON Pointer.",
+    "khShortDesc": "រាយបញ្ជីផ្លូវសោទាំងអស់ក្នុងឯកសារ JSON ជាទម្រង់ចំណុច JSONPath ឬ RFC 6901 JSON Pointer។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-key-path-extractor",
+    "status": "READY",
+    "sortOrder": 187,
+    "group": "lang",
+    "keywords": "json key path extractor,json paths,dot notation paths,jsonpath list,json pointer list,extract paths",
+    "limitations": "Empty root objects, empty root arrays and single root primitives contain no child paths and return an empty list.",
+    "seoTitle": "JSON Key Path Extractor - Free Online | ShadowTools",
+    "seoDescription": "List every key path in a JSON document as dot notation, JSONPath or RFC 6901 JSON Pointer.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON",
+          "labelKh": "JSON",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"user\": {\"name\": \"Sok\"}}",
+          "example": "{\n  \"id\": 1001,\n  \"user\": {\n    \"name\": \"Sokha\",\n    \"city\": \"Phnom Penh\"\n  },\n  \"items\": [\n    { \"sku\": \"BK-1\", \"price\": 12.5 }\n  ]\n}",
+          "exampleKh": "{\n  \"id\": 1001,\n  \"user\": {\n    \"name\": \"សុខា\",\n    \"city\": \"ភ្នំពេញ\"\n  },\n  \"items\": [\n    { \"sku\": \"BK-1\", \"price\": 12.5 }\n  ]\n}"
+        },
+        {
+          "name": "format",
+          "type": "select",
+          "label": "Path format",
+          "labelKh": "ទម្រង់ផ្លូវ",
+          "default": "dot",
+          "options": [
+            {
+              "value": "dot",
+              "label": "Dot notation (user.name)",
+              "labelKh": "ទម្រង់ចំណុច (user.name)"
+            },
+            {
+              "value": "jsonpath",
+              "label": "JSONPath ($.user.name)",
+              "labelKh": "JSONPath ($.user.name)"
+            },
+            {
+              "value": "pointer",
+              "label": "JSON Pointer (/user/name)",
+              "labelKh": "JSON Pointer (/user/name)"
+            }
+          ]
+        },
+        {
+          "name": "leafOnly",
+          "type": "boolean",
+          "label": "Leaf paths only",
+          "labelKh": "តែផ្លូវចុងក្រោយ (leaf) ប៉ុណ្ណោះ",
+          "default": false
+        },
+        {
+          "name": "arrayMode",
+          "type": "select",
+          "label": "Array indexes",
+          "labelKh": "សន្ទស្សន៍អារ៉េ",
+          "default": "index",
+          "options": [
+            {
+              "value": "index",
+              "label": "Exact indexes ([0], [1])",
+              "labelKh": "សន្ទស្សន៍ជាក់លាក់ ([0], [1])"
+            },
+            {
+              "value": "wildcard",
+              "label": "Wildcard ([*]) and deduplicate",
+              "labelKh": "Wildcard ([*]) និងលុបស្ទួន"
+            }
+          ]
+        },
+        {
+          "name": "outputFormat",
+          "type": "select",
+          "label": "Output format",
+          "labelKh": "ទម្រង់លទ្ធផល",
+          "default": "lines",
+          "options": [
+            {
+              "value": "lines",
+              "label": "One path per line",
+              "labelKh": "មួយផ្លូវក្នុងមួយបន្ទាត់"
+            },
+            {
+              "value": "json",
+              "label": "JSON array",
+              "labelKh": "អារ៉េ JSON"
+            },
+            {
+              "value": "withTypes",
+              "label": "Path with value type",
+              "labelKh": "ផ្លូវជាមួយប្រភេទតម្លៃ"
+            }
+          ]
+        },
+        {
+          "name": "sort",
+          "type": "boolean",
+          "label": "Sort paths alphabetically",
+          "labelKh": "តម្រៀបផ្លូវតាមអក្ខរក្រម",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation (JSON output)",
+          "labelKh": "ចន្លោះដើមបន្ទាត់ (លទ្ធផល JSON)",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_188",
+    "slug": "json-value-replacer",
+    "categoryCode": "cat_json",
+    "name": "JSON Value Replacer",
+    "khName": "ឧបករណ៍ជំនួសតម្លៃ JSON",
+    "shortDescription": "Find and replace JSON values by exact value, substring or regular expression, optionally limited to chosen fields.",
+    "khShortDesc": "ស្វែងរក និងជំនួសតម្លៃ JSON តាមតម្លៃពិតប្រាកដ អនុអត្ថបទ ឬ regular expression ហើយអាចកំណត់ត្រឹមវាលជាក់លាក់។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-value-replacer",
+    "status": "READY",
+    "sortOrder": 188,
+    "group": "lang",
+    "keywords": "json value replacer,find and replace json,replace json value,regex replace json,update json fields",
+    "limitations": "Substring and regex modes match string values only; turn on 'Parse find & replace as JSON' in exact mode to match numbers, booleans, nulls or objects.",
+    "seoTitle": "JSON Value Replacer - Free Online | ShadowTools",
+    "seoDescription": "Find and replace JSON values by exact value, substring or regular expression, optionally limited to chosen fields.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON",
+          "labelKh": "JSON",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"status\": \"pending\"}",
+          "example": "{\n  \"orderId\": 101,\n  \"status\": \"pending\",\n  \"items\": [\n    { \"name\": \"Book\", \"status\": \"pending\" },\n    { \"name\": \"Pen\", \"status\": \"shipped\" }\n  ]\n}",
+          "exampleKh": "{\n  \"orderId\": 101,\n  \"status\": \"pending\",\n  \"items\": [\n    { \"name\": \"សៀវភៅ\", \"status\": \"pending\" },\n    { \"name\": \"ប៊ិច\", \"status\": \"shipped\" }\n  ]\n}"
+        },
+        {
+          "name": "find",
+          "type": "text",
+          "label": "Find value or pattern",
+          "labelKh": "ស្វែងរកតម្លៃ ឬលំនាំ",
+          "default": "pending",
+          "placeholder": "pending, 0, true, or null"
+        },
+        {
+          "name": "replace",
+          "type": "text",
+          "label": "Replace with",
+          "labelKh": "ជំនួសដោយ",
+          "default": "completed",
+          "placeholder": "completed, 1, or false"
+        },
+        {
+          "name": "matchMode",
+          "type": "select",
+          "label": "Match mode",
+          "labelKh": "របៀបផ្គូផ្គង",
+          "default": "exact",
+          "options": [
+            {
+              "value": "exact",
+              "label": "Exact value",
+              "labelKh": "តម្លៃពិតប្រាកដ"
+            },
+            {
+              "value": "contains",
+              "label": "Substring in strings",
+              "labelKh": "អនុអត្ថបទក្នុងអត្ថបទ"
+            },
+            {
+              "value": "regex",
+              "label": "Regular expression",
+              "labelKh": "ប្រើ regex"
+            }
+          ]
+        },
+        {
+          "name": "parseValues",
+          "type": "boolean",
+          "label": "Parse find & replace as JSON",
+          "labelKh": "អានតម្លៃស្វែងរក និងជំនួសជា JSON",
+          "default": false
+        },
+        {
+          "name": "caseSensitive",
+          "type": "boolean",
+          "label": "Case-sensitive match",
+          "labelKh": "ប្រកាន់អក្សរធំ-តូច",
+          "default": true
+        },
+        {
+          "name": "fields",
+          "type": "text",
+          "label": "Limit to fields (optional, comma-separated)",
+          "labelKh": "កំណត់ត្រឹមវាលជាក់លាក់ (ស្រេចចិត្ត បំបែកដោយក្បៀស)",
+          "default": "",
+          "placeholder": "status, state"
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_189",
+    "slug": "json-field-mapper",
+    "categoryCode": "cat_json",
+    "name": "JSON Field Mapper",
+    "khName": "ឧបករណ៍ផ្គូផ្គងវាល JSON",
+    "shortDescription": "Reshape JSON objects or arrays of objects by mapping source paths to new target paths.",
+    "khShortDesc": "រៀបចំរូបរាង JSON object ឬអារ៉េនៃ object ឡើងវិញដោយផ្គូផ្គងផ្លូវប្រភពទៅផ្លូវគោលដៅថ្មី។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-field-mapper",
+    "status": "READY",
+    "sortOrder": 189,
+    "group": "lang",
+    "keywords": "json field mapper,map json fields,reshape json,transform json schema,remap paths,rename nested keys",
+    "limitations": "Mapping rules support dot and bracket paths on objects and arrays of objects, without running arbitrary expressions or scripts.",
+    "seoTitle": "JSON Field Mapper - Free Online | ShadowTools",
+    "seoDescription": "Reshape JSON objects or arrays of objects by mapping source paths to new target paths.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON object or array",
+          "labelKh": "JSON object ឬអារ៉េ",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"id\": 1, \"address\": {\"city\": \"Phnom Penh\"}}",
+          "example": "{\n  \"id\": 1001,\n  \"name\": \"Sokha Chan\",\n  \"address\": {\n    \"city\": \"Phnom Penh\",\n    \"country\": \"Cambodia\"\n  }\n}",
+          "exampleKh": "{\n  \"id\": 1001,\n  \"name\": \"សុខា ចាន់\",\n  \"address\": {\n    \"city\": \"ភ្នំពេញ\",\n    \"country\": \"កម្ពុជា\"\n  }\n}"
+        },
+        {
+          "name": "mapping",
+          "type": "text",
+          "label": "Mapping rules (source -> target, comma-separated)",
+          "labelKh": "ច្បាប់ផ្គូផ្គង (ប្រភព -> គោលដៅ បំបែកដោយក្បៀស)",
+          "default": "id -> userId, name -> fullName, address.city -> location.city",
+          "placeholder": "id -> userId, address.city -> location.city"
+        },
+        {
+          "name": "keepUnmapped",
+          "type": "boolean",
+          "label": "Keep unmapped fields",
+          "labelKh": "រក្សាទុកវាលដែលមិនបានផ្គូផ្គង",
+          "default": false
+        },
+        {
+          "name": "missing",
+          "type": "select",
+          "label": "Missing source paths",
+          "labelKh": "ផ្លូវប្រភពដែលបាត់",
+          "default": "skip",
+          "options": [
+            {
+              "value": "skip",
+              "label": "Skip missing fields",
+              "labelKh": "រំលងវាលដែលបាត់"
+            },
+            {
+              "value": "null",
+              "label": "Set target to null",
+              "labelKh": "កំណត់គោលដៅជា null"
+            },
+            {
+              "value": "error",
+              "label": "Show error",
+              "labelKh": "បង្ហាញកំហុស"
+            }
+          ]
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_190",
+    "slug": "json-pivot",
+    "categoryCode": "cat_json",
+    "name": "JSON Pivot",
+    "khName": "បង្វិលតារាង JSON (Pivot)",
+    "shortDescription": "Turn a long JSON array of row objects into a wide cross-tabulated table with optional aggregation.",
+    "khShortDesc": "បម្លែងអារ៉េ JSON ទម្រង់វែងទៅជាតារាងទម្រង់ទូលាយ (cross-tab) ជាមួយការគណនាបូកសរុបតាមជម្រើស។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-pivot",
+    "status": "READY",
+    "sortOrder": 190,
+    "group": "lang",
+    "keywords": "json pivot,pivot table json,crosstab json,long to wide json,group and pivot",
+    "limitations": "Requires a flat array of JSON objects, and numeric aggregations such as sum or average ignore non-numeric values.",
+    "seoTitle": "JSON Pivot - Free Online | ShadowTools",
+    "seoDescription": "Turn a long JSON array of row objects into a wide cross-tabulated table with optional aggregation.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON array of objects",
+          "labelKh": "អារ៉េ JSON នៃ object",
+          "required": true,
+          "placeholder": "Paste a JSON array of objects, for example [{\"city\":\"Phnom Penh\",\"quarter\":\"Q1\",\"sales\":1200}]",
+          "example": "[\n  { \"city\": \"Phnom Penh\", \"quarter\": \"Q1\", \"sales\": 1200 },\n  { \"city\": \"Phnom Penh\", \"quarter\": \"Q2\", \"sales\": 1500 },\n  { \"city\": \"Siem Reap\", \"quarter\": \"Q1\", \"sales\": 800 },\n  { \"city\": \"Siem Reap\", \"quarter\": \"Q2\", \"sales\": 950 }\n]",
+          "exampleKh": "[\n  { \"city\": \"ភ្នំពេញ\", \"quarter\": \"Q1\", \"sales\": 1200 },\n  { \"city\": \"ភ្នំពេញ\", \"quarter\": \"Q2\", \"sales\": 1500 },\n  { \"city\": \"សៀមរាប\", \"quarter\": \"Q1\", \"sales\": 800 },\n  { \"city\": \"សៀមរាប\", \"quarter\": \"Q2\", \"sales\": 950 }\n]"
+        },
+        {
+          "name": "rowKey",
+          "type": "text",
+          "label": "Row key field(s) (comma-separated)",
+          "labelKh": "វាលសោជួរដេក (បំបែកដោយក្បៀស)",
+          "default": "city",
+          "placeholder": "city"
+        },
+        {
+          "name": "columnKey",
+          "type": "text",
+          "label": "Column key field",
+          "labelKh": "វាលសោជួរឈរ",
+          "default": "quarter",
+          "placeholder": "quarter"
+        },
+        {
+          "name": "valueKey",
+          "type": "text",
+          "label": "Value field",
+          "labelKh": "វាលតម្លៃ",
+          "default": "sales",
+          "placeholder": "sales"
+        },
+        {
+          "name": "aggregate",
+          "type": "select",
+          "label": "Aggregation for duplicate cells",
+          "labelKh": "វិធីគណនាសម្រាប់ក្រឡាស្ទួន",
+          "default": "sum",
+          "options": [
+            {
+              "value": "sum",
+              "label": "Sum",
+              "labelKh": "ផលបូក"
+            },
+            {
+              "value": "avg",
+              "label": "Average",
+              "labelKh": "មធ្យមភាគ"
+            },
+            {
+              "value": "min",
+              "label": "Minimum",
+              "labelKh": "តូចបំផុត"
+            },
+            {
+              "value": "max",
+              "label": "Maximum",
+              "labelKh": "ធំបំផុត"
+            },
+            {
+              "value": "count",
+              "label": "Count",
+              "labelKh": "រាប់ចំនួន"
+            },
+            {
+              "value": "first",
+              "label": "First value",
+              "labelKh": "តម្លៃដំបូង"
+            },
+            {
+              "value": "last",
+              "label": "Last value",
+              "labelKh": "តម្លៃចុងក្រោយ"
+            },
+            {
+              "value": "list",
+              "label": "List of all values",
+              "labelKh": "បញ្ជីតម្លៃទាំងអស់"
+            }
+          ]
+        },
+        {
+          "name": "fillMissing",
+          "type": "select",
+          "label": "Missing cells",
+          "labelKh": "ក្រឡាដែលបាត់",
+          "default": "null",
+          "options": [
+            {
+              "value": "null",
+              "label": "Fill with null",
+              "labelKh": "បំពេញដោយ null"
+            },
+            {
+              "value": "zero",
+              "label": "Fill with 0",
+              "labelKh": "បំពេញដោយ 0"
+            },
+            {
+              "value": "omit",
+              "label": "Omit key",
+              "labelKh": "មិនដាក់សោ"
+            }
+          ]
+        },
+        {
+          "name": "sortColumns",
+          "type": "boolean",
+          "label": "Sort pivoted columns alphabetically",
+          "labelKh": "តម្រៀបជួរឈរតាមអក្ខរក្រម",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "json_191",
+    "slug": "json-unpivot",
+    "categoryCode": "cat_json",
+    "name": "JSON Unpivot",
+    "khName": "ពន្លាតារាង JSON (Unpivot)",
+    "shortDescription": "Melt wide JSON objects into long key-value rows while keeping chosen identifier columns.",
+    "khShortDesc": "ពន្លា JSON object ទម្រង់ទូលាយទៅជាជួរសោ-តម្លៃទម្រង់វែង ដោយរក្សាទុកជួរឈរសម្គាល់ដែលបានជ្រើស។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "json-unpivot",
+    "status": "READY",
+    "sortOrder": 191,
+    "group": "lang",
+    "keywords": "json unpivot,melt json,wide to long json,normalize json table,unpivot columns",
+    "limitations": "Requires a JSON object or an array of objects, and the output key column name and value column name must be different.",
+    "seoTitle": "JSON Unpivot - Free Online | ShadowTools",
+    "seoDescription": "Melt wide JSON objects into long key-value rows while keeping chosen identifier columns.",
+    "related": [],
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "type": "textarea",
+          "label": "JSON object or array",
+          "labelKh": "JSON object ឬអារ៉េ",
+          "required": true,
+          "placeholder": "Paste wide JSON rows here, for example [{\"city\":\"Phnom Penh\",\"Q1\":1200,\"Q2\":1500}]",
+          "example": "[\n  { \"city\": \"Phnom Penh\", \"Q1\": 1200, \"Q2\": 1500 },\n  { \"city\": \"Siem Reap\", \"Q1\": 800, \"Q2\": 950 }\n]",
+          "exampleKh": "[\n  { \"city\": \"ភ្នំពេញ\", \"Q1\": 1200, \"Q2\": 1500 },\n  { \"city\": \"សៀមរាប\", \"Q1\": 800, \"Q2\": 950 }\n]"
+        },
+        {
+          "name": "idKeys",
+          "type": "text",
+          "label": "Identifier column(s) to keep (comma-separated)",
+          "labelKh": "ជួរឈរសម្គាល់ដែលត្រូវរក្សាទុក (បំបែកដោយក្បៀស)",
+          "default": "city",
+          "placeholder": "id, city"
+        },
+        {
+          "name": "valueKeys",
+          "type": "text",
+          "label": "Columns to unpivot (optional, empty = all others)",
+          "labelKh": "ជួរឈរដែលត្រូវពន្លា (ស្រេចចិត្ត ទទេ = ទាំងអស់ក្រៅពីសម្គាល់)",
+          "default": "",
+          "placeholder": "Q1, Q2"
+        },
+        {
+          "name": "keyField",
+          "type": "text",
+          "label": "Output key column name",
+          "labelKh": "ឈ្មោះជួរឈរសោក្នុងលទ្ធផល",
+          "default": "quarter",
+          "placeholder": "quarter"
+        },
+        {
+          "name": "valueField",
+          "type": "text",
+          "label": "Output value column name",
+          "labelKh": "ឈ្មោះជួរឈរតម្លៃក្នុងលទ្ធផល",
+          "default": "sales",
+          "placeholder": "sales"
+        },
+        {
+          "name": "skipNulls",
+          "type": "boolean",
+          "label": "Skip rows with null values",
+          "labelKh": "រំលងជួរដែលមានតម្លៃ null",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "type": "select",
+          "label": "Indentation",
+          "labelKh": "ចន្លោះដើមបន្ទាត់",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces",
+              "labelKh": "2 ដកឃ្លា"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces",
+              "labelKh": "4 ដកឃ្លា"
+            },
+            {
+              "value": "tab",
+              "label": "Tab",
+              "labelKh": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
   }
 ]

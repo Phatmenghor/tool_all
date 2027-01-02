@@ -137,7 +137,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         JsonNode json = find(dev.path("children"), "json-tools");
         assertThat(json.path("path").asText()).isEqualTo("developer-tools/json-tools");
         assertThat(json.path("childCount").asInt()).isZero();
-        assertThat(json.path("implementedTools").asInt()).isEqualTo(107);
+        assertThat(json.path("implementedTools").asInt()).isEqualTo(107 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS);
         // a category holds the usable tools of its subcategories (links to other categories add)
         int sum = 0;
         for (JsonNode sub : dev.path("children")) sum += sub.path("implementedTools").asInt();

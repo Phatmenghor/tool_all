@@ -59,7 +59,7 @@ describe("json and developer families", () => {
     const seeded = all.map((x) => x.t.slug).sort();
     const wanted = [...CLIENT_CATEGORY_SLUGS["json-tools"], ...CLIENT_CATEGORY_SLUGS["developer-tools"]].sort();
     expect(seeded).toEqual(wanted);
-    expect(all.length).toBe(161);
+    expect(all.length).toBe(208);
   });
 
   it("every tool is configured here (or by the platform pilot) with options that exist", () => {

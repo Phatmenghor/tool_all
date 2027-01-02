@@ -85,13 +85,13 @@ class CategoryApiTest extends AbstractApiTest {
                         .path("data");
         assertThat(adminCats).hasSize(6);
         assertThat(jdbc.queryForObject("select count(*) from tool_definitions where is_deleted = false", Integer.class))
-                .isEqualTo(293 + families().values().stream().mapToInt(family -> family.created().size()).sum());
+                .isEqualTo(293 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + families().values().stream().mapToInt(family -> family.created().size()).sum());
         JsonNode cats = subcategories();
         assertThat(cats).hasSize(publicSubcategories());
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
         // The legacy fixture has 18 cross-subcategory placements (21 minus the Other Dev Tools links and one duplicate).
-        assertThat(totalImpl).isEqualTo(293 + 18 + newReadyTools() + families().values().stream()
+        assertThat(totalImpl).isEqualTo(293 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + 18 + newReadyTools() + families().values().stream()
                 .mapToInt(family -> (int) java.util.stream.Stream.concat(family.linked().stream(), family.moved().stream())
                         .filter(manifest::isAvailable).count()).sum());
         MvcResult all =
@@ -100,7 +100,7 @@ class CategoryApiTest extends AbstractApiTest {
                                         .contentType(MediaType.APPLICATION_JSON)
                                         .content("{\"pageSize\":100}"))
                         .andReturn();
-        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(293 + newReadyTools());
+        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(293 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + newReadyTools());
     }
 
     @Test
@@ -282,7 +282,7 @@ class CategoryApiTest extends AbstractApiTest {
                                                 .content("{\"usableOnly\":true,\"pageSize\":100}"))
                                 .andReturn())
                         .path("data");
-        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(293 + newReadyTools());
+        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(293 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + newReadyTools());
         mvc.perform(
                         post("/api/v1/public/tools/all")
                                 .contentType(MediaType.APPLICATION_JSON)
@@ -299,6 +299,7 @@ class CategoryApiTest extends AbstractApiTest {
         assertThat(dev.path("name").asText()).isEqualTo("Developer Tools");
         // Linked tools whose primary category is elsewhere still count here: five Color tools, and Lorem Ipsum (Documents) in Data Generators.
         int expectedDeveloperTools = 172
+                + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS
                 + newDeveloperTools()
                 + (families().containsKey("color-tools") ? 5 : 0)
                 + (families().containsKey("data-generators") ? 1 : 0);
@@ -560,7 +561,7 @@ class CategoryApiTest extends AbstractApiTest {
             Map.ofEntries(
                     Map.entry("pdf-tools", new int[] {22, 0}),
                     Map.entry("image-tools", new int[] {16, 0}),
-                    Map.entry("json-tools", new int[] {103, 0}),
+                    Map.entry("json-tools", new int[] {150, 0}),
                     Map.entry("data-formats", new int[] {31, 0}),
                     Map.entry("encoding", new int[] {9, 0}),
                     Map.entry("sql-tools", new int[] {7, 0}),
@@ -610,7 +611,7 @@ class CategoryApiTest extends AbstractApiTest {
                 seen++;
             }
         }
-        assertThat(seen).isEqualTo(293 + newReadyTools());
+        assertThat(seen).isEqualTo(293 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + newReadyTools());
         Map<String, int[]> wanted = new HashMap<>(STRATEGY_BY_CATEGORY);
         families().forEach((slug, family) -> {
             int moved = (int) family.moved().stream().filter(manifest::isAvailable).count();
@@ -626,7 +627,7 @@ class CategoryApiTest extends AbstractApiTest {
         assertThat(actual.keySet()).containsExactlyInAnyOrderElementsOf(wanted.keySet());
         wanted.forEach(
                 (cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
-        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(291 + newReadyTools());
+        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(291 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + newReadyTools());
         assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(2);
     }
 
@@ -673,7 +674,7 @@ class CategoryApiTest extends AbstractApiTest {
                         "/aes-gcm-text-encryptor");
         assertThat(paths).doesNotContain("/summarize-pdf", "/optimize-pdf", "/blur-image");
         assertThat(paths.stream().filter(p -> !p.startsWith("/categories/")).count())
-                .isEqualTo(293 + newReadyTools());
+                .isEqualTo(293 + com.shadowtools.support.SeededToolFamilies.JSON_EXPANSION_TOOLS + newReadyTools());
         assertThat(paths)
                 .contains(
                         "/categories/developer-tools",
