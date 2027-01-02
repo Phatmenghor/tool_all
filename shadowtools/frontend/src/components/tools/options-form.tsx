@@ -21,6 +21,7 @@ import { OptionAssist, useOptionInput } from "./option-assist";
 import { OptionMultiSelect } from "./option-multi-select";
 import { assistKind } from "@/lib/option-assist";
 import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
+import { fallbackPlaceholder, helpTopic } from "@/lib/option-help";
 import { cn } from "@/lib/utils";
 
 export type OptionValues = Record<string, string | number | boolean | undefined>;
@@ -331,10 +332,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
       pending = undefined;
     }
     const wide =
-      field.name === firstToggle ||
-      longFields.has(field.name) ||
-      (toolInput !== null && assistKind(toolInput.slug, field.name, values) !== null) ||
-      (field.type === "textarea" && !pairedTextareaNames.has(field.name));
+      field.name === firstToggle || longFields.has(field.name) || (field.type === "textarea" && !pairedTextareaNames.has(field.name));
     if (wide) {
       fullWidth.add(field.name);
       if (pending) fullWidth.add(pending);
@@ -362,9 +360,21 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
         }
         const id = `opt-${f.name}`;
         const label = L(f.labelKh, f.label) ?? f.label;
-        const placeholder = L(f.placeholderKh, f.placeholder);
+        const ownPlaceholder = L(f.placeholderKh, f.placeholder);
         const help = L(f.helpKh, f.help);
         const example = L(f.exampleKh, f.example);
+        const placeholder = fallbackPlaceholder(
+          {
+            label,
+            placeholder: ownPlaceholder,
+            example,
+            defaultValue: f.default,
+            secret: f.type === "password",
+            help: toolInput && helpTopic(toolInput.slug, f.name),
+            kind: toolInput && assistKind(toolInput.slug, f.name, values),
+          },
+          (value) => t("optionAssist.eg", { value }),
+        );
         const err = errorMap[f.name];
         const hasValue = values[f.name] !== undefined && values[f.name] !== "";
         const showErr = Boolean(err) && (touched[f.name] || hasValue);
@@ -514,6 +524,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                 )}
                 <OptionAssist
                   name={f.name}
+                  label={label}
                   values={values}
                   value={String(values[f.name] ?? "")}
                   onPick={(v) => set(f.name, v)}

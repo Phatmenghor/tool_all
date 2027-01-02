@@ -17,18 +17,21 @@ function Form({ text }: { text: string }) {
   );
 }
 
-describe("help under an expression option", () => {
-  it("asks for input first", () => {
+describe("help for an expression option", () => {
+  it("keeps only the button inline and asks for input in the modal", () => {
     render(<Form text="" />);
-    expect(screen.getByTestId("opt-assist-expression").textContent).toContain("press Sample");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /How to use/ }));
+    expect(screen.getByRole("dialog").textContent).toContain("press Sample");
   });
 
-  it("fills the box from a field or an example", () => {
+  it("fills the box from a field chip or a modal example and shows the value", () => {
     render(<Form text='{"accounts":[{"amount":500}]}' />);
     const box = screen.getByRole("textbox") as HTMLInputElement;
-    fireEvent.click(screen.getByRole("button", { name: "sum(accounts.amount)" }));
-    expect(box.value).toBe("sum(accounts.amount)");
     fireEvent.click(screen.getByRole("button", { name: "accounts" }));
     expect(box.value).toBe("accounts");
+    fireEvent.click(screen.getByRole("button", { name: /How to use/ }));
+    fireEvent.click(screen.getByRole("button", { name: "len(accounts)" }));
+    expect(screen.getByTestId("opt-assist-value").textContent).toBe("len(accounts)");
   });
 });
