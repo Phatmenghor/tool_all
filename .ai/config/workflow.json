@@ -185,6 +185,7 @@
     "development",
     "review",
     "testing",
+    "ux-review",
     "delivery"
   ],
   "modes": {
