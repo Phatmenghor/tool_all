@@ -17,7 +17,9 @@ import {
 import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { OptionField } from "@/features/categories";
+import { OptionAssist, useOptionInput } from "./option-assist";
 import { OptionMultiSelect } from "./option-multi-select";
+import { assistKind } from "@/lib/option-assist";
 import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
 import { cn } from "@/lib/utils";
 
@@ -279,6 +281,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
   const { t, locale } = useOptionalI18n();
   const kh = locale === "kh";
   const L = (kh_: string | undefined, en: string | undefined) => (kh && kh_ && kh_.trim() ? kh_ : en);
+  const toolInput = useOptionInput();
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const markTouched = (name: string) => setTouched((prev) => (prev[name] ? prev : { ...prev, [name]: true }));
   const set = (name: string, v: string | number | boolean | undefined) => {
@@ -328,7 +331,10 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
       pending = undefined;
     }
     const wide =
-      field.name === firstToggle || longFields.has(field.name) || (field.type === "textarea" && !pairedTextareaNames.has(field.name));
+      field.name === firstToggle ||
+      longFields.has(field.name) ||
+      (toolInput !== null && assistKind(toolInput.slug, field.name, values) !== null) ||
+      (field.type === "textarea" && !pairedTextareaNames.has(field.name));
     if (wide) {
       fullWidth.add(field.name);
       if (pending) fullWidth.add(pending);
@@ -506,6 +512,13 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                     {err}
                   </AppAlert>
                 )}
+                <OptionAssist
+                  name={f.name}
+                  values={values}
+                  value={String(values[f.name] ?? "")}
+                  onPick={(v) => set(f.name, v)}
+                  disabled={disabled}
+                />
               </>
             )}
           </div>

@@ -4947,5 +4947,51 @@
     "loadingHero": "Loading hero",
     "loadingWorkspace": "Loading tool workspace",
     "loadingAccount": "Loading account"
+  },
+  "optionAssist": {
+    "fields": "Your fields:",
+    "examples": "Click to try:",
+    "more": "+{count} more",
+    "less": "Show fewer",
+    "help": "What can I write?",
+    "addInput": "Paste your data or press Sample to see its field names here.",
+    "addFile": "Add a CSV file to see its column names here.",
+    "notJson": "The input is not valid JSON yet, so its fields cannot be listed.",
+    "noFields": "No field in this input fits this option.",
+    "explain": {
+      "expression": "A small formula that calculates or checks something in your data.",
+      "condition": "A test run on every item; items that pass are kept.",
+      "jsonpath": "An address that picks values out of your JSON. It starts with $.",
+      "jmespath": "A query that picks or reshapes values from your JSON.",
+      "pointer": "The exact address of one value, starting with /.",
+      "column": "Click a column name to use it.",
+      "list": "Click names to add them, separated by commas.",
+      "name": "Click a field name to use it."
+    },
+    "syntax": {
+      "paths": "whole data, first item, that field of every item",
+      "itemFields": "fields of one item",
+      "compare": "compare",
+      "logic": "and, or, not",
+      "arithmetic": "calculate",
+      "regex": "matches a pattern",
+      "choose": "pick one of two",
+      "count": "how many",
+      "math": "total, average, smallest, largest",
+      "round": "round numbers",
+      "case": "change text",
+      "search": "look inside text",
+      "inspect": "check a value",
+      "root": "the whole data",
+      "child": "a field",
+      "index": "by position (-1 is last)",
+      "all": "every item",
+      "deep": "that field at any depth",
+      "where": "only items that pass",
+      "sort": "sort a list",
+      "pipe": "pass the result on",
+      "pointerStep": "field names and list positions",
+      "pointerEscape": "for / or ~ inside a name"
+    }
   }
 }

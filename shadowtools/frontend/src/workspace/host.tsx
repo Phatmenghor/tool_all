@@ -4,6 +4,7 @@
 import { AlertTriangle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppSkeleton } from "@/components/custom";
+import { OptionInputProvider } from "@/components/tools/option-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ToolDetail } from "@/features/categories";
 import type { ClientTool } from "@/tools/types";
@@ -155,8 +156,19 @@ function LoadedWorkspace({
   });
 
   const props: LayoutProps = { detail, engine, shape, session, runner, examples, onSample, applyExample, screen, previewMode };
-  if (screen?.Layout) return <>{screen.Layout(props)}</>;
-  if (shape.layout === "file-batch") return <FileBatchLayout {...props} />;
-  if (shape.layout === "form-result") return <FormResultLayout {...props} />;
-  return <EditorOutputLayout {...props} />;
+  const layout = screen?.Layout ? (
+    screen.Layout(props)
+  ) : shape.layout === "file-batch" ? (
+    <FileBatchLayout {...props} />
+  ) : shape.layout === "form-result" ? (
+    <FormResultLayout {...props} />
+  ) : (
+    <EditorOutputLayout {...props} />
+  );
+  const optionInput = {
+    slug: tool.slug,
+    text: shape.inputs[0] ? session.inputText(shape.inputs[0].id) : "",
+    file: session.files[0],
+  };
+  return <OptionInputProvider value={optionInput}>{layout}</OptionInputProvider>;
 }
