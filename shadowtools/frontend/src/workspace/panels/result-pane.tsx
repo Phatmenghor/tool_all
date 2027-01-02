@@ -81,7 +81,12 @@ export function ResultPane({
   const parsed = useMemo(() => (hasText ? tryParseJson(text!) : { ok: false as const }), [hasText, text]);
   // One-line JSON (a minifier or canonicalizer) can be read indented; Copy and Download keep the exact result.
   const indented = useMemo(() => (hasText && !text!.trim().includes("\n") ? formatJsonText(text!) : text), [hasText, text]);
-  const canFormat = indented !== text;
+  // A curl command is written over several lines; it can also be read as one.
+  const oneLine = useMemo(
+    () => (hasText && text!.startsWith("curl ") && text!.includes(" \\\n") ? text!.replace(/ \\\n\s*/g, " ") : null),
+    [hasText, text],
+  );
+  const canFormat = indented !== text || oneLine !== null;
   const table = useMemo(() => (parsed.ok ? toTable(parsed.value) : null), [parsed]);
   const sourceText = shape.inputs[0] ? session.inputText(shape.inputs[0].id) : "";
   const diff = useMemo(() => {
@@ -176,16 +181,12 @@ export function ResultPane({
     ) : (
       downloadMenu
     );
-  const actions = output ? (
-    <>
-      {canFormat && view === "result" && (
-        <PaneButton icon={<Braces />} onClick={() => setFormatted((on) => !on)} testId="result-format">
-          {t(formatted ? "studio.view.raw" : "studio.format")}
-        </PaneButton>
-      )}
-      {(hasText || (report && !fileOnly)) && downloadMenu}
-    </>
-  ) : null;
+  const formatButton = output && canFormat && view === "result" && (
+    <PaneButton icon={<Braces />} onClick={() => setFormatted((on) => !on)} testId="result-format">
+      {t(!formatted ? "studio.format" : oneLine !== null ? "studio.oneLine" : "studio.view.raw")}
+    </PaneButton>
+  );
+  const actions = output ? <>{(hasText || (report && !fileOnly)) && downloadMenu}</> : null;
 
   const hasTabs = Boolean(output) && views.length > 1;
   const tabs = hasTabs && (
@@ -282,7 +283,7 @@ export function ResultPane({
         <DiffView lines={diff} />
       ) : (
         <CodeView
-          text={formatted && canFormat ? indented! : text!}
+          text={formatted ? indented! : (oneLine ?? text!)}
           language={shape.outputLanguage}
           aria-label={label ?? outputLabelOf(engine, locale, t)}
           data-testid="result-code"
@@ -295,7 +296,12 @@ export function ResultPane({
   return (
     <PaneFrame
       label={label ?? outputLabelOf(engine, locale, t)}
-      actions={primaryAction}
+      actions={
+        <>
+          {formatButton}
+          {primaryAction}
+        </>
+      }
       secondaryActions={actions}
       testId="result-pane"
       hideHeader={hideHeader}

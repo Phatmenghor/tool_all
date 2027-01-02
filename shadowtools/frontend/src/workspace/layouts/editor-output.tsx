@@ -1,6 +1,7 @@
 "use client";
 
 /* Editor on the left, result on the right. For tools that read text and write text: the JSON, developer, text and CSV families. */
+import { HeaderSelect } from "@/components/tools/header-presets";
 import { useState } from "react";
 import { OptionsForm } from "@/components/tools/options-form";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
@@ -15,6 +16,7 @@ import { RunBar } from "../panels/run-bar";
 import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
 import { useOptionsColumn } from "../shell/options-column";
+import { ResizablePanels } from "../shell/resizable-panels";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { MAX_TEXT } from "../hooks/use-tool-runner";
 
@@ -40,6 +42,7 @@ export function EditorOutputLayout(props: LayoutProps) {
 
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
   const options = useOptionsColumn(props);
+  const [inputSplit, setInputSplit] = useState(50);
 
   const inputLabel = (i: number) => {
     const spec = shape.inputs[i];
@@ -72,10 +75,47 @@ export function EditorOutputLayout(props: LayoutProps) {
     </div>
   ) : null;
 
+  const editor = (spec: (typeof shape.inputs)[number], i: number) => (
+    <InputEditor
+      key={spec.id}
+      id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
+      label={inputLabel(i)}
+      value={session.inputText(spec.id)}
+      onChange={(v) => session.setInputText(spec.id, v)}
+      language={languageOf(spec, i)}
+      autoFormat={!keepsLayout(detail.tool.slug)}
+      placeholder={
+        spec.kind === "field"
+          ? kh && spec.field.placeholderKh?.trim()
+            ? spec.field.placeholderKh
+            : spec.field.placeholder
+          : dbPlaceholder ||
+            (dbLabel && dbLabel.length > 36 ? dbLabel : undefined) ||
+            engine.inputPlaceholder ||
+            t("workspace.inputPlaceholder")
+      }
+      onSample={i === 0 ? (onSample ?? undefined) : undefined}
+      maxChars={MAX_TEXT}
+      disabled={runner.running && !shape.live}
+    />
+  );
+
+  const headers = shape.inputs.find((i) => i.kind === "field" && i.field.name === "headers");
+
   const input = (
     <div className="flex h-full min-h-0 flex-col">
       {screen?.panels?.inputNotice?.(props)}
       {assist}
+      {/* Without the options column (narrow screens) the header list sits above the boxes. */}
+      {!options && headers && (
+        <div className="shrink-0 border-b border-border/60 p-3">
+          <HeaderSelect
+            value={session.inputText(headers.id)}
+            onChange={(v) => session.setInputText(headers.id, v)}
+            disabled={runner.running && !shape.live}
+          />
+        </div>
+      )}
       {/* One scroll area: on a short screen many fields must not squeeze the input out from under the Run bar. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {!options && shape.inlineFields.length > 0 && (
@@ -90,34 +130,26 @@ export function EditorOutputLayout(props: LayoutProps) {
           </div>
         )}
         <div className="flex min-h-[10rem] flex-1 flex-col divide-y divide-border/60 overflow-y-auto">
-          {CustomInput
-            ? CustomInput(props)
-            : shape.inputs.map((spec, i) => (
-                // With several boxes a short one must still hold its placeholder above the Upload button.
-                <div key={spec.id} className={shape.inputs.length > 1 ? "min-h-[11rem] flex-1" : "min-h-[7rem] flex-1"}>
-                  <InputEditor
-                    id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
-                    label={inputLabel(i)}
-                    value={session.inputText(spec.id)}
-                    onChange={(v) => session.setInputText(spec.id, v)}
-                    language={languageOf(spec, i)}
-                    autoFormat={!keepsLayout(detail.tool.slug)}
-                    placeholder={
-                      spec.kind === "field"
-                        ? kh && spec.field.placeholderKh?.trim()
-                          ? spec.field.placeholderKh
-                          : spec.field.placeholder
-                        : dbPlaceholder ||
-                          (dbLabel && dbLabel.length > 36 ? dbLabel : undefined) ||
-                          engine.inputPlaceholder ||
-                          t("workspace.inputPlaceholder")
-                    }
-                    onSample={i === 0 ? (onSample ?? undefined) : undefined}
-                    maxChars={MAX_TEXT}
-                    disabled={runner.running && !shape.live}
-                  />
-                </div>
-              ))}
+          {CustomInput ? (
+            CustomInput(props)
+          ) : shape.inputs.length === 2 ? (
+            // Two boxes: the divider between them sets how tall each one is.
+            <ResizablePanels
+              stacked
+              split={inputSplit}
+              onSplit={setInputSplit}
+              label={t("studio.resize")}
+              className="min-h-[22rem]"
+              first={<div className="h-full">{editor(shape.inputs[0], 0)}</div>}
+              second={<div className="h-full">{editor(shape.inputs[1], 1)}</div>}
+            />
+          ) : (
+            shape.inputs.map((spec, i) => (
+              <div key={spec.id} className={shape.inputs.length > 1 ? "min-h-[11rem] flex-1" : "min-h-[7rem] flex-1"}>
+                {editor(spec, i)}
+              </div>
+            ))
+          )}
         </div>
       </div>
       {(!shape.live || shape.regenerate || runner.reason) && <RunBar shape={shape} session={session} runner={runner} />}

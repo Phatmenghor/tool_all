@@ -11,6 +11,7 @@ import { useMobileResult, useResultInView } from "../hooks/use-mobile-result";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
 import { useToolLayout } from "../state/hooks";
 import { dataPlace } from "../lib/server-backed";
+import { PaneButton } from "../panels/pane-button";
 import { OptionsAside } from "./options-aside";
 import { ResizablePanels } from "./resizable-panels";
 
@@ -70,7 +71,7 @@ export function WorkspaceShell({
   const { t } = useOptionalI18n();
   const mobile = useMediaQuery(MOBILE_QUERY);
   const [layout, setLayout] = useToolLayout(slug);
-  const focus = layout.focus && !previewMode;
+  const focus = layout.focus;
   const place = dataPlace(slug);
   const exitFocus = useCallback(() => setLayout({ focus: false }), [setLayout]);
   const opener = useRef<HTMLButtonElement>(null);
@@ -171,17 +172,18 @@ export function WorkspaceShell({
               <SlidersHorizontal aria-hidden="true" />
             </AppIconButton>
           )}
-          {!previewMode && !focus && (
-            <AppIconButton
+          {!focus && (
+            <PaneButton
               ref={opener}
-              label={t("studio.focus")}
-              className="h-[var(--control-sm)] w-[var(--control-sm)]"
+              icon={<Maximize2 aria-hidden="true" />}
               onClick={() => setLayout({ focus: true })}
               aria-haspopup="dialog"
-              data-testid="focus-button"
+              aria-label={t("studio.focus")}
+              title={t("studio.focus")}
+              testId="focus-button"
             >
-              <Maximize2 aria-hidden="true" />
-            </AppIconButton>
+              {t("previewModal.fullscreen")}
+            </PaneButton>
           )}
         </div>
       </header>

@@ -380,7 +380,8 @@ const jmespathTool: Fn = (o) => {
   const expr = (o.str("query", "", true) ?? "").trim();
   let r: unknown;
   try {
-    r = jmespath.search(value as never, expr);
+    // The query box is shared with JSONPath, so its leading "$" is accepted here too.
+    r = jmespath.search(value as never, expr === "$" ? "@" : expr.replace(/^\$(?:\.(?!\.)|(?=\[))/, ""));
   } catch (e) {
     throw E("INVALID_JMESPATH", `Enter a valid JMESPath expression: ${e instanceof Error ? e.message.slice(0, 160) : "not valid"}`);
   }

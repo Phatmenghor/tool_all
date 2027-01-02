@@ -1,6 +1,7 @@
 "use client";
 
 /** Options form component (tools area). */
+import { HeaderSelect } from "./header-presets";
 import { useState } from "react";
 import { z } from "zod";
 import {
@@ -463,21 +464,26 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                     className={cn("w-full max-w-none", showErr && "border-destructive focus:ring-destructive/30")}
                   />
                 ) : f.type === "textarea" ? (
-                  <AppTextarea
-                    id={id}
-                    rows={f.rows ?? 8}
-                    placeholder={placeholder ?? t("common.enter", { label: label.toLowerCase() })}
-                    value={String(values[f.name] ?? "")}
-                    onChange={(e) => set(f.name, e.target.value)}
-                    onBlur={() => markTouched(f.name)}
-                    disabled={disabled}
-                    spellCheck={false}
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    aria-invalid={showErr || undefined}
-                    aria-describedby={describedBy}
-                    className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed"
-                  />
+                  <>
+                    {f.name === "headers" && (
+                      <HeaderSelect value={String(values[f.name] ?? "")} onChange={(v) => set(f.name, v)} disabled={disabled} />
+                    )}
+                    <AppTextarea
+                      id={id}
+                      rows={f.rows ?? 8}
+                      placeholder={placeholder ?? t("common.enter", { label: label.toLowerCase() })}
+                      value={String(values[f.name] ?? "")}
+                      onChange={(e) => set(f.name, e.target.value)}
+                      onBlur={() => markTouched(f.name)}
+                      disabled={disabled}
+                      spellCheck={false}
+                      autoCapitalize="off"
+                      autoCorrect="off"
+                      aria-invalid={showErr || undefined}
+                      aria-describedby={describedBy}
+                      className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed"
+                    />
+                  </>
                 ) : f.type === "color" ? (
                   <AppColorInput
                     id={id}

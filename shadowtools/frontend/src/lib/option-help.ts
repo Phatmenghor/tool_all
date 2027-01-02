@@ -5,168 +5,92 @@ import type { AssistKind } from "./option-assist";
 export interface HelpTopic {
   /** Message key under optionAssist.explain. */
   explain: string;
-  /** Code, and the message key under optionAssist.syntax that says what it does. */
-  syntax: [string, string][];
-  examples: string[];
+  /** Ready values: the code, and the message key under optionAssist.row that says what it does. */
+  rows: [string, string][];
 }
 
-const topic = (explain: string, syntax: [string, string][], examples: string[] = []): HelpTopic => ({ explain, syntax, examples });
+const topic = (explain: string, ...rows: [string, string][]): HelpTopic => ({ explain, rows });
 
 const REGEX = topic(
   "regex",
-  [
-    ["\\d  \\w  \\s  .", "reClass"],
-    ["+  *  ?  {2,4}", "reRepeat"],
-    ["[a-z0-9]  [^ ]", "reSet"],
-    ["^  $", "reEnds"],
-    ["(a|b)", "reGroup"],
-    ["(?P<name>\\w+)", "reNamed"],
-    ["\\.  \\(  \\?", "reEscape"],
-  ],
-  ["\\d{3}-\\d{4}", "(?P<user>\\w+)@(\\w+)\\.com", "^\\s*$", "colou?r"],
+  ["\\d+", "reNumbers"],
+  ["[\\w.+-]+@[\\w-]+\\.\\w+", "reEmails"],
+  ["(?P<user>\\w+)@(\\w+)\\.com", "reNamed"],
+  ["https?://\\S+", "reLinks"],
+  ["\\d{3}-\\d{4}", "rePhone"],
+  ["^.+$", "reLines"],
+  ["\\b[A-Z]\\w*", "reCapital"],
+  ["colou?r", "reOptional"],
 );
 const REPLACEMENT = topic(
   "replacement",
-  [
-    ["$1  \\1", "group"],
-    ["$<name>  \\g<name>", "namedGroup"],
-    ["$&", "wholeMatch"],
-    ["$$", "dollar"],
-  ],
-  ["$1", "$2 at $1", "[$&]"],
+  ["[$&]", "wholeMatch"],
+  ["$1", "group"],
+  ["$2 $1", "swap"],
+  ["\\g<user>", "namedGroup"],
+  ["$$1", "dollar"],
 );
 const CRON = topic(
   "cron",
-  [
-    ["* * * * *", "cronFields"],
-    ["*/30 * * * * *", "cronSeconds"],
-    ["*", "cronAny"],
-    ["1,15", "cronList"],
-    ["9-17", "cronRange"],
-    ["*/15", "cronStep"],
-    ["jan-dec  sun-sat", "cronNames"],
-    ["@hourly @daily @weekly @monthly @yearly", "cronMacro"],
-  ],
-  ["*/15 * * * *", "0 9 * * mon-fri", "30 2 1 * *", "@daily"],
+  ["*/15 * * * *", "every15"],
+  ["0 * * * *", "hourly"],
+  ["30 2 * * *", "dailyAt"],
+  ["0 9 * * mon-fri", "weekdays"],
+  ["0 0 1 * *", "monthly"],
+  ["0 8,12,18 * * *", "threeTimes"],
+  ["0 9-17 * * *", "officeHours"],
+  ["*/30 * * * * *", "seconds30"],
+  ["@daily", "daily"],
+  ["@weekly", "weekly"],
 );
 const TIMESTAMP = topic(
   "timestamp",
-  [
-    ["1700000000", "unixSeconds"],
-    ["1700000000000", "unixMillis"],
-    ["2026-01-31T08:30:00Z", "isoDate"],
-    ["now", "now"],
-  ],
-  ["now", "1700000000", "2026-01-31T08:30:00Z"],
+  ["now", "now"],
+  ["1700000000", "unixSeconds"],
+  ["1700000000000", "unixMillis"],
+  ["2026-01-31T08:30:00Z", "isoDate"],
 );
 const CALCULATION = topic(
   "calculation",
-  [
-    ["+ - * / %  //", "arithmetic"],
-    ["^  **", "power"],
-    ["( )", "brackets"],
-    ["sqrt cbrt abs round floor ceil", "round"],
-    ["sin cos tan ln log log2 log10 exp", "mathFns"],
-    ["fact comb perm gcd lcm min max pow", "moreFns"],
-    ["pi  e  tau", "constants"],
-  ],
-  ["(12 + 8) * 3 / 4", "sqrt(144) + 2^10", "round(pi * 5^2, 2)", "max(3, 9, 4)"],
+  ["(12 + 8) * 3 / 4", "brackets"],
+  ["sqrt(144) + 2^10", "rootPower"],
+  ["1500 * 7%10", "remainder"],
+  ["round(pi * 5^2, 2)", "circle"],
+  ["max(3, 9, 4)", "largest"],
+  ["factorial(5)", "factorial"],
+  ["sin(30)", "sine"],
+  ["log10(1000)", "logarithm"],
 );
-const CLOCK = topic(
-  "clock",
-  [
-    ["90", "seconds"],
-    ["1:30", "minSec"],
-    ["1:02:03.5", "hourMinSec"],
-  ],
-  ["0:30", "1:45", "90"],
-);
-const DATE = topic("date", [["YYYY-MM-DD", "isoDate"]], ["2026-01-31", "2026-12-25"]);
-const DATETIME = topic(
-  "dateTime",
-  [
-    ["YYYY-MM-DD", "isoDate"],
-    ["YYYY-MM-DD HH:MM", "isoDateTime"],
-  ],
-  ["2026-01-31 09:30", "2026-12-31 23:59"],
-);
-const TIME = topic("time", [["HH:MM", "hourMin"]], ["08:30", "17:00"]);
-const HOLIDAYS = topic("holidays", [["YYYY-MM-DD", "holidayLine"]], ["2026-12-25 Christmas\n2027-01-01 New Year"]);
-const ZONES = topic("zones", [["Area/City", "zoneLine"]], ["Asia/Phnom_Penh\nEurope/London", "America/New_York\nAsia/Tokyo"]);
-const RATIO = topic("ratio", [["5:7  5x7  5/7", "ratio"]], ["5:7", "21:9"]);
-const COLOR = topic(
-  "color",
-  [
-    ["#1e90ff  #fff", "hex"],
-    ["rgb(30, 144, 255)", "rgb"],
-    ["hsl(210, 100%, 56%)", "hsl"],
-  ],
-  ["#1e90ff", "rgb(30, 144, 255)", "hsl(210, 100%, 56%)"],
-);
-const STOPS = topic(
-  "stops",
-  [
-    ["#ff512f", "stopColor"],
-    ["#ff512f 40%", "stopAt"],
-  ],
-  ["#ff512f\n#dd2476", "#000000 0%\n#1e90ff 60%\n#ffffff 100%"],
-);
-const COLOR_LIST = topic(
-  "colorList",
-  [
-    ["#1e90ff", "onePerLine"],
-    ["Brand #1e90ff", "namedColor"],
-  ],
-  ["Brand #1e90ff\nText #222222\nPaper #ffffff"],
-);
-const OPERATIONS = topic("operations", [["count, sum, avg, min, max", "operations"]], ["count", "count,sum,avg", "min,max"]);
-const RENAME = topic(
-  "rename",
-  [
-    ["old=new", "onePerLine"],
-    ["old -> new   old: new", "renameAlso"],
-  ],
-  ["name=fullName\nemail=mail"],
-);
+const CLOCK = topic("clock", ["0:30", "half"], ["90", "seconds90"], ["1:45", "minSec"], ["1:02:03.5", "hourMinSec"]);
+const DATE = topic("date", ["2026-01-31", "isoDate"], ["2026-12-25", "isoDate"]);
+const DATETIME = topic("dateTime", ["2026-01-31 09:30", "isoDateTime"], ["2026-12-31 23:59", "yearEnd"], ["2026-12-31", "isoDate"]);
+const TIME = topic("time", ["08:30", "morning"], ["17:00", "evening"]);
+const HOLIDAYS = topic("holidays", ["2026-12-25 Christmas\n2027-01-01 New Year", "holidayLines"]);
+const ZONES = topic("zones", ["Asia/Phnom_Penh\nEurope/London", "zonesTwo"], ["America/New_York\nAsia/Tokyo", "zonesTwo"]);
+const RATIO = topic("ratio", ["5:7", "portrait"], ["21:9", "cinema"]);
+const COLOR = topic("color", ["#1e90ff", "hex"], ["rgb(30, 144, 255)", "rgb"], ["hsl(210, 100%, 56%)", "hsl"]);
+const STOPS = topic("stops", ["#ff512f\n#dd2476", "twoColors"], ["#000000 0%\n#1e90ff 60%\n#ffffff 100%", "stopAt"]);
+const COLOR_LIST = topic("colorList", ["Brand #1e90ff\nText #222222\nPaper #ffffff", "namedColor"]);
+const OPERATIONS = topic("operations", ["count", "count"], ["count,sum,avg", "sumAvg"], ["min,max", "minMax"]);
+const RENAME = topic("rename", ["name=fullName", "renameOne"], ["name=fullName\nemail=mail", "renameTwo"], ["id -> userId", "renameArrow"]);
 const FIELD_TYPES = topic(
   "fieldTypes",
-  [
-    ["name:type", "onePerLine"],
-    ["id uuid name first last email phone city country", "typesPeople"],
-    ["boolean int float age date datetime word text url color", "typesOther"],
-  ],
-  ["id:id\nname:name\nemail:email", "userId:uuid\njoined:date\nactive:boolean"],
+  ["id:id\nname:name\nemail:email", "people"],
+  ["userId:uuid\njoined:date\nactive:boolean", "records"],
+  ["age:age\nscore:float\ncity:city", "numbers"],
 );
 const PATCH = topic(
   "jsonPatch",
-  [
-    ['{"op":"add","path":"/a","value":1}', "patchAdd"],
-    ['{"op":"replace","path":"/a","value":2}', "patchReplace"],
-    ['{"op":"remove","path":"/a"}', "patchRemove"],
-    ['{"op":"move","from":"/a","path":"/b"}', "patchMove"],
-    ["copy  test", "patchOther"],
-  ],
-  ['[{"op":"replace","path":"/name","value":"New"}]', '[{"op":"add","path":"/note","value":"Hi"}]'],
+  ['[{"op":"add","path":"/note","value":"Hi"}]', "patchAdd"],
+  ['[{"op":"replace","path":"/name","value":"New"}]', "patchReplace"],
+  ['[{"op":"remove","path":"/name"}]', "patchRemove"],
+  ['[{"op":"move","from":"/name","path":"/title"}]', "patchMove"],
 );
-const MERGE_PATCH = topic(
-  "mergePatch",
-  [
-    ['{"name":"New"}', "mergeSet"],
-    ['{"note":null}', "mergeRemove"],
-  ],
-  ['{"name":"New","note":null}'],
-);
-const HEADERS = topic("headers", [["Name: value", "onePerLine"]], ["Authorization: Bearer TOKEN", "X-Request-Id: 123"]);
-const NULL_WORDS = topic("nullWords", [["N/A, null, -", "commaList"]], ["N/A, null, -"]);
-const CSV_VALUE = topic("csvValue", [
-  ["Phnom Penh", "csvText"],
-  ["100", "csvNumber"],
-  ["^A.*n$", "csvRegex"],
-]);
-const FIND = topic("find", [
-  ["plain / word", "findPlain"],
-  ["regex:  \\d+  colou?r", "findRegex"],
-]);
+const MERGE_PATCH = topic("mergePatch", ['{"name":"New"}', "mergeSet"], ['{"note":null}', "mergeRemove"]);
+const HEADERS = topic("headers", ["Authorization: Bearer TOKEN", "token"], ["X-Request-Id: 123", "requestId"]);
+const NULL_WORDS = topic("nullWords", ["N/A, null, -", "commaList"]);
+const CSV_VALUE = topic("csvValue", ["Phnom Penh", "csvText"], ["30", "csvNumber"], ["^S.*p$", "csvRegex"]);
+const FIND = topic("find", ["Phnom", "findPlain"], ["\\d+", "findRegex"]);
 
 const clocks = { start: CLOCK, end: CLOCK };
 
@@ -232,7 +156,7 @@ export function fallbackPlaceholder(
     jmespath: "items[*].name",
     pointer: "/items/0/name",
   };
-  const first = [input.example, input.help?.examples[0], input.kind ? syntax[input.kind] : undefined, input.defaultValue]
+  const first = [input.example, input.help?.rows[0]?.[0], input.kind ? syntax[input.kind] : undefined, input.defaultValue]
     .map((v) => (typeof v === "string" || typeof v === "number" ? String(v).trim().split("\n")[0] : ""))
     .find(Boolean);
   if (!first) return undefined;

@@ -61,9 +61,28 @@ export function assistKind(slug: string, name: string, values: Record<string, un
 export const isListKind = (k: AssistKind) => k.endsWith("List");
 export const isCsvKind = (k: AssistKind) => k.startsWith("csv");
 
+export type RowGroup = "pick" | "calculate" | "compare" | "text" | "check" | "combine" | "sort";
+
+/** One ready-to-run line: the code, and the message key under optionAssist.row that says what it does. */
+export interface Row {
+  code: string;
+  desc: string;
+  group: RowGroup;
+}
+
 export interface Suggestions {
   fields: string[];
-  examples: string[];
+  rows: Row[];
+}
+
+/** Used when neither the visitor nor the tool has data: query tools read the object, the rest read its list. */
+export function fallbackSample(kind: AssistKind): string {
+  const items = [
+    { id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, active: true },
+    { id: 2, name: "Dara", city: "Siem Reap", price: 7, active: false },
+  ];
+  const doc = ["expression", "jsonpath", "jmespath", "pointer", "anyName", "nameList", "leafNameList", "nameOrPathList"].includes(kind);
+  return JSON.stringify(doc ? { shop: "ShadowTools", items } : items, null, 2);
 }
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
@@ -166,60 +185,101 @@ const named = (found: Found[], make: (s: Seg[]) => string | null): Named[] =>
     return path ? [{ path, value: f.value }] : [];
   });
 
-/** Comparisons and counts built from real fields, for the two expression boxes. */
-function expressionExamples(found: Found[], list: Named[]): string[] {
-  const numList = found.find((f) => f.segs.includes(ITEM) && typeof f.value === "number" && expressionPath(f.segs));
+const row = (group: RowGroup, code: string, desc: string): Row => ({ group, code, desc });
+const q = (v: Json) => JSON.stringify(v);
+const first = (v: Json) => Array.from(v as string)[0];
+const last = (v: Json) => Array.from(v as string).slice(-1)[0];
+
+/** Ready lines built from real fields, for the two expression boxes. `list` is in the box's own path syntax. */
+function expressionRows(list: Named[], numList: Named | undefined, condition: boolean): Row[] {
+  const scalars = list.filter((f) => isSimple(f.value) && !f.path.includes("$."));
+  const inList = (f: Named) => Boolean(numList) && f.path === numList!.path;
+  const num = scalars.find((f) => typeof f.value === "number" && !inList(f));
+  const text = scalars.find((f) => str(f.value) && !inList(f));
+  const bool = scalars.find((f) => typeof f.value === "boolean");
   const arr = list.find((f) => Array.isArray(f.value));
-  const num = list.find((f, i) => typeof f.value === "number" && !found[i]?.segs.includes(ITEM));
-  const text = list.find((f) => str(f.value));
-  const bool = list.find((f) => typeof f.value === "boolean");
-  const out: string[] = [];
-  if (arr) out.push(`len(${arr.path})`);
-  if (numList) {
-    const p = expressionPath(numList.segs)!;
-    out.push(`sum(${p})`, `sum(${p}) > ${half(numList.value as number)}`, `max(${p})`);
-  }
-  if (num) out.push(`${num.path} > ${half(num.value as number)}`);
-  if (text) out.push(`${text.path} == ${JSON.stringify(text.value)}`, `upper(${text.path})`);
-  if (bool) out.push(`${bool.path} == ${String(bool.value)}`);
-  return unique(out).slice(0, 5);
-}
-
-function conditionExamples(list: Named[]): string[] {
-  const num = list.find((f) => typeof f.value === "number");
-  const text = list.find((f) => str(f.value));
-  const bool = list.find((f) => typeof f.value === "boolean");
-  const a = num && `${num.path} >= ${num.value as number}`;
-  const b = text && `${text.path} == ${JSON.stringify(text.value)}`;
-  const c = text && `contains(${text.path}, ${JSON.stringify(Array.from(text.value as string)[0])})`;
-  const d = bool && `${bool.path} == ${String(bool.value)}`;
-  return [a, b, a && b && `${a} && ${b}`, c, d].filter((x): x is string => Boolean(x)).slice(0, 4);
-}
-
-function queryExamples(kind: "jsonpath" | "jmespath", found: Found[]): string[] {
-  const make = kind === "jsonpath" ? jsonPathOf : jmesPathOf;
-  const inList = found.filter((f) => f.segs.includes(ITEM) && make(f.segs));
-  const num = inList.find((f) => typeof f.value === "number" && f.segs.indexOf(ITEM) === f.segs.length - 2);
-  const pick = num ?? inList.find((f) => f.segs.indexOf(ITEM) === f.segs.length - 2);
-  const out: string[] = [];
-  if (pick) {
-    const list = pick.segs.slice(0, pick.segs.indexOf(ITEM));
-    const key = pick.segs[pick.segs.length - 1] as string;
-    const base = list.length ? make(list)! : kind === "jsonpath" ? "$" : "";
-    out.push(make(pick.segs)!, `${base}[0]`);
-    if (num && IDENT.test(key)) {
-      const limit = half(num.value as number);
-      out.push(kind === "jsonpath" ? `${base}[?(@.${key} >= ${limit})]` : `${base}[?${key} >= \`${limit}\`]`);
-      if (kind === "jsonpath") out.push(`$..${key}`);
-      else out.push(`sum(${make(pick.segs)})`);
+  const obj = list.find((f) => isObj(f.value));
+  const rows: (Row | false | undefined)[] = [];
+  const n = num?.value as number;
+  if (!condition) {
+    rows.push(...list.map((f) => row("pick", f.path, Array.isArray(f.value) ? "wholeList" : "value")));
+    if (numList) {
+      const p = numList.path;
+      const h = half(numList.value as number);
+      rows.push(
+        row("calculate", `sum(${p})`, "sum"),
+        row("calculate", `avg(${p})`, "avg"),
+        row("calculate", `max(${p})`, "max"),
+        row("calculate", `min(${p})`, "min"),
+        row("compare", `sum(${p}) > ${h}`, "greater"),
+      );
     }
-    if (kind === "jmespath") out.push(`length(${base || "@"})`);
-  } else {
-    const first = found.find((f) => make(f.segs));
-    if (first) out.push(make(first.segs)!);
-    out.push(kind === "jsonpath" ? "$.*" : "keys(@)");
+    if (arr) rows.push(row("calculate", `len(${arr.path})`, "count"));
+    if (num) rows.push(row("calculate", `${num.path} * 2`, "times"));
   }
-  return unique(out).slice(0, 5);
+  rows.push(
+    num && row("compare", `${num.path} >= ${n}`, "atLeast"),
+    num && row("compare", `${num.path} > ${half(n)}`, "greater"),
+    text && row("compare", `${text.path} == ${q(text.value)}`, "equals"),
+    text && row("compare", `${text.path} != ${q(text.value)}`, "notEquals"),
+    bool && row("compare", `${bool.path} == ${String(bool.value)}`, "equals"),
+    text && row("text", `contains(${text.path}, ${q(first(text.value))})`, "contains"),
+    text && row("text", `startsWith(${text.path}, ${q(first(text.value))})`, "starts"),
+    text && row("text", `endsWith(${text.path}, ${q(last(text.value))})`, "ends"),
+    text && /^[A-Za-z0-9]/.test(text.value as string) && row("text", `${text.path} =~ ${q("^" + first(text.value))}`, "pattern"),
+    !condition && text && row("text", `upper(${text.path})`, "upper"),
+    num && text && row("combine", `${num.path} >= ${n} && ${text.path} == ${q(text.value)}`, "and"),
+    num && text && row("combine", `${num.path} > ${n} || ${text.path} == ${q(text.value)}`, "or"),
+    text && row("combine", `!contains(${text.path}, ${q(first(text.value))})`, "not"),
+    !condition && num && row("combine", `${num.path} > ${half(n)} ? "high" : "low"`, "choose"),
+    (num ?? text) && row("check", `exists(${(num ?? text)!.path})`, "exists"),
+    !condition && (num ?? text) && row("check", `type(${(num ?? text)!.path})`, "type"),
+    !condition && obj && row("check", `keys(${obj.path})`, "keys"),
+  );
+  return rows.filter((r): r is Row => Boolean(r));
+}
+
+function queryRows(kind: "jsonpath" | "jmespath", found: Found[]): Row[] {
+  const make = kind === "jsonpath" ? jsonPathOf : jmesPathOf;
+  const rows: Row[] = named(found, make).map((f) => row("pick", f.path, f.path.includes("[*]") ? "everyItem" : "value"));
+  const inList = found.filter((f) => f.segs.includes(ITEM) && f.segs.indexOf(ITEM) === f.segs.length - 2 && make(f.segs));
+  const num = inList.find((f) => typeof f.value === "number");
+  const anchor = num ?? inList[0];
+  if (!anchor) return rows;
+  const segs = anchor.segs.slice(0, anchor.segs.indexOf(ITEM));
+  const text = inList.find((f) => str(f.value) && JSON.stringify(f.segs.slice(0, -2)) === JSON.stringify(anchor.segs.slice(0, -2)));
+  const base = segs.length ? make(segs)! : kind === "jsonpath" ? "$" : "";
+  rows.push(row("pick", `${base}[0]`, "firstItem"), row("pick", `${base}[-1]`, "lastItem"), row("pick", `${base}[0:2]`, "firstTwo"));
+  const name = (f: Found) => f.segs[f.segs.length - 1] as string;
+  if (num && IDENT.test(name(num))) {
+    const k = name(num);
+    const h = half(num.value as number);
+    const all = make(num.segs)!;
+    if (kind === "jsonpath") {
+      rows.push(row("compare", `${base}[?(@.${k} >= ${h})]`, "whereAtLeast"), row("pick", `$..${k}`, "deep"));
+    } else {
+      rows.push(
+        row("compare", `${base}[?${k} >= \`${h}\`]`, "whereAtLeast"),
+        row("calculate", `sum(${all})`, "sum"),
+        row("calculate", `avg(${all})`, "avg"),
+        row("calculate", `max(${all})`, "max"),
+        row("calculate", `min(${all})`, "min"),
+        row("sort", `sort_by(${base || "@"}, &${k})`, "sortBy"),
+        row("sort", `max_by(${base || "@"}, &${k})`, "maxBy"),
+        row("sort", `${all} | [0]`, "pipe"),
+      );
+    }
+  }
+  if (text && IDENT.test(name(text))) {
+    const k = name(text);
+    rows.push(
+      kind === "jsonpath"
+        ? row("compare", `${base}[?(@.${k} == ${q(text.value)})]`, "whereEquals")
+        : row("compare", `${base}[?${k} == '${text.value as string}']`, "whereEquals"),
+    );
+  }
+  if (kind === "jmespath") rows.push(row("calculate", `length(${base || "@"})`, "count"));
+  return rows;
 }
 
 /** Column names the way the table and SQL tools build them: nested objects joined with a dot. */
@@ -240,7 +300,9 @@ function tableColumns(root: Json): string[] {
 }
 
 const listable = (name: string) => name.trim() === name && name !== "" && !/[,\n]/.test(name);
-const NONE: Suggestions = { fields: [], examples: [] };
+const NONE: Suggestions = { fields: [], rows: [] };
+
+const fieldRows = (fields: string[]): Row[] => fields.map((f) => row("pick", f, "useField"));
 
 /** null when the input is not JSON (yet). */
 export function suggestJson(kind: AssistKind, input: string): Suggestions | null {
@@ -253,24 +315,47 @@ export function suggestJson(kind: AssistKind, input: string): Suggestions | null
   }
   const found = collect(root);
   const key = (f: Found) => f.segs[f.segs.length - 1] as string;
-  const only = (fields: string[]): Suggestions => ({ fields: unique(fields), examples: [] });
+  const only = (fields: string[]): Suggestions => ({ fields: unique(fields), rows: fieldRows(unique(fields)) });
+  const built = (fields: string[], rows: Row[]): Suggestions => ({
+    fields: unique(fields),
+    rows: [...new Map(rows.map((r) => [r.code, r])).values()],
+  });
   switch (kind) {
     case "expression": {
       const list = named(found, expressionPath);
-      const kept = found.filter((f) => expressionPath(f.segs));
-      return { fields: unique(list.map((f) => f.path)), examples: expressionExamples(kept, list) };
+      const listNum = found.find((f) => f.segs.includes(ITEM) && typeof f.value === "number" && expressionPath(f.segs));
+      const numList = listNum && { path: expressionPath(listNum.segs)!, value: listNum.value };
+      // A path that runs through a list gives all its values, not one, so it only serves the list functions.
+      const single = named(
+        found.filter((f) => !f.segs.includes(ITEM)),
+        expressionPath,
+      );
+      const rows = [
+        ...list.filter((f) => !single.some((s) => s.path === f.path)).map((f) => row("pick", f.path, "everyItem")),
+        ...expressionRows(single, numList, false),
+      ];
+      return built(
+        list.map((f) => f.path),
+        rows,
+      );
     }
     case "condition": {
       const list = named(
         insideItems(root, found).filter((f) => !f.segs.includes(ITEM)),
         expressionPath,
       );
-      return { fields: unique(list.map((f) => f.path)), examples: conditionExamples(list) };
+      return built(
+        list.map((f) => f.path),
+        expressionRows(list, undefined, true),
+      );
     }
     case "jsonpath":
     case "jmespath": {
       const make = kind === "jsonpath" ? jsonPathOf : jmesPathOf;
-      return { fields: unique(named(found, make).map((f) => f.path)), examples: queryExamples(kind, found) };
+      return built(
+        named(found, make).map((f) => f.path),
+        queryRows(kind, found),
+      );
     }
     case "pointer":
       return only(found.map((f) => pointerOf(f.segs)));
@@ -323,7 +408,7 @@ export function suggestCsv(header: string[], hasHeader: boolean): Suggestions {
     seen.add(h);
     return usable ? h : String(i + 1);
   });
-  return { fields, examples: [] };
+  return { fields, rows: fieldRows(fields) };
 }
 
 /** The new option value after picking a suggestion; `caret` is where the cursor is in the box. */
@@ -337,52 +422,9 @@ export function insertSuggestion(kind: AssistKind, current: string, picked: stri
   }
   if (kind !== "expression" && kind !== "condition") return picked;
   const text = current.trim();
-  if (!text || known.fields.includes(text) || known.examples.includes(text)) return picked;
+  if (!text || known.fields.includes(text) || known.rows.some((r) => r.code === text)) return picked;
   const before = current.slice(0, caret);
   // After an operator, "(" or "," a field belongs right there; anywhere else it starts a further condition.
   if (/([-+*/%<>!=&|(,?:]|=~)\s*$/.test(before)) return before + picked + current.slice(caret);
   return `${current.trimEnd()} && ${picked}`;
 }
-
-const FUNCTIONS: [string, string][] = [
-  ["len(list)", "count"],
-  ["sum(list) avg(list) min(list) max(list)", "math"],
-  ["round(n, 2) floor(n) ceil(n) abs(n)", "round"],
-  ["upper(s) lower(s) trim(s)", "case"],
-  ['contains(s, "a") startsWith(s, "a") endsWith(s, "a")', "search"],
-  ["exists(x) type(x) keys(object)", "inspect"],
-];
-const OPERATORS: [string, string][] = [
-  ["== != > < >= <=", "compare"],
-  ["&& || !", "logic"],
-  ["+ - * / %", "arithmetic"],
-  ['name =~ "^S"', "regex"],
-  ['a > 1 ? "yes" : "no"', "choose"],
-];
-
-/** "What can I write": code, and the message key that explains it. */
-export const SYNTAX: Partial<Record<AssistKind, [string, string][]>> = {
-  expression: [["$  list[0]  list.name", "paths"], ...OPERATORS, ...FUNCTIONS],
-  condition: [["name  address.city", "itemFields"], ...OPERATORS, ...FUNCTIONS],
-  jsonpath: [
-    ["$", "root"],
-    ['.name  ["two words"]', "child"],
-    ["[0]  [-1]  [0:3]", "index"],
-    ["[*]  .*", "all"],
-    ["..name", "deep"],
-    ["[?(@.price > 10)]", "where"],
-  ],
-  jmespath: [
-    ['name  a.b  "two words"', "child"],
-    ["[0]  [-1]  [0:3]", "index"],
-    ["[*]", "all"],
-    ["[?price > `10`]  [?city == 'x']", "where"],
-    ["length(x) sum(x) max(x) keys(@)", "inspect"],
-    ["sort_by(list, &price)", "sort"],
-    ["list | [0]", "pipe"],
-  ],
-  pointer: [
-    ["/name/0", "pointerStep"],
-    ["~1 = /   ~0 = ~", "pointerEscape"],
-  ],
-};

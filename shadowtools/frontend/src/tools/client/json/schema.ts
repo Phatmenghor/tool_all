@@ -784,7 +784,7 @@ const curl: Fn = (o) => {
   const parts = [`curl -X ${method} ${sq(url)}`];
   if (!hdrs.some((h) => /^content-type:/i.test(h))) parts.push(`-H ${sq("Content-Type: application/json")}`);
   for (const h of hdrs) parts.push(`-H ${sq(h)}`);
-  if (method !== "GET") parts.push(`-d ${sq(dump(value, o.bool("pretty", false) ? 2 : 0))}`);
+  if (method !== "GET") parts.push(`-d ${sq(dump(value, 2))}`);
   return out(parts.join(" \\\n  ") + "\n", "request.sh", {}, undefined, [
     "The command is only text. It is never run, and secrets in it stay in your browser.",
   ]);
@@ -894,7 +894,14 @@ const schemaToTs: Fn = (o) => {
       throw E("REMOTE_REF", "This schema points to another file or address. Remote references are not loaded for your safety.");
     return un(ref.split("/").pop() ?? "Ref");
   };
-  const rootName = (o.str("rootName", "Root") ?? "Root").replace(/[^\p{L}\p{N}_]/gu, "") || "Root";
+  const typed = (o.str("rootName", "") ?? "").trim();
+  // "Root" is the box's default, so a schema that names itself wins over it.
+  const title =
+    isObj(schema) && typeof schema.title === "string"
+      ? schema.title.replace(/(?:^|[^\p{L}\p{N}_]+)(\p{L})/gu, (_m, c: string) => c.toUpperCase())
+      : "";
+  const wanted = typed && typed !== "Root" ? typed : title || "Root";
+  const rootName = wanted.replace(/[^\p{L}\p{N}_]/gu, "").replace(/^\p{N}+/u, "") || "Root";
   decl.push(
     `export interface ${rootName} ${ty(schema, rootName, "").replace(/^(?!\{)/, "= ")}`.replace(
       /^export interface (\w+) = /,

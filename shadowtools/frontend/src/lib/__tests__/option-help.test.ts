@@ -7,14 +7,14 @@ import { parseStops } from "@/tools/client/color/core/gradient";
 import { dateLines, parseDate, parseDt, parseTime as parseDayTime } from "@/tools/client/datetime/common";
 import { parseTime as parseClock } from "@/tools/client/video/common";
 
-const examples = (slug: string, name: string) => helpTopic(slug, name)!.examples;
+const examples = (slug: string, name: string) => helpTopic(slug, name)!.rows.map((r) => r[0]);
 
 const DOC = JSON.stringify({ name: "Sok", email: "sok@example.com", note: "x" });
 
 /** [category, tool, option, input, other options] */
 const ENGINE_CASES: [string, string, string, string, Record<string, unknown>?][] = [
   ["developer-tools", "regex-tester", "pattern", "ann@site.com 555-1234 color", {}],
-  ["developer-tools", "regex-tester", "replacement", "ann@site.com", { pattern: "(\\w+)@(\\w+)" }],
+  ["developer-tools", "regex-tester", "replacement", "ann@site.com", { pattern: "(?P<user>\\w+)@(\\w+)" }],
   ["developer-tools", "cron-expression-parser", "input", "", {}],
   ["developer-tools", "unix-timestamp-converter", "input", "", {}],
   ["calculator-tools", "scientific-calculator", "expression", "", {}],
@@ -24,6 +24,8 @@ const ENGINE_CASES: [string, string, string, string, Record<string, unknown>?][]
   ["json-tools", "json-patch-apply", "patch", DOC, {}],
   ["json-tools", "json-merge-patch", "patch", DOC, {}],
   ["json-tools", "json-to-curl", "headers", DOC, {}],
+  ["json-tools", "json-search-replace", "find", DOC, { regex: true }],
+  ["text-tools", "find-and-replace-text", "find", "Phnom Penh 12", { mode: "regex" }],
 ];
 
 describe("written option help", () => {
@@ -48,16 +50,12 @@ describe("written option help", () => {
   });
 
   it("has English and Khmer text for every line", () => {
-    for (const [slug, name] of [
-      ...ENGINE_CASES.map((c) => [c[1], c[2]]),
-      ["filter-csv-rows", "value"],
-      ["find-and-replace-text", "find"],
-    ]) {
+    for (const [slug, name] of [...ENGINE_CASES.map((c) => [c[1], c[2]]), ["filter-csv-rows", "value"]]) {
       const help = helpTopic(slug, name)!;
       for (const locale of ["en", "kh"] as const) {
-        const m = MESSAGES[locale].optionAssist as { explain: Record<string, string>; syntax: Record<string, string> };
+        const m = MESSAGES[locale].optionAssist as unknown as { explain: Record<string, string>; row: Record<string, string> };
         expect(m.explain[help.explain], help.explain).toBeTruthy();
-        for (const [, key] of help.syntax) expect(m.syntax[key], key).toBeTruthy();
+        for (const [, key] of help.rows) expect(m.row[key], key).toBeTruthy();
       }
     }
   });

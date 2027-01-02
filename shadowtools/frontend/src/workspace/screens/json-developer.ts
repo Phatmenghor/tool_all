@@ -97,7 +97,7 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
   group(["json-to-sql-insert"], def(J, SQL, ["dialect", "table", "multiRow"])),
   group(["json-to-sql-update"], def(J, SQL, ["dialect", "table", "keys"])),
   group(["json-to-mock-api-response"], def(J, J, ["status", "envelope", "delay", "indent"])),
-  group(["json-to-curl"], def(J, K, ["url", "method", "pretty"], { inlineOptions: ["url", "method"], fieldLanguages: { headers: X } })),
+  group(["json-to-curl"], def(J, K, ["url", "method"], { inlineOptions: ["url", "method"], fieldLanguages: { headers: X } })),
   group(["json-to-form-data"], def(J, X, ["style"])),
   group(["json-to-html-form"], def(J, HTML, ["action"], { inlineOptions: ["action"] })),
 
@@ -193,10 +193,10 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
   group(["json-array-aggregator"], def(J, J, ["indent"], { inlineOptions: ["field", "groupBy", "operations"] })),
 
   // ---- queries and patches ----
-  group(["jsonpath-tester"], def(J, J, ["paths", "unwrap", "indent"], { inlineOptions: ["query"] })),
+  group(["jsonpath-tester"], def(J, J, ["paths", "indent"], { inlineOptions: ["query"] })),
   group(["jmespath-tester"], def(J, J, ["indent"], { inlineOptions: ["query"] })),
   group(["json-pointer-tester"], def(J, J, ["listAll", "indent"], { inlineOptions: ["pointer"] })),
-  group(["json-query-editor"], def(J, J, ["unwrap", "indent"], { inlineOptions: ["language", "query"] })),
+  group(["json-query-editor"], def(J, J, ["indent"], { inlineOptions: ["language", "query"] })),
   group(["json-expression-evaluator"], def(J, J, ["indent"], { inlineOptions: ["expression"] })),
   group(["json-patch-generator", "json-patch-apply"], def(J, J, ["indent"])),
   group(["json-merge-patch"], def(J, J, ["mode", "indent"])),

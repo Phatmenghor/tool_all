@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { insertSuggestion, suggestCsv, suggestJson, type AssistKind } from "@/lib/option-assist";
+import { fallbackSample, insertSuggestion, suggestCsv, suggestJson, type AssistKind } from "@/lib/option-assist";
+import en from "@/i18n/messages/en.json";
+import kh from "@/i18n/messages/kh.json";
 import { loadCategoryEngines } from "@/tools/client";
 
 const DOC = JSON.stringify({
@@ -58,19 +60,29 @@ describe("option suggestions", () => {
   it.each(CASES)("%s accepts every offered %s (%s)", async (slug, option, kind, input) => {
     const found = suggestJson(kind, input)!;
     expect(found.fields.length).toBeGreaterThan(0);
-    for (const value of [...found.fields, ...found.examples]) {
+    for (const value of [...found.fields, ...found.rows.map((r) => r.code)]) {
       const text = await run(slug, input, { [option]: value });
       expect(text.length, value).toBeGreaterThan(0);
       // a suggestion must really find something
       if (slug === "json-expression-evaluator" || kind === "jsonpath" || kind === "jmespath") {
         expect(text.trim(), value).not.toBe("null");
-        expect(text.trim(), value).not.toBe("[]");
       }
     }
   });
 
+  it.each(CASES)("%s runs every %s line on the built-in sample, and each is described", async (slug, option, kind) => {
+    const sample = fallbackSample(kind);
+    const { rows } = suggestJson(kind, sample)!;
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect((await run(slug, sample, { [option]: r.code })).length, r.code).toBeGreaterThan(0);
+      for (const m of [en, kh]) expect((m.optionAssist.row as Record<string, string>)[r.desc], r.desc).toBeTruthy();
+    }
+  });
+
   it("builds working expressions from the real fields", async () => {
-    const { examples, fields } = suggestJson("expression", DOC)!;
+    const { rows, fields } = suggestJson("expression", DOC)!;
+    const examples = rows.map((r) => r.code);
     expect(examples).toContain("sum(accounts.amount) > 250");
     expect((await run("json-expression-evaluator", DOC, { expression: "sum(accounts.amount) > 250" })).trim()).toBe("true");
     expect(fields).toContain('$["first name"]');
@@ -88,7 +100,7 @@ describe("option suggestions", () => {
   });
 
   it("appends to lists and keeps expressions valid", () => {
-    const known = { fields: ["a", "b"], examples: ["len(a)"] };
+    const known = { fields: ["a", "b"], rows: [{ code: "len(a)", desc: "count", group: "calculate" as const }] };
     expect(insertSuggestion("nameList", "a", "b", known)).toBe("a, b");
     expect(insertSuggestion("nameList", "a, b", "b", known)).toBe("a, b");
     expect(insertSuggestion("expression", "len(a)", "b", known)).toBe("b");

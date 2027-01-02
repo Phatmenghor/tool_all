@@ -5,6 +5,7 @@ import { AlertTriangle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppSkeleton } from "@/components/custom";
 import { OptionInputProvider } from "@/components/tools/option-assist";
+import { withDefaults } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ToolDetail } from "@/features/categories";
 import type { ClientTool } from "@/tools/types";
@@ -23,6 +24,7 @@ import { FileBatchLayout } from "./layouts/file-batch";
 import { FormResultLayout } from "./layouts/form-result";
 import { getToolScreen } from "./registry";
 import "./screens";
+import { CSV_SAMPLES } from "./screens/text-data-security/csv-panels";
 
 export interface ToolWorkspaceHostProps {
   detail: ToolDetail;
@@ -155,6 +157,16 @@ function LoadedWorkspace({
     enabled: !previewMode && !isSensitiveTool(tool.slug, tool.categorySlug, tool.subcategorySlug),
   });
 
+  // What "Try an example" would put in the first input.
+  const sampleText = () => {
+    const spec = shape.inputs[0];
+    if (!spec) return undefined;
+    const name = spec.kind === "field" ? spec.field.name : "";
+    const example = examples[0] && exampleState(detail, examples[0]);
+    const raw = example ? (name ? example.values[name] : example.text) : examplePatch[name];
+    return typeof raw === "string" ? (format ? formatJsonText(raw) : raw) : "";
+  };
+
   const props: LayoutProps = { detail, engine, shape, session, runner, examples, onSample, applyExample, screen, previewMode };
   const layout = screen?.Layout ? (
     screen.Layout(props)
@@ -165,10 +177,23 @@ function LoadedWorkspace({
   ) : (
     <EditorOutputLayout {...props} />
   );
+  const first = shape.inputs[0];
+  const csvSample = CSV_SAMPLES[tool.slug]?.csv;
   const optionInput = {
     slug: tool.slug,
-    text: shape.inputs[0] ? session.inputText(shape.inputs[0].id) : "",
+    text: first ? session.inputText(first.id) : "",
+    inputName: first?.kind === "field" ? first.field.name : undefined,
     file: session.files[0],
+    sample: csvSample ?? sampleText(),
+    useData: csvSample
+      ? (data: string) => session.setFiles([new File([data], "sample.csv", { type: "text/csv" })])
+      : first
+        ? (data: string) => session.setInputText(first.id, data)
+        : undefined,
+    run: shape.files
+      ? undefined
+      : async (options: Record<string, unknown>, text: string) =>
+          loaded.run({ text, options: { ...withDefaults(detail.definition.options ?? [], session.values), ...options }, files: [] }),
   };
   return <OptionInputProvider value={optionInput}>{layout}</OptionInputProvider>;
 }
