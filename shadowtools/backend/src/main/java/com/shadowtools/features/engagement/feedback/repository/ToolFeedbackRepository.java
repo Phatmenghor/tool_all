@@ -1,7 +1,6 @@
 package com.shadowtools.features.engagement.feedback.repository;
 
 import com.shadowtools.features.engagement.feedback.models.ToolFeedback;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -31,16 +30,6 @@ public interface ToolFeedbackRepository
             "select avg(f.rating), count(f.rating) from ToolFeedback f where f.isDeleted = false"
                     + " and f.rating is not null")
     List<Object[]> ratingSummary();
-
-    @Query(
-            "select f.rating, count(f) from ToolFeedback f where f.isDeleted = false and f.rating"
-                    + " is not null group by f.rating")
-    List<Object[]> ratingCounts();
-
-    @Query(
-            "select f.toolSlug, max(f.toolName), count(f), avg(f.rating) from ToolFeedback f where"
-                    + " f.isDeleted = false group by f.toolSlug order by count(f) desc")
-    List<Object[]> topTools(Pageable pageable);
 
     /** Rows of [day, count] since the given time. */
     @Query(

@@ -1,5 +1,6 @@
 /* Small helpers shared by the admin SVG charts. */
 import { useLayoutEffect, useRef, useState } from "react";
+import { toIntlLocale, type Locale } from "@/i18n";
 
 export const VIZ = ["var(--viz-1)", "var(--viz-2)", "var(--viz-3)", "var(--viz-4)"] as const;
 
@@ -36,10 +37,10 @@ export function topRoundedBar(x: number, y: number, w: number, h: number, r = 4)
   return `M${x},${y + h}V${y + rr}Q${x},${y} ${x + rr},${y}H${x + w - rr}Q${x + w},${y} ${x + w},${y + rr}V${y + h}Z`;
 }
 
-/** "2026-12-03" -> "Dec 3". */
-export function shortDate(iso: string): string {
+/** "2026-12-03" -> "Dec 3", in the language of the page. */
+export function shortDate(iso: string, locale: Locale): string {
   const d = new Date(`${iso}T00:00:00`);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(toIntlLocale(locale), { month: "short", day: "numeric" });
 }
 
 export function compact(n: number): string {

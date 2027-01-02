@@ -62,10 +62,7 @@ public class AdminServiceImpl implements AdminService {
                         30),
                 fb.getDaily30d(),
                 new FeedbackSummary(
-                        fb.getTotal(),
-                        fb.getUnread(),
-                        fb.getByStatus().getOrDefault("PENDING", 0L),
-                        fb.getAvgRating()));
+                        fb.getUnread(), fb.getByStatus().getOrDefault("PENDING", 0L)));
     }
 
     private static List<DateCount> countDaily(List<Object[]> rows, int days) {

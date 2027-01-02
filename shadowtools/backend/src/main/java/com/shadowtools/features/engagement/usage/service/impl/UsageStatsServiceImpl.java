@@ -62,7 +62,6 @@ public class UsageStatsServiceImpl implements UsageStatsService {
         long total = repository.countAll(withTest);
         long viewsToday = repository.countBetween(today, tomorrow, withTest);
         long views7d = repository.countBetween(today.minusDays(6), tomorrow, withTest);
-        long views30d = repository.countBetween(today.minusDays(29), tomorrow, withTest);
         long inWindow = repository.countBetween(from, tomorrow, withTest);
 
         // Registered against guest activity in the chosen window.
@@ -87,7 +86,6 @@ public class UsageStatsServiceImpl implements UsageStatsService {
                 total,
                 viewsToday,
                 views7d,
-                views30d,
                 inWindow,
                 ReportingValues.countOrZero(actors[0]),
                 ReportingValues.countOrZero(actors[1]),

@@ -1,8 +1,6 @@
 package com.shadowtools.features.engagement.feedback.service.impl;
 
 import com.shadowtools.shared.dto.DateCount;
-import static com.shadowtools.shared.constants.FeedbackConstants.MAX_RATING;
-import static com.shadowtools.shared.constants.FeedbackConstants.MIN_RATING;
 import static com.shadowtools.shared.utils.ReportingValues.countOrZero;
 import static com.shadowtools.shared.utils.ReportingValues.toDate;
 
@@ -17,7 +15,6 @@ import com.shadowtools.features.engagement.feedback.dto.response.FeedbackReceipt
 import com.shadowtools.features.engagement.feedback.dto.response.FeedbackResponse;
 import com.shadowtools.features.engagement.feedback.dto.response.FeedbackStatsResponse;
 import com.shadowtools.features.engagement.feedback.dto.request.FeedbackUpdateRequest;
-import com.shadowtools.features.engagement.feedback.dto.response.ToolFeedbackCount;
 import com.shadowtools.features.engagement.feedback.mapper.FeedbackMapper;
 import com.shadowtools.features.engagement.feedback.models.ToolFeedback;
 import com.shadowtools.features.engagement.feedback.repository.ToolFeedbackHistoryRepository;
@@ -31,7 +28,6 @@ import com.shadowtools.shared.pagination.PaginationUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -178,35 +174,13 @@ public class FeedbackServiceImpl implements FeedbackService {
             avg = Math.round(((Number) summary.get(0)[0]).doubleValue() * 100.0) / 100.0;
             ratingCount = countOrZero(summary.get(0)[1]);
         }
-        Map<Integer, Long> ratings = new LinkedHashMap<>();
-        for (int i = MIN_RATING; i <= MAX_RATING; i++) ratings.put(i, 0L);
-        feedbackRepository
-                .ratingCounts()
-                .forEach(row -> ratings.put(((Number) row[0]).intValue(), countOrZero(row[1])));
-
         return new FeedbackStatsResponse(
                 feedbackRepository.countByIsDeletedFalse(),
                 feedbackRepository.countByIsDeletedFalseAndIsReadFalse(),
                 byStatus,
                 avg,
                 ratingCount,
-                ratings,
                 daily(30),
-                feedbackRepository.topTools(PageRequest.of(0, 8)).stream()
-                        .map(
-                                row ->
-                                        new ToolFeedbackCount(
-                                                (String) row[0],
-                                                (String) row[1],
-                                                countOrZero(row[2]),
-                                                row[3] == null
-                                                        ? null
-                                                        : Math.round(
-                                                                        ((Number) row[3])
-                                                                                        .doubleValue()
-                                                                                * 10.0)
-                                                                / 10.0))
-                        .toList(),
                 feedbackRepository.findTop5ByIsDeletedFalseOrderByCreatedAtDesc().stream()
                         .map(feedbackMapper::toResponse)
                         .toList());

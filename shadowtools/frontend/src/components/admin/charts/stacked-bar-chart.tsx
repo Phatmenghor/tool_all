@@ -25,8 +25,8 @@ const GAP = 2;
 
 /** Stacked bar chart with a hover tooltip. */
 export function StackedBarChart({ data, series, height = 220, emptyText }: StackedBarChartProps) {
-  const { t } = useOptionalI18n();
-  const emptyLabel = emptyText ?? t("admin.usage.stats.noData");
+  const { t, locale } = useOptionalI18n();
+  const emptyLabel = emptyText ?? t("admin.chart.nothingYet");
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const totals = data.map((d) => series.reduce((a, s) => a + (d.values[s.key] ?? 0), 0));
@@ -86,7 +86,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText }: Stack
                 })}
                 {i % labelEvery === 0 && (
                   <text x={M.left + band * i + band / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-xs">
-                    {shortDate(d.date)}
+                    {shortDate(d.date, locale)}
                   </text>
                 )}
                 <rect
@@ -98,7 +98,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText }: Stack
                   onMouseEnter={() => setHover(i)}
                   onFocus={() => setHover(i)}
                   tabIndex={0}
-                  aria-label={`${shortDate(d.date)}: ${series.map((s) => `${s.label} ${d.values[s.key] ?? 0}`).join(", ")}`}
+                  aria-label={`${shortDate(d.date, locale)}: ${series.map((s) => `${s.label} ${d.values[s.key] ?? 0}`).join(", ")}`}
                 />
               </g>
             );
@@ -116,7 +116,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText }: Stack
           style={{ left: Math.min(Math.max(tipLeft, 80), width - 80), top: 0, transform: "translateX(-50%)" }}
           role="status"
         >
-          <div className="mb-1 font-medium text-foreground">{shortDate(tip.date)}</div>
+          <div className="mb-1 font-medium text-foreground">{shortDate(tip.date, locale)}</div>
           {series.map((s) => (
             <div key={s.key} className="flex items-center justify-between gap-4">
               <span className="inline-flex items-center gap-1.5 text-muted-foreground">

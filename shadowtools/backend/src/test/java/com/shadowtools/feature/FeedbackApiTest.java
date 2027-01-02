@@ -53,7 +53,7 @@ class FeedbackApiTest extends AbstractApiTest {
         assertThat(stats.path("unread").asLong()).isGreaterThanOrEqualTo(1);
         assertThat(stats.path("daily30d")).hasSize(30);
         assertThat(stats.path("daily30d").get(29).path("count").asLong()).isGreaterThanOrEqualTo(1);
-        assertThat(stats.path("ratingDistribution").path("4").asLong()).isGreaterThanOrEqualTo(1);
+        assertThat(stats.path("ratingCount").asLong()).isGreaterThanOrEqualTo(1);
 
         // Opening it marks it read.
         JsonNode one =

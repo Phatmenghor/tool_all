@@ -6,8 +6,6 @@ import lombok.Value;
 @Value
 public class FeedbackSummary {
 
-    long total;
     long unread;
     long pending;
-    Double avgRating;
 }

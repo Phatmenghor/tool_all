@@ -346,7 +346,6 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(after.path("totalViews").asLong() - before.path("totalViews").asLong()).isEqualTo(12);
         assertThat(after.path("viewsToday").asLong() - before.path("viewsToday").asLong()).isEqualTo(8);
         assertThat(after.path("views7d").asLong() - before.path("views7d").asLong()).isEqualTo(10);
-        assertThat(after.path("views30d").asLong() - before.path("views30d").asLong()).isEqualTo(10);
         assertThat(after.path("viewsInWindow").asLong() - before.path("viewsInWindow").asLong()).isEqualTo(10);
         assertThat(after.path("registeredViews").asLong() - before.path("registeredViews").asLong()).isEqualTo(2);
         assertThat(after.path("guestViews").asLong() - before.path("guestViews").asLong()).isEqualTo(8);

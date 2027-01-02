@@ -13,7 +13,6 @@ public class UsageStatsResponse {
     long totalViews;
     long viewsToday;
     long views7d;
-    long views30d;
     long viewsInWindow;
     long registeredViews;
     long guestViews;

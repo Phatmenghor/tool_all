@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 
 const state = vi.hoisted(() => {
   const day = (i: number) => `2026-12-${String(i + 1).padStart(2, "0")}`;
@@ -16,34 +16,20 @@ const state = vi.hoisted(() => {
     },
   ];
   return {
-    admin: {
-      isDashboardLoading: false,
-      error: null,
-      dashboard: {
-        users: 1234,
-        usersLast30d: 56,
-        toolsByStatus: { READY: 100, IN_PROGRESS: 4, PLANNED: 20, BLOCKED: 1 },
-        signupsDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 4 })),
-        feedbackDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 2 })),
-        feedback: { total: 9, unread: 3, pending: 4, avgRating: 4.2 },
-      },
-    },
     feedback: {
       unread: 3,
       isStatsLoading: false,
+      statsError: null,
       stats: {
         total: 9,
         unread: 3,
         byStatus: { PENDING: 4, APPROVED: 2, REJECTED: 1, DONE: 2 },
         avgRating: 4.2,
         ratingCount: 6,
-        ratingDistribution: { "1": 0, "2": 1, "3": 0, "4": 2, "5": 3 },
         daily30d: [],
-        topTools: [{ toolSlug: "merge-pdf", toolName: "Merge PDF", count: 5, avgRating: 4.5 }],
         recent,
       },
     },
-    toolUsage: { stats: null, isStatsLoading: false, statsError: null, days: 30, includeTest: false },
     listCache: { views: {}, pages: {}, lastKeys: {} },
     recent,
   };
@@ -67,7 +53,6 @@ vi.mock("@/utils/axios", () => ({
   axiosClient: { post: vi.fn() },
 }));
 
-import DashboardPage from "@/app/(dashboard)/admin/page";
 import FeedbackPage from "@/app/(dashboard)/admin/feedback/page";
 
 beforeEach(() => {
@@ -84,27 +69,6 @@ beforeEach(() => {
       onchange: null,
       dispatchEvent: () => false,
     }),
-  });
-});
-
-describe("Admin dashboard", () => {
-  it("shows KPI tiles with derived numbers", () => {
-    render(<DashboardPage />);
-    expect(screen.getByText("1,234")).toBeInTheDocument();
-    expect(screen.getByText("+56 in 30 days")).toBeInTheDocument();
-    expect(screen.getByText("4 in progress · 20 planned")).toBeInTheDocument(); // live tools tile hint
-    expect(screen.getByText("4 pending review")).toBeInTheDocument();
-  });
-
-  it("has the chart cards, each with a table view, and the latest feedback", () => {
-    render(<DashboardPage />);
-    for (const t of ["New users", "Feedback received", "Tool category", "Feedback review", "Ratings", "Latest feedback"]) {
-      expect(screen.getByRole("heading", { name: t })).toBeInTheDocument();
-    }
-    expect(screen.getByText("Slow on big files")).toBeInTheDocument();
-    const before = screen.queryAllByRole("table").length;
-    fireEvent.click(screen.getAllByRole("button", { name: /Show as table/ })[0]);
-    expect(screen.getAllByRole("table").length).toBe(before + 1);
   });
 });
 

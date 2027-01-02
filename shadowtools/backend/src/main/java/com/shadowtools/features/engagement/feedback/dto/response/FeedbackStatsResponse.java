@@ -14,8 +14,6 @@ public class FeedbackStatsResponse {
     Map<String, Long> byStatus;
     Double avgRating;
     long ratingCount;
-    Map<Integer, Long> ratingDistribution;
     List<DateCount> daily30d;
-    List<ToolFeedbackCount> topTools;
     List<FeedbackResponse> recent;
 }
