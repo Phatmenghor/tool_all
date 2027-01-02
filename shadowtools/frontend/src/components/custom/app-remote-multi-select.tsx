@@ -2,12 +2,12 @@
 
 /** App remote multi select: a multi select whose options are searched and paged on the server. */
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { AppButton } from "./app-button";
-import { useLatest } from "@/hooks/use-latest";
+import { useOptionList } from "./use-option-list";
 import { useRemoteOptions, type LoadRemoteOptions } from "./use-remote-options";
 
 export interface AppRemoteMultiSelectProps {
@@ -65,18 +65,9 @@ export function AppRemoteMultiSelect({
     pageSize,
     initialLabels,
   );
-  const [list, setList] = useState<HTMLDivElement | null>(null);
-  const [sentinel, setSentinel] = useState<HTMLDivElement | null>(null);
+  const { list, setList, setSentinel } = useOptionList(loadMore, items.length);
   const inputRef = useRef<HTMLInputElement>(null);
   const on = new Set(value);
-
-  const loadMoreRef = useLatest(loadMore);
-  useEffect(() => {
-    if (!sentinel || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && loadMoreRef.current(), { root: list });
-    io.observe(sentinel);
-    return () => io.disconnect();
-  }, [sentinel, list, items.length, loadMoreRef]);
 
   const toggle = (v: string) => onChange(on.has(v) ? value.filter((x) => x !== v) : [...value, v]);
   const nameOf = (v: string) => labels[v] ?? initialLabels?.[v] ?? v;
@@ -160,7 +151,7 @@ export function AppRemoteMultiSelect({
           aria-multiselectable="true"
           aria-busy={loading}
           onKeyDown={(e) => moveFocus(e, "option")}
-          className="max-h-64 space-y-0.5 overflow-y-auto pr-0.5"
+          className="max-h-64 space-y-0.5 overflow-y-auto overscroll-contain pr-0.5"
         >
           {rows.map((o) => {
             const active = on.has(o.value);

@@ -18,9 +18,8 @@ import { useAppDispatch } from "@/redux/store";
 import { FreeApiPolicy, fetchFreeApiPolicyService, saveFreeApiPolicyService } from "../store/thunks/free-api-thunks";
 import { DEFAULT_OPERATION, freeApiLabel } from "./ui";
 
-/** Upper limits the server enforces (the others share the common one). */
-const MAXIMUM: Record<string, number> = { max_days: 90 };
-const DEFAULT_MAXIMUM = 1_000_000;
+/** The largest number the server accepts for a limit. */
+const MAXIMUM = 1_000_000;
 /** The call the preview opens on for an API module; other settings open on the overview. */
 const PREVIEW_OPERATION: Record<string, string> = { ecommerce: DEFAULT_OPERATION, movie: "get_api_v1_movie_movies" };
 
@@ -83,15 +82,13 @@ export default function AdminPanel() {
     setFormError(null);
   };
 
-  const maximum = editing ? (MAXIMUM[editing.key] ?? DEFAULT_MAXIMUM) : DEFAULT_MAXIMUM;
-
   /** The server takes every setting at once and returns them all, so the table is updated without another read. */
   async function save(e?: React.BaseSyntheticEvent) {
     e?.preventDefault();
     if (!editing) return;
     const value = typeof draft === "boolean" ? draft : Number(draft);
-    if (typeof value === "number" && !(Number.isInteger(value) && value >= 1 && value <= maximum))
-      return setFormError(t("freeApi.admin.range", { max: maximum }));
+    if (typeof value === "number" && !(Number.isInteger(value) && value >= 1 && value <= MAXIMUM))
+      return setFormError(t("freeApi.admin.range", { max: MAXIMUM }));
     setSaving(true);
     try {
       setPolicy(await dispatch(saveFreeApiPolicyService({ ...policy, [editing.key]: value })).unwrap());
@@ -208,7 +205,7 @@ export default function AdminPanel() {
         ) : (
           <label className="block space-y-1 text-sm">
             {editing?.name}
-            <AppInput type="number" min={1} max={maximum} value={draft} onChange={(e) => setDraft(e.target.value)} />
+            <AppInput type="number" min={1} max={MAXIMUM} value={draft} onChange={(e) => setDraft(e.target.value)} />
           </label>
         )}
       </EntityFormModal>

@@ -850,7 +850,9 @@
       },
       "badges": {
         "guest": "Guest",
-        "registered": "Registered"
+        "registered": "Registered",
+        "privateIp": "Private network address",
+        "privateIpHint": "This is an address inside a private network (this computer, a LAN, Docker or a proxy), not a public Internet address."
       },
       "actions": {
         "edit": "Edit record",
@@ -2184,14 +2186,7 @@
         "maintenance": "Maintenance mode",
         "ecommerce": "E-commerce API",
         "movie": "Movie API",
-        "max_records": "Max records per key",
-        "max_days": "Max key lifetime (days)",
-        "max_keys": "Max API keys",
-        "guest_minute": "Guest requests per minute",
-        "guest_day": "Guest requests per day",
-        "key_minute": "Key requests per minute",
-        "key_day": "Key requests per day",
-        "video_minute": "Video requests per minute"
+        "requests_per_second": "Requests per second (per IP, per endpoint)"
       },
       "range": "Enter a whole number from 1 to {{max}}.",
       "empty": "No settings found",

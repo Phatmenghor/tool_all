@@ -1,10 +1,17 @@
-/* Tool picker for admin forms and filters: searches the public tool list on the server as you type (nothing is filtered in the browser). */
+/* Tool picker for admin forms and filters: searches the public tool list on the server and loads further pages on scroll. */
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AppCombobox, type ComboboxOption } from "@/components/custom/app-combobox";
+import { AppCombobox } from "@/components/custom/app-combobox";
+import type { LoadRemoteOptions } from "@/components/custom/use-remote-options";
 import { searchPublicTools } from "@/features/categories/services/public-category.service";
-import type { ToolHit } from "@/features/categories/store/models/public-category";
+
+const loadTools: LoadRemoteOptions = async (query, page, size) => {
+  const r = await searchPublicTools({ search: query, pageNo: page + 1, pageSize: size });
+  return {
+    options: r.content.map((t) => ({ value: t.slug, label: t.name, description: t.slug })),
+    hasMore: r.pageNo < r.totalPages,
+  };
+};
 
 export function ToolSlugCombobox({
   value,
@@ -29,64 +36,18 @@ export function ToolSlugCombobox({
   /** Display name of the current value when the list has not loaded it (e.g. the tool of the record being edited). */
   valueLabel?: string;
 }) {
-  const [hits, setHits] = useState<ToolHit[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [known, setKnown] = useState<Record<string, ToolHit>>({});
-  const request = useRef(0);
-
-  const search = useCallback(async (query: string) => {
-    const mine = ++request.current;
-    setLoading(true);
-    try {
-      const page = await searchPublicTools({ search: query.trim(), pageNo: 1, pageSize: 20 });
-      if (mine !== request.current) return;
-      const content = (page?.content ?? []) as ToolHit[];
-      setHits(content);
-      setKnown((k) => ({ ...k, ...Object.fromEntries(content.map((h) => [h.slug, h])) }));
-    } catch {
-      if (mine === request.current) setHits([]);
-    } finally {
-      if (mine === request.current) setLoading(false);
-    }
-  }, []);
-
-  // first page of tools, so the list is not empty before anything is typed
-  useEffect(() => {
-    let live = true;
-    searchPublicTools({ search: "", pageNo: 1, pageSize: 20 })
-      .then((page) => {
-        if (!live || request.current) return; // a typed search already answered
-        const content = (page?.content ?? []) as ToolHit[];
-        setHits(content);
-        setKnown((k) => ({ ...k, ...Object.fromEntries(content.map((h) => [h.slug, h])) }));
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, []);
-
-  const options = useMemo<ComboboxOption[]>(() => {
-    const list = hits.map((h) => ({ value: h.slug, label: h.name, description: h.slug, searchText: `${h.name} ${h.slug}` }));
-    // keep the chosen tool selectable even when the current search no longer lists it
-    if (value && !list.some((o) => o.value === value))
-      list.unshift({ value, label: known[value]?.name ?? valueLabel ?? value, description: value, searchText: value });
-    return list;
-  }, [hits, value, known, valueLabel]);
-
   return (
     <AppCombobox
       id={id}
       variant={variant}
       className={className}
-      options={options}
+      loadOptions={loadTools}
       value={value}
       onValueChange={onValueChange}
       placeholder={placeholder}
       searchPlaceholder={searchPlaceholder}
-      onSearchChange={search}
-      loading={loading}
       clearLabel={clearLabel}
+      valueLabel={valueLabel}
       aria-label={placeholder}
     />
   );

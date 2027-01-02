@@ -1,5 +1,5 @@
-/* AppCombobox: fully custom searchable select. Works with a fixed list OR with the server:
- * pass `onSearchChange` and the list is whatever the API returned for the typed text (nothing is filtered in the browser). */
+/* AppCombobox: fully custom searchable select. Works with a fixed list OR with the server (nothing is filtered in the browser):
+ * pass `loadOptions` for a searched, paged list that loads more as it is scrolled, or `onSearchChange` when the parent owns the list. */
 "use client";
 
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -7,7 +7,10 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNod
 import { Check, ChevronDown, Loader2, Search, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { AppButton } from "./app-button";
 import { useLatest } from "@/hooks/use-latest";
+import { useOptionList } from "./use-option-list";
+import { useRemoteOptions, type LoadRemoteOptions } from "./use-remote-options";
 
 export interface ComboboxOption {
   value: string;
@@ -24,7 +27,8 @@ export interface ComboboxOption {
 
 export interface AppComboboxProps {
   id?: string;
-  options: ComboboxOption[];
+  /** The list; not used with `loadOptions`. */
+  options?: ComboboxOption[];
   value?: string;
   onValueChange: (value: string) => void;
   placeholder?: string;
@@ -46,6 +50,11 @@ export interface AppComboboxProps {
   /** Server-side search: called (debounced) with the typed text; the parent loads new options from the API. */
   onSearchChange?: (query: string) => void;
   loading?: boolean;
+  /** Paged server list: one page per call; replaces `options`, `onSearchChange` and `loading`. */
+  loadOptions?: LoadRemoteOptions;
+  pageSize?: number;
+  /** Name of the current value while no loaded page lists it. */
+  valueLabel?: string;
   /** Shows a "clear" option that sets the value to "" (e.g. "All categories"). */
   clearLabel?: string;
   /** Right-hand text of the clear option, e.g. the total count. */
@@ -57,12 +66,15 @@ export interface AppComboboxProps {
 }
 
 const SEARCH_THRESHOLD = 8;
+const DEFAULT_PAGE_SIZE = 20;
+const NO_OPTIONS: ComboboxOption[] = [];
+const noPages: LoadRemoteOptions = async () => ({ options: [], hasMore: false });
 const OPTION_ROW =
   "flex min-h-11 menu-item-h w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50";
 
 export function AppCombobox({
   id,
-  options,
+  options: optionsProp = NO_OPTIONS,
   value,
   onValueChange,
   placeholder: placeholderProp,
@@ -78,7 +90,10 @@ export function AppCombobox({
   triggerTestId,
   searchInputTestId,
   onSearchChange,
-  loading = false,
+  loading: loadingProp = false,
+  loadOptions,
+  pageSize = DEFAULT_PAGE_SIZE,
+  valueLabel,
   clearLabel,
   clearHint,
   leadingIcon,
@@ -94,10 +109,16 @@ export function AppCombobox({
   const [query, setQuery] = useState("");
 
   const isOpen = controlledOpen ?? uncontrolledOpen;
+  const paged = Boolean(loadOptions);
+  const pages = useRemoteOptions(loadOptions ?? noPages, paged && isOpen, pageSize);
+  const loading = paged ? pages.loading : loadingProp;
   const setOpen = (next: boolean) => {
     if (controlledOpen === undefined) setUncontrolledOpen(next);
     controlledOnOpenChange?.(next);
-    if (!next) setQuery("");
+    if (!next) {
+      setQuery("");
+      if (paged) pages.reset();
+    }
   };
 
   // remote mode: tell the parent what was typed (debounced) so it can call the API
@@ -110,9 +131,19 @@ export function AppCombobox({
   }, [query, remote, searchRef]);
 
   const normValue = (value ?? "").trim().toLowerCase();
-  const selected = options.find((o) => o.value.toLowerCase() === normValue);
+  let options = optionsProp;
+  if (paged) {
+    const items: ComboboxOption[] = pages.items;
+    const listed = items.find((o) => o.value.toLowerCase() === normValue);
+    const current = value ? (listed ?? { value, label: pages.labels[value] ?? valueLabel ?? value }) : undefined;
+    // without a search the chosen option leads the list, whichever page it lives on
+    options = current && !query.trim() ? [current, ...items.filter((o) => o !== listed)] : items;
+  }
+  const selected =
+    options.find((o) => o.value.toLowerCase() === normValue) ??
+    (paged && value ? { value, label: pages.labels[value] ?? valueLabel ?? value, description: undefined } : undefined);
   const visible = useMemo(() => {
-    if (onSearchChange) return options; // the API already searched
+    if (paged || onSearchChange) return options; // the API already searched
     const q = query.trim().toLowerCase();
     if (!q) return options;
     const terms = q.split(/\s+/).filter(Boolean);
@@ -120,7 +151,7 @@ export function AppCombobox({
       const haystack = (o.searchText ?? `${o.label} ${o.value} ${o.description ?? ""} ${o.hint ?? ""}`).toLowerCase();
       return terms.every((t) => haystack.includes(t));
     });
-  }, [options, query, onSearchChange]);
+  }, [options, query, paged, onSearchChange]);
 
   const pick = (v: string) => {
     onValueChange(v);
@@ -130,11 +161,12 @@ export function AppCombobox({
   // the search box only for long lists; it stays once shown, so a short server answer does not remove it mid-typing
   const [wasLong, setWasLong] = useState(false);
   if (!wasLong && options.length > SEARCH_THRESHOLD) setWasLong(true);
-  const showSearch = wasLong || options.length > SEARCH_THRESHOLD || query !== "";
+  const showSearch = paged || wasLong || options.length > SEARCH_THRESHOLD || query !== "";
 
   const isField = variant === "field";
   const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
 
+  const { setList, setSentinel } = useOptionList(pages.loadMore, pages.items.length);
   const content = useRef<HTMLDivElement>(null);
   const rows = () => Array.from(content.current?.querySelectorAll<HTMLButtonElement>('[role="option"]:not(:disabled)') ?? []);
   const focusStart = () => {
@@ -235,7 +267,10 @@ export function AppCombobox({
             />
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (paged) pages.setQuery(e.target.value);
+              }}
               data-testid={searchInputTestId}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
@@ -248,9 +283,11 @@ export function AppCombobox({
         {headerSlot && !query.trim() && <div className="mb-1.5">{headerSlot}</div>}
 
         <div
+          ref={setList}
           role="listbox"
+          aria-busy={loading}
           aria-label={ariaLabel ?? placeholder}
-          className="max-h-[min(20rem,calc(var(--radix-popover-content-available-height,24rem)-5rem))] space-y-0.5 overflow-y-auto"
+          className="max-h-[min(20rem,calc(var(--radix-popover-content-available-height,24rem)-5rem))] space-y-0.5 overflow-y-auto overscroll-contain"
         >
           {clearLabel && !query && (
             <button
@@ -265,10 +302,10 @@ export function AppCombobox({
               {!value && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
             </button>
           )}
-          {visible.length === 0 && loading && !showSearch && (
+          {visible.length === 0 && loading && !showSearch && !paged && (
             <Loader2 className="mx-auto my-4 h-4 w-4 animate-spin text-muted-foreground" />
           )}
-          {visible.length === 0 && !loading ? (
+          {visible.length === 0 && paged && pages.error ? null : visible.length === 0 && !loading ? (
             <p className="py-6 text-center text-sm text-muted-foreground">{emptyText}</p>
           ) : (
             visible.map((o) => {
@@ -295,6 +332,19 @@ export function AppCombobox({
               );
             })
           )}
+          {paged && loading && (
+            <p role="status" className="py-3 text-center text-xs text-muted-foreground">
+              {t("sharedUi.loading")}…
+            </p>
+          )}
+          {paged && pages.error && (
+            <div role="alert" className="flex items-center justify-center py-3">
+              <AppButton type="button" variant="link" size="sm" className="h-auto p-0 text-xs" onClick={pages.retry}>
+                {t("common.retry")}
+              </AppButton>
+            </div>
+          )}
+          {paged && pages.hasMore && !pages.error && <div ref={setSentinel} aria-hidden="true" className="h-px" />}
         </div>
       </PopoverContent>
     </Popover>

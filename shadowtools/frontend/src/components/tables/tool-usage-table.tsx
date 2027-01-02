@@ -1,6 +1,7 @@
 /** Tool usage logs table component (tables area). */
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
+import { isPrivateIp } from "@/lib/client-ip";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import type { ToolUsageLogResponse } from "@/features/tool-usage/store/models/response/tool-usage-response";
@@ -21,6 +22,21 @@ export function VisitorCell({ row, t }: { row: ToolUsageLogResponse; t: T }) {
     <div className="min-w-0">
       <p className="truncate text-sm">{row.userEmail ?? row.userName ?? "-"}</p>
       {row.userName && row.userEmail ? <p className="truncate text-xs text-muted-foreground">{row.userName}</p> : null}
+    </div>
+  );
+}
+
+/** The recorded address; a private one is marked, so it is not read as the visitor's public IP. */
+export function IpCell({ ip, t }: { ip?: string | null; t: T }) {
+  if (!ip) return <span className="font-mono text-xs text-muted-foreground">---</span>;
+  return (
+    <div className="min-w-0 text-muted-foreground">
+      <p className="font-mono text-xs">{ip}</p>
+      {isPrivateIp(ip) ? (
+        <p className="text-xs" title={t("admin.usage.badges.privateIpHint")}>
+          {t("admin.usage.badges.privateIp")}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -57,7 +73,7 @@ export const toolUsageTableColumns = (h: {
   {
     key: "clientIp",
     label: h.t("admin.usage.columns.ip"),
-    render: (r) => <span className="font-mono text-xs text-muted-foreground">{r.clientIp || "---"}</span>,
+    render: (r) => <IpCell ip={r.clientIp} t={h.t} />,
   },
   {
     key: "source",

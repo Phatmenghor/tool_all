@@ -14,7 +14,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -29,12 +31,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
+@Slf4j
 public class TrustedProxyFilter extends OncePerRequestFilter {
     private static final Pattern IPV4 =
             Pattern.compile("((25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(25[0-5]|2[0-4]\\d|1?\\d?\\d)");
     private static final Pattern IPV6 = Pattern.compile("[0-9a-fA-F.]*:[0-9a-fA-F:.]*");
 
     private final List<IpAddressMatcher> proxies;
+    private final AtomicBoolean warned = new AtomicBoolean();
 
     /** An unreadable range stops the application at start instead of silently trusting nothing. */
     public TrustedProxyFilter(@Value("${app.trusted-proxies:}") String ranges) {
@@ -51,6 +55,7 @@ public class TrustedProxyFilter extends OncePerRequestFilter {
             HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         if (!isProxy(request.getRemoteAddr())) {
+            warnIfProxyNotListed(request);
             chain.doFilter(request, response);
             return;
         }
@@ -79,6 +84,29 @@ public class TrustedProxyFilter extends OncePerRequestFilter {
                     }
                 },
                 response);
+    }
+
+    /** A forwarding private peer is most likely the reverse proxy, left out of TRUSTED_PROXIES: say so once. */
+    private void warnIfProxyNotListed(HttpServletRequest request) {
+        String peer = request.getRemoteAddr();
+        if (request.getHeader(HeaderNames.FORWARDED_FOR) != null
+                && isPrivate(peer)
+                && warned.compareAndSet(false, true)) {
+            log.warn(
+                    "X-Forwarded-For from {} ignored: if that is your reverse proxy, add it to TRUSTED_PROXIES,"
+                            + " or every visitor is recorded and rate limited as that address",
+                    peer);
+        }
+    }
+
+    private static boolean isPrivate(String address) {
+        if (!isAddress(address)) return false;
+        try {
+            InetAddress parsed = InetAddress.getByName(address);
+            return parsed.isSiteLocalAddress() || parsed.isLoopbackAddress();
+        } catch (UnknownHostException invalid) {
+            return false;
+        }
     }
 
     private String client(HttpServletRequest request) {

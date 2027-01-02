@@ -11,7 +11,7 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { ToolUsageModal } from "@/components/admin/tool-usage-modal";
 import { ToolSlugCombobox } from "@/components/admin/tool-slug-combobox";
-import { toolUsageTableColumns } from "@/components/tables/tool-usage-table";
+import { IpCell, toolUsageTableColumns } from "@/components/tables/tool-usage-table";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { usePublicCategories } from "@/hooks/use-public-categories";
@@ -67,7 +67,7 @@ export function ToolUsageScreen() {
   const detailFields: DetailFields = useMemo(
     () => ({
       render: {
-        clientIp: (v) => <span className="font-mono text-xs">{v ? String(v) : "---"}</span>,
+        clientIp: (v) => <IpCell ip={v ? String(v) : null} t={t} />,
         source: (v) => t(`admin.usage.sources.${String(v)}`),
         guest: (v) => (v ? t("admin.usage.badges.guest") : t("admin.usage.badges.registered")),
       },

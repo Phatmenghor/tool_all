@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import AdminPanel from "./admin-panel";
 
-const policy = { ecommerce: true, max_keys: 5 };
+const policy = { ecommerce: true, requests_per_second: 50 };
 const dispatch = () => ({ unwrap: () => Promise.resolve(policy) });
 vi.mock("@/redux/store", () => ({ useAppDispatch: () => dispatch }));
 vi.mock("@/redux/store/use-mobile", () => ({ useIsMobile: () => false }));

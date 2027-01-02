@@ -68,7 +68,8 @@ services:
       # Proxies whose X-Forwarded-For is believed (addresses or CIDRs, never the whole Docker subnet). Empty = loopback only.
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128}
     ports:
-      - "${BACKEND_PORT:-8081}:8081"
+      # Behind a reverse proxy set BACKEND_BIND=127.0.0.1, so only the proxy can reach the API.
+      - "${BACKEND_BIND:-0.0.0.0}:${BACKEND_PORT:-8081}:8081"
 
   frontend:
     build:
