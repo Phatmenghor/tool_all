@@ -165,7 +165,7 @@ export default function FreeApiScreen({ tab: routeTab, embedded = false, initial
             {history.length > 0 && (
               <AppCard className={panel}>
                 <details open className="group">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-[var(--control-sm)] cursor-pointer list-none items-center gap-2 rounded-lg text-sm font-semibold coarse:min-h-[var(--touch-target)] [&::-webkit-details-marker]:hidden">
                     <History className="size-4 text-muted-foreground" aria-hidden="true" />
                     <span className="flex-1">{t("freeApi.history.title")}</span>
                     <AppBadge soft className="tabular-nums">

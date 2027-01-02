@@ -192,7 +192,7 @@ export default function KeysPanel({ onUseKey }: Props) {
             {k.records} {t("freeApi.common.records")}
             {k.lastUsed ? ` · ${t("freeApi.keys.lastUsed")} ${new Date(k.lastUsed).toLocaleString()}` : ""}
           </p>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <div className="flex flex-wrap gap-2">
             {["edit", "extend", "regenerate", k.status === "DISABLED" ? "enable" : "disable", "reset", "revoke", "delete"].map((a) => (
               <AppButton
                 key={a}

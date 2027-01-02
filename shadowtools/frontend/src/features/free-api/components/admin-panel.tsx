@@ -201,7 +201,7 @@ export default function AdminPanel() {
         size="md"
       >
         {typeof draft === "boolean" ? (
-          <AppCheckboxField label={editing?.name ?? ""} checked={draft} onChange={setDraft} />
+          <AppCheckboxField id={`policy-${editing?.key}`} label={editing?.name ?? ""} checked={draft} onChange={setDraft} />
         ) : (
           <label className="block space-y-1 text-sm">
             {editing?.name}

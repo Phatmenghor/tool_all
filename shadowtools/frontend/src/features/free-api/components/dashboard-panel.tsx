@@ -134,7 +134,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
                 {statistics.daily.map((d) => (
                   <div key={d.date} className="flex items-center gap-2 text-xs">
                     <span className="w-24 shrink-0 tabular-nums">{d.date}</span>
-                    <AppProgress className="h-3 flex-1" value={(d.count / max) * 100} />
+                    <AppProgress aria-hidden="true" className="h-3 flex-1" value={(d.count / max) * 100} />
                     <span>{d.count}</span>
                   </div>
                 ))}

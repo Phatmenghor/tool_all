@@ -5,7 +5,21 @@
 import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, Copy, Download, FileDown, FileX2, Maximize2, RotateCcw, Send, SendHorizontal, Sparkles, Terminal, Undo2, X } from "lucide-react";
+import {
+  ChevronDown,
+  Copy,
+  Download,
+  FileDown,
+  FileX2,
+  Maximize2,
+  RotateCcw,
+  Send,
+  SendHorizontal,
+  Sparkles,
+  Terminal,
+  Undo2,
+  X,
+} from "lucide-react";
 import {
   AppBadge,
   AppButton,
@@ -114,10 +128,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
   const ordered = [...main, ...(op.query as string[]).filter((k) => !main.includes(k))];
   const shownFirst = ordered.slice(0, 4);
   // a filled filter stays visible, so nothing is sent from a field that is out of sight
-  const queryFields = [
-    ...shownFirst,
-    ...(op.query as string[]).filter((k) => !shownFirst.includes(k) && (allParams || params[k])),
-  ];
+  const queryFields = [...shownFirst, ...(op.query as string[]).filter((k) => !shownFirst.includes(k) && (allParams || params[k]))];
   const path = op.path.replace("{id}", /^\d+$/.test(id) ? id : "0");
   const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
   const url = (accountOnly ? platformOrigin : freeApiOrigin) + path + (query ? `?${query}` : "");
@@ -315,6 +326,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
             options={VIEWS.map((x) => ({ value: x, label: t(`freeApi.playground.views.${x}`) }))}
           />
           <div
+            tabIndex={0}
+            role="region"
+            aria-label={t("freeApi.playground.response")}
             className={cn(
               "overflow-auto text-xs",
               zoomed
@@ -327,7 +341,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                 <AppTableHead>
                   <AppTableRow>
                     {Object.keys(rows[0]).map((k) => (
-                      <AppTableHeaderCell key={k}>{k}</AppTableHeaderCell>
+                      <AppTableHeaderCell key={k} scope="col">
+                        {k}
+                      </AppTableHeaderCell>
                     ))}
                   </AppTableRow>
                 </AppTableHead>
@@ -420,7 +436,12 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
       <p className="break-words text-xs text-muted-foreground">{op.description}</p>
       {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
       {/* side by side only when request and response each get about 26rem */}
-      <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-3", !docs && "[@container(min-width:40rem)]:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]")}>
+      <div
+        className={cn(
+          "grid grid-cols-[minmax(0,1fr)] items-start gap-3",
+          !docs && "[@container(min-width:40rem)]:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]",
+        )}
+      >
         <AppCard className={cn(panel, container)}>
           <AppTabs<Tab>
             look="segmented"
@@ -629,7 +650,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
           )}
         </AppCard>
         {!docs && (
-          <AppCard className={cn(panel, container, "resize overflow-auto")}>
+          <AppCard className={cn(panel, container)}>
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-xs font-semibold">{t("freeApi.playground.response")}</h3>
               <AppButton
@@ -648,8 +669,10 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, hideKey = 
                 aria-describedby={undefined}
                 className={cn("flex h-[95dvh] w-[96vw] max-w-none flex-col gap-3 overflow-hidden sm:max-w-none", container)}
               >
-                <AppDialogTitle className="text-sm font-semibold">{t("freeApi.playground.response")}</AppDialogTitle>
-                {zoom && responseContent(true)}
+                <AppDialogTitle className="flex min-h-[var(--control-md)] items-center pr-12 text-sm font-semibold">
+                  {t("freeApi.playground.response")}
+                </AppDialogTitle>
+                <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">{zoom && responseContent(true)}</div>
               </AppDialogContent>
             </AppDialog>
             {responseContent(false)}
