@@ -106,14 +106,25 @@ function LoadedWorkspace({
   const examplePatch = useMemo(() => starterValues(detail, kh), [detail, kh]);
 
   const { setText, setValues, values } = session;
+  // A sample's JSON is shown indented, wherever the tool takes it: the editor or a field of its own.
+  const format = shape.inputLanguage === "json" && !keepsLayout(tool.slug);
+  const tidy = useCallback(
+    <T,>(filled: Record<string, T>): Record<string, T> =>
+      format
+        ? (Object.fromEntries(Object.entries(filled).map(([k, v]) => [k, typeof v === "string" ? formatJsonText(v) : v])) as Record<
+            string,
+            T
+          >)
+        : filled,
+    [format],
+  );
   const fill = useCallback(
     (example: ToolExample) => {
       const next = exampleState(detail, example);
-      const format = shape.inputLanguage === "json" && !keepsLayout(detail.tool.slug);
       setText(format ? formatJsonText(next.text) : next.text);
-      setValues(next.values);
+      setValues(tidy(next.values));
     },
-    [detail, shape.inputLanguage, setText, setValues],
+    [detail, format, tidy, setText, setValues],
   );
   const applyExample = useCallback(
     (i: number) => {
@@ -131,9 +142,9 @@ function LoadedWorkspace({
   }, [request]);
   const onSample = useMemo(() => {
     if (examples.length > 0) return () => applyExample(0);
-    if (Object.keys(examplePatch).length > 0) return () => setValues({ ...values, ...examplePatch });
+    if (Object.keys(examplePatch).length > 0) return () => setValues({ ...values, ...tidy(examplePatch) });
     return null;
-  }, [applyExample, examplePatch, examples.length, setValues, values]);
+  }, [applyExample, examplePatch, examples.length, setValues, tidy, values]);
 
   useHistoryRecorder({
     slug: tool.slug,

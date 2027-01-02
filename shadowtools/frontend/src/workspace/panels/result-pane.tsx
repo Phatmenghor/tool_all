@@ -12,7 +12,7 @@ import { saveBlobAs } from "@/lib/download";
 import { showToast } from "@/components/shared/common/show-toast";
 import { cn } from "@/lib/utils";
 import type { ClientToolOutput } from "@/tools/types";
-import { formatJsonText } from "../lib/auto-format";
+import { formatJsonText, keepsLayout } from "../lib/auto-format";
 import { lineDiff, toTable, tryParseJson } from "../lib/json-views";
 import { outputLabelOf } from "../lib/labels";
 import { resultText } from "../lib/send-to";
@@ -71,7 +71,8 @@ export function ResultPane({
   const { output, error, running, stale } = runner;
   const [chosen, setChosen] = useState<View | null>(null);
   const [copied, setCopied] = useState(false);
-  const [formatted, setFormatted] = useState(false);
+  // shown indented at once, except where the one-line form is the point (a minifier)
+  const [formatted, setFormatted] = useState(() => !keepsLayout(detail.tool.slug));
 
   const text = output?.text;
   // An image result with a report (size, source…) still has to show the picture, not only the numbers.

@@ -73,7 +73,7 @@ describe("ToolWorkspaceHost (json-to-typescript)", () => {
   it("fills a sample from the empty state", async () => {
     renderHost();
     fireEvent.click(await screen.findByTestId("input-try-sample"));
-    await waitFor(() => expect((screen.getByTestId("code-editor-input") as HTMLTextAreaElement).value).toContain('"id"'));
+    await waitFor(() => expect((screen.getByTestId("code-editor-input") as HTMLTextAreaElement).value).toBe('{\n  "id": 1\n}'));
   });
 
   it("changing an option updates the result and the badge, and Reset brings it back", async () => {
