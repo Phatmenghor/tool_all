@@ -137,7 +137,7 @@ export function CodeView({ text, language = "text", errorLine, className, action
                 >
                   <span
                     aria-hidden="true"
-                    style={{ minWidth: `${gutter + 2}ch` }}
+                    style={{ minWidth: `calc(${gutter}ch + 1.25rem)` }}
                     className={cn(
                       "code-gutter sticky left-0 z-[1] shrink-0 select-none px-2.5 text-right tabular-nums",
                       bad && "bg-destructive/20 font-semibold text-destructive",
