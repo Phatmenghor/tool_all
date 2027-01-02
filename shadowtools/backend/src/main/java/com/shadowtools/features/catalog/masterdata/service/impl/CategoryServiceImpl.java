@@ -49,6 +49,8 @@ import com.shadowtools.features.catalog.masterdata.repository.ToolCategoryReposi
 import com.shadowtools.features.catalog.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.catalog.masterdata.repository.ToolTranslationRepository;
 import com.shadowtools.features.catalog.masterdata.service.CategoryService;
+import com.shadowtools.features.catalog.masterdata.service.ToolTestMarkService;
+import com.shadowtools.enums.ToolTestStatus;
 import com.shadowtools.features.catalog.masterdata.component.ToolUsability;
 import com.shadowtools.features.catalog.masterdata.specification.CategorySpecification;
 import com.shadowtools.features.catalog.masterdata.specification.ToolSpecification;
@@ -89,6 +91,7 @@ import java.util.stream.Collectors;
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryEditor editor;
+    private final ToolTestMarkService testMarkService;
     private final CategoryTree categoryTree;
     private final ToolCategoryLinkRepository linkRepository;
     private final CategorySlugRedirectRepository redirectRepository;
@@ -345,9 +348,30 @@ public class CategoryServiceImpl implements CategoryService {
         Map<UUID, ToolTranslation> tt =
                 admin ? Map.of() : toolTranslations(locale, page.getContent());
         Map<UUID, CategoryTranslation> ct = admin ? Map.of() : catTranslations(locale);
+        Set<UUID> marked =
+                admin
+                        ? testMarkService.markedAmong(
+                                page.getContent().stream().map(ToolDefinition::getId).toList())
+                        : Set.of();
         return paginationMapper.toPaginationResponse(
                 page,
-                list -> list.stream().map(t -> tool(t, admin, tt.get(t.getId()), ct)).toList());
+                list ->
+                        list.stream()
+                                .map(
+                                        t -> {
+                                            ToolSummary s = tool(t, admin, tt.get(t.getId()), ct);
+                                            return admin ? withTestStatus(s, marked) : s;
+                                        })
+                                .toList());
+    }
+
+    private static ToolSummary withTestStatus(ToolSummary s, Set<UUID> marked) {
+        return s.toBuilder()
+                .testStatus(
+                        marked.contains(s.getId())
+                                ? ToolTestStatus.SUCCESS
+                                : ToolTestStatus.PENDING)
+                .build();
     }
 
     /** A slug of the wrong level or an unknown slug matches nothing (empty id set). */

@@ -6,7 +6,7 @@
  * (models / thunks / slice / selectors / state per feature) but the three shared pieces are
  * generated here once, so every MovieHub entity behaves identically and bugs are fixed once.
  */
-import { createSlice, PayloadAction, createSelector, AsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction, createSelector, AsyncThunk, ActionReducerMapBuilder } from "@reduxjs/toolkit";
 import { Pagination } from "@/utils/common/pagination";
 import { addToPage, removeFromPage, updateInPage } from "@/lib/list-patch";
 import { useDispatch, useSelector } from "react-redux";
@@ -59,8 +59,10 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
   name: string;
   initialFilters: F;
   thunks: CrudThunks<T>;
+  /** Cases for a feature's own thunks, on top of the CRUD ones. */
+  extra?: (builder: ActionReducerMapBuilder<CrudState<T, F>>) => void;
 }) {
-  const { name, initialFilters, thunks } = options;
+  const { name, initialFilters, thunks, extra } = options;
   const idOf = (row: T) => row.id;
 
   const initialState: CrudState<T, F> = {
@@ -189,6 +191,8 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
             state.error = action.payload as string;
           });
       }
+
+      extra?.(builder);
     },
   });
 

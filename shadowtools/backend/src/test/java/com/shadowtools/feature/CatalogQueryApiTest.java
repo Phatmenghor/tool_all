@@ -8,6 +8,7 @@ import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.features.catalog.masterdata.component.CategoryTree;
 import com.shadowtools.features.catalog.masterdata.mapper.CategoryMapper;
 import com.shadowtools.features.catalog.masterdata.models.ToolCategory;
@@ -55,6 +56,8 @@ class CatalogQueryApiTest extends AbstractApiTest {
                 ToolDefinition full =
                         tools.findByIdAndIsDeletedFalse(UUID.fromString(item.path("id").asText()))
                                 .orElseThrow();
+                // the owner's test mark is not part of the tool itself
+                assertThat(((ObjectNode) item).remove("testStatus").asText()).isEqualTo("PENDING");
                 assertThat(item)
                         .isEqualTo(
                                 json.readTree(

@@ -997,6 +997,9 @@
       "delete": "Delete tool",
       "runtimeFrontend": "Frontend",
       "runtimeSpring": "Spring",
+      "tested": "Tested",
+      "testedSwitch": "Tested: {{name}}",
+      "testedFailed": "Could not save the tested mark",
       "runtimeCustom": "Custom"
     },
     "users": {

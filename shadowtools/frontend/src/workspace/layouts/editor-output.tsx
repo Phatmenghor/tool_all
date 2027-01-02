@@ -9,6 +9,7 @@ import { localizeCategoryText } from "@/i18n/category-text";
 import { outputLabelOf } from "../lib/labels";
 import type { CodeLanguage, LayoutProps } from "../lib/types";
 import { InputEditor } from "../panels/input-editor";
+import { keepsLayout } from "../lib/auto-format";
 import { ResultPane } from "../panels/result-pane";
 import { RunBar } from "../panels/run-bar";
 import { StatusContent } from "../panels/status-content";
@@ -100,6 +101,7 @@ export function EditorOutputLayout(props: LayoutProps) {
                     value={session.inputText(spec.id)}
                     onChange={(v) => session.setInputText(spec.id, v)}
                     language={languageOf(spec, i)}
+                    autoFormat={!keepsLayout(detail.tool.slug)}
                     placeholder={
                       spec.kind === "field"
                         ? kh && spec.field.placeholderKh?.trim()

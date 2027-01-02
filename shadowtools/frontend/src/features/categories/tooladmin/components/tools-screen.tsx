@@ -17,7 +17,11 @@ import { useCrudListPage } from "@/redux/store/use-crud-list-page";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { useAdminToolsState } from "@/features/categories/tooladmin/store/selectors/tooladmin-selectors";
 import { TOOL_DEFAULT_FILTERS, toolsActions, type ToolFilters } from "@/features/categories/tooladmin/store/slice/tooladmin-slices";
-import { deleteAdminToolService, fetchAdminToolsService } from "@/features/categories/tooladmin/store/thunks/tooladmin-thunks";
+import {
+  deleteAdminToolService,
+  fetchAdminToolsService,
+  setAdminToolTestStatusService,
+} from "@/features/categories/tooladmin/store/thunks/tooladmin-thunks";
 import { useAdminCategoryTree } from "@/features/categories/admin/hooks/use-admin-category-tree";
 import { ToolSummary } from "@/features/categories";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -47,6 +51,18 @@ export function ToolsScreen() {
   const categories = useAppSelector((s) => s.admin.tree);
   const [deleting, setDeleting] = useState<ToolSummary | null>(null);
 
+  const [savingTested, setSavingTested] = useState<ReadonlySet<string>>(new Set());
+  const toggleTested = async (tool: ToolSummary, tested: boolean) => {
+    setSavingTested((ids) => new Set(ids).add(tool.id));
+    try {
+      await dispatch(setAdminToolTestStatusService({ id: tool.id, status: tested ? "SUCCESS" : "PENDING" })).unwrap();
+    } catch (e) {
+      showToast.error(getErrorMessage(e, t("admin.tools.testedFailed")));
+    } finally {
+      setSavingTested((ids) => new Set([...ids].filter((id) => id !== tool.id)));
+    }
+  };
+
   useAdminCategoryTree();
   const page = useCrudListPage<ToolSummary, typeof filters>({
     filters,
@@ -73,6 +89,8 @@ export function ToolsScreen() {
     t,
     onEdit: openFullEdit,
     onDelete: setDeleting,
+    onToggleTested: toggleTested,
+    savingTested,
     onPreview: (t) => {
       rememberScroll();
       router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug));
@@ -130,7 +148,7 @@ export function ToolsScreen() {
       )}
       <DataTableWithPagination
         tableTitle={t("admin.tools.tableTitle")}
-        detailHide={["code", "categorySlug", "categoryIcon", "usable"]}
+        detailHide={["code", "categorySlug", "categoryIcon", "usable", "testStatus"]}
         totalElements={data?.totalElements}
         data={content}
         columns={columns}

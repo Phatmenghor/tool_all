@@ -5,11 +5,14 @@ import { cn } from "@/lib/utils";
 export interface AppSwitchProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
+  /** Optional decorative icon shown inside the thumb when on / off. */
+  checkedIcon?: React.ReactNode;
+  uncheckedIcon?: React.ReactNode;
 }
 
 /* Accessible toggle switch; pass aria-label or wrap it in a label. */
 export const AppSwitch = React.forwardRef<HTMLButtonElement, AppSwitchProps>(
-  ({ checked, onCheckedChange, className, disabled, ...props }, ref) => (
+  ({ checked, onCheckedChange, checkedIcon, uncheckedIcon, className, disabled, ...props }, ref) => (
     <button
       ref={ref}
       type="button"
@@ -26,10 +29,12 @@ export const AppSwitch = React.forwardRef<HTMLButtonElement, AppSwitchProps>(
     >
       <span
         className={cn(
-          "ease-[cubic-bezier(0.32,0.72,0,1)] relative block h-6 w-6 rounded-full shadow-md transition-transform duration-200",
+          "ease-[cubic-bezier(0.32,0.72,0,1)] relative flex h-6 w-6 items-center justify-center rounded-full text-primary shadow-md transition-transform duration-200",
           checked ? "translate-x-2.5 bg-primary-foreground" : "-translate-x-2.5 bg-primary-foreground",
         )}
-      />
+      >
+        {checked ? checkedIcon : uncheckedIcon}
+      </span>
     </button>
   ),
 );

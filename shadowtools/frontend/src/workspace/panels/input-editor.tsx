@@ -6,6 +6,7 @@ import { AppButton, AppFileInput } from "@/components/custom";
 import { useRef } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { formatJsonText } from "../lib/auto-format";
 import { jsonErrorLine, tryParseJson } from "../lib/json-views";
 import type { CodeLanguage } from "../lib/types";
 import { CodeField } from "../viewers/code-field";
@@ -27,6 +28,8 @@ interface Props {
   hideHeader?: boolean;
   /** Hide the text-file upload (the family offers its own way to open binary files). */
   hideUpload?: boolean;
+  /** Indent pasted and sample JSON. */
+  autoFormat?: boolean;
 }
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -45,6 +48,7 @@ export function InputEditor({
   disabled,
   hideHeader,
   hideUpload,
+  autoFormat = true,
 }: Props) {
   const { t } = useOptionalI18n();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -53,6 +57,8 @@ export function InputEditor({
   const empty = value.length === 0;
   const tooLong = value.length > maxChars;
   const parsed = isJson ? tryParseJson(value) : null;
+  const pasted = useRef(false);
+  const tidy = (text: string) => (isJson && autoFormat && text.length <= maxChars ? formatJsonText(text) : text);
 
   const reformat = (indent: number | undefined) => {
     if (!parsed?.ok) return;
@@ -83,7 +89,7 @@ export function InputEditor({
         empty && !disabled && (sample !== undefined || onSample) ? (
           <PaneButton
             icon={<Sparkles />}
-            onClick={() => (onSample ? onSample() : onChange(sample ?? ""))}
+            onClick={() => (onSample ? onSample() : onChange(tidy(sample ?? "")))}
             testId="input-try-sample"
             className="[@container(min-width:20rem)]:[&>span]:not-sr-only"
           >
@@ -113,17 +119,29 @@ export function InputEditor({
         </>
       }
     >
-      <CodeField
-        id={`ws-input-${id}`}
-        value={value}
-        onChange={onChange}
-        language={language}
-        placeholder={placeholder}
-        errorLine={err?.line ?? null}
-        disabled={disabled}
-        aria-label={label}
-        aria-describedby={err || tooLong ? `ws-input-${id}-note` : undefined}
-      />
+      <div
+        className="contents"
+        onPasteCapture={() => {
+          pasted.current = true;
+          // a paste that changes nothing must not format the next key press
+          setTimeout(() => (pasted.current = false));
+        }}
+      >
+        <CodeField
+          id={`ws-input-${id}`}
+          value={value}
+          onChange={(text) => {
+            onChange(pasted.current ? tidy(text) : text);
+            pasted.current = false;
+          }}
+          language={language}
+          placeholder={placeholder}
+          errorLine={err?.line ?? null}
+          disabled={disabled}
+          aria-label={label}
+          aria-describedby={err || tooLong ? `ws-input-${id}-note` : undefined}
+        />
+      </div>
       <AppFileInput
         ref={fileRef}
         className="hidden"

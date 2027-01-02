@@ -19,11 +19,14 @@ import {
 import { TOOL_HEADER_ACTIONS_ID } from "@/components/site/tool-header";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { optionSummary } from "../lib/options";
+import { outputKind } from "../lib/json-views";
+import { resultText } from "../lib/send-to";
 import { isSensitiveTool } from "../lib/sensitive";
 import type { LayoutProps } from "../lib/types";
 import { OptionsPopover } from "../shell/options-popover";
 import { useToolLayout } from "../state/hooks";
 import { workspaceActions, type WorkspaceState } from "../state/workspace-slice";
+import { SendMenu } from "./send-menu";
 
 type Root = { workspace: WorkspaceState };
 
@@ -72,6 +75,9 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode, o
           changedCount={session.changedCount}
           disabled={runner.running && !shape.live}
         />
+      )}
+      {!sensitive && runner.output && (
+        <SendMenu slug={detail.tool.slug} text={resultText(runner.output)} kind={outputKind(resultText(runner.output))} />
       )}
       {!previewMode &&
         !sensitive &&

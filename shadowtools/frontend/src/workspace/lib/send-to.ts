@@ -71,3 +71,11 @@ export function takeHandoff(slug: string): string | null {
 export function handoffTarget(inputs: { id: string }[]): string | null {
   return inputs[0]?.id ?? null;
 }
+
+/** Returns the text of a result, or an empty string. */
+export function resultText(output: { text?: string; json?: unknown } | null): string {
+  if (!output) return "";
+  if (output.text !== undefined) return output.text;
+  if (output.json) return JSON.stringify(output.json, null, 2);
+  return "";
+}

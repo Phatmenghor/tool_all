@@ -2,8 +2,9 @@
 "use client";
 
 import Link from "next/link";
-import { Edit, Leaf, Monitor, Play, Trash, Wrench } from "lucide-react";
+import { Check, Clock, Edit, Leaf, Monitor, Play, Trash, Wrench } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
+import { AppSwitch } from "@/components/custom/app-switch";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import { ROUTES } from "@/constants/app-routes/routes";
@@ -12,7 +13,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ToolSummary } from "@/features/categories";
 
 /** Translator passed in by the screen (column factories are not components). */
-type T = (key: string) => string;
+type T = (key: string, params?: Record<string, string>) => string;
 
 /** Small pill showing where a tool runs (browser, server or custom). */
 function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
@@ -59,6 +60,9 @@ export const toolsTableColumns = (h: {
   onEdit: (t: ToolSummary) => void;
   onDelete: (t: ToolSummary) => void;
   onPreview?: (t: ToolSummary) => void;
+  onToggleTested?: (t: ToolSummary, tested: boolean) => void;
+  /** Rows whose mark is being saved. */
+  savingTested?: ReadonlySet<string>;
 }): TableColumn<ToolSummary>[] => [
   {
     key: "name",
@@ -90,6 +94,23 @@ export const toolsTableColumns = (h: {
       >
         {t.status}
       </span>
+    ),
+  },
+  {
+    key: "testStatus",
+    label: h.t("admin.tools.tested"),
+    truncate: false,
+    render: (t) => (
+      <div className="flex" onClick={(e) => e.stopPropagation()}>
+        <AppSwitch
+          checked={t.testStatus === "SUCCESS"}
+          onCheckedChange={(tested) => h.onToggleTested?.(t, tested)}
+          disabled={h.savingTested?.has(t.id)}
+          aria-label={h.t("admin.tools.testedSwitch", { name: t.name })}
+          checkedIcon={<Check className="h-3.5 w-3.5" aria-hidden="true" />}
+          uncheckedIcon={<Clock className="h-3.5 w-3.5" aria-hidden="true" />}
+        />
+      </div>
     ),
   },
   {

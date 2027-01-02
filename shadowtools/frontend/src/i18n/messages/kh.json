@@ -997,6 +997,9 @@
       "delete": "លុបឧបករណ៍",
       "runtimeFrontend": "ផ្នែកខាងមុខ",
       "runtimeSpring": "Spring",
+      "tested": "បានសាកល្បង",
+      "testedSwitch": "បានសាកល្បង៖ {{name}}",
+      "testedFailed": "មិនអាចរក្សាទុកសញ្ញាសាកល្បងបានទេ",
       "runtimeCustom": "ផ្ទាល់ខ្លួន"
     },
     "users": {

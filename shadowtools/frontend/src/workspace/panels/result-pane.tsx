@@ -2,20 +2,20 @@
 
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
 import { copyText } from "@/components/shared/common/copy-text";
-import { AlertTriangle, Check, Copy, Download, Eye, Loader2, Wand2 } from "lucide-react";
+import { AlertTriangle, Braces, Check, Copy, Download, Loader2, Wand2 } from "lucide-react";
 import { useCallback, useId, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppDownloadMenu, AppTabPanels, AppTabs } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
-import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
 import { showToast } from "@/components/shared/common/show-toast";
 import { cn } from "@/lib/utils";
 import type { ClientToolOutput } from "@/tools/types";
-import { lineDiff, outputKind, toTable, tryParseJson } from "../lib/json-views";
+import { formatJsonText } from "../lib/auto-format";
+import { lineDiff, toTable, tryParseJson } from "../lib/json-views";
 import { outputLabelOf } from "../lib/labels";
-import { isSensitiveTool } from "../lib/sensitive";
+import { resultText } from "../lib/send-to";
 import type { LayoutProps } from "../lib/types";
 import { CodeView } from "../viewers/code-view";
 import { DiffView } from "../viewers/diff-view";
@@ -24,7 +24,6 @@ import { markdownToHtml } from "../lib/markdown-preview";
 import { TableView } from "../viewers/table-view";
 import { TreeView } from "../viewers/tree-view";
 import { PaneButton, PaneFrame } from "./pane-frame";
-import { SendMenu } from "./send-menu";
 
 type View = string;
 
@@ -46,14 +45,6 @@ const toBlob = (o: ClientToolOutput, fallbackMime = "text/plain;charset=utf-8"):
   if (o.text !== undefined) return new Blob([o.text], { type: fallbackMime });
   return null;
 };
-
-/** Returns the text of a result, or an empty string. */
-function resultText(o: ClientToolOutput | null): string {
-  if (!o) return "";
-  if (o.text !== undefined) return o.text;
-  if (o.json) return JSON.stringify(o.json, null, 2);
-  return "";
-}
 
 /** `renderReport` lets a family draw the structured report (cards, swatches, tables) in place of the generic key/value list; everything else (tabs, copy, download, send-to) stays shared. */
 export function ResultPane({
@@ -80,13 +71,16 @@ export function ResultPane({
   const { output, error, running, stale } = runner;
   const [chosen, setChosen] = useState<View | null>(null);
   const [copied, setCopied] = useState(false);
-  const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
+  const [formatted, setFormatted] = useState(false);
 
   const text = output?.text;
   // An image result with a report (size, source…) still has to show the picture, not only the numbers.
   const image = useMemo(() => (output?.file?.mime.startsWith("image/") && !output.text ? toBlob(output) : null), [output]);
   const hasText = text !== undefined && text !== "";
   const parsed = useMemo(() => (hasText ? tryParseJson(text!) : { ok: false as const }), [hasText, text]);
+  // One-line JSON (a minifier or canonicalizer) can be read indented; Copy and Download keep the exact result.
+  const indented = useMemo(() => (hasText && !text!.trim().includes("\n") ? formatJsonText(text!) : text), [hasText, text]);
+  const canFormat = indented !== text;
   const table = useMemo(() => (parsed.ok ? toTable(parsed.value) : null), [parsed]);
   const sourceText = shape.inputs[0] ? session.inputText(shape.inputs[0].id) : "";
   const diff = useMemo(() => {
@@ -136,13 +130,6 @@ export function ResultPane({
     window.setTimeout(() => setCopied(false), 1500);
   }, [output]);
 
-  const openPreview = () => {
-    if (!output) return;
-    const blob = toBlob(output, output.file?.mime);
-    const name = output.file?.name ?? engine.downloadFilename ?? `${tool.slug}.${parsed.ok ? "json" : "txt"}`;
-    if (blob) setPreview({ file: blob, filename: name });
-  };
-
   const reportStyle = useMemo(() => reportStyleFor(tool.slug), [tool.slug]);
   const useDevView =
     tool.categorySlug === "developer-tools" && hasText && (STRUCTURED_REPORT_SLUGS.has(tool.slug) || tool.slug === "text-diff-checker");
@@ -190,13 +177,10 @@ export function ResultPane({
     );
   const actions = output ? (
     <>
-      {(output.file ? isPreviewableFile(output.file.name) : Boolean(hasText || report)) && (
-        <PaneButton icon={<Eye />} onClick={openPreview} testId="result-preview">
-          {t("nUp.previewFile")}
+      {canFormat && view === "result" && (
+        <PaneButton icon={<Braces />} onClick={() => setFormatted((on) => !on)} testId="result-format">
+          {t(formatted ? "studio.view.raw" : "studio.format")}
         </PaneButton>
-      )}
-      {(hasText || report) && !isSensitiveTool(tool.slug, tool.categorySlug, tool.subcategorySlug) && (
-        <SendMenu slug={tool.slug} text={resultText(output)} kind={outputKind(resultText(output))} />
       )}
       {(hasText || (report && !fileOnly)) && downloadMenu}
     </>
@@ -297,7 +281,7 @@ export function ResultPane({
         <DiffView lines={diff} />
       ) : (
         <CodeView
-          text={text!}
+          text={formatted && canFormat ? indented! : text!}
           language={shape.outputLanguage}
           aria-label={label ?? outputLabelOf(engine, locale, t)}
           data-testid="result-code"
@@ -349,7 +333,6 @@ export function ResultPane({
           )}
         </div>
       </div>
-      <FilePreviewModal target={preview} onClose={() => setPreview(null)} />
     </PaneFrame>
   );
 }

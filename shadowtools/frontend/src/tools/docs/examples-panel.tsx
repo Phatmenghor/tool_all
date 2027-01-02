@@ -15,6 +15,7 @@ import { useClientEngine } from "@/workspace/hooks/use-engine";
 import type { ToolExample } from "@/workspace/lib/examples";
 import { loadFamilySamples, type FamilyExample } from "@/workspace/lib/family-samples";
 import { inferShape } from "@/workspace/lib/infer";
+import { showJson, showResultJson } from "@/workspace/lib/auto-format";
 import { getToolScreen } from "@/workspace/registry";
 import { DocCodeBlock } from "./doc-code-block";
 import { ExampleOutput } from "./example-output";
@@ -53,10 +54,13 @@ function CaseCard({
   const run = mode === "auto" || asked;
   const shape = useMemo(() => inferShape(detail, engine, getToolScreen(detail.tool.slug, detail.tool.categorySlug)), [detail, engine]);
 
+  const slug = detail.tool.slug;
+  const inputs = item.inputs.map((input) => ({ label: input.label, code: showJson(slug, input.code) }));
+
   // Input and output stand the same height, both as tall as the longer of the two.
-  const inputLines = item.inputs.length === 1 ? item.inputs[0].code.split("\n").length : undefined;
+  const inputLines = inputs.length === 1 ? inputs[0].code.split("\n").length : undefined;
   const outputText = result && "output" in result ? (result.output.text ?? result.output.html) : undefined;
-  const pairLines = inputLines && outputText ? Math.max(inputLines, outputText.split("\n").length) : undefined;
+  const pairLines = inputLines && outputText ? Math.max(inputLines, showResultJson(slug, outputText).split("\n").length) : undefined;
 
   useEffect(() => {
     if (!run) return;
@@ -84,7 +88,7 @@ function CaseCard({
       </div>
       <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         <div className="min-w-0 space-y-3">
-          {item.inputs.map((input) => (
+          {inputs.map((input) => (
             <div key={input.label} className="space-y-1.5">
               <h4 className="text-sm font-medium text-muted-foreground">{input.label}</h4>
               <DocCodeBlock code={input.code} language={shape.inputLanguage} label={input.label} minLines={pairLines} />
@@ -200,6 +204,7 @@ export function ExamplesPanel({ doc: initial, source = "registry", detail, onUse
   const fresh = (list: DocExample[]) => (shown ? list.filter((e) => !shown.has(e.code.trim())) : []);
   const basic = fresh(written.basic);
   const advanced = fresh(written.advanced);
+  const slug = detail?.tool.slug ?? doc.slug;
   const empty = shown !== null && shown.size === 0 && basic.length === 0 && advanced.length === 0;
 
   return (
@@ -208,13 +213,13 @@ export function ExamplesPanel({ doc: initial, source = "registry", detail, onUse
       {basic.length > 0 && (
         <section className="space-y-3" aria-label={detail ? t("toolDocs.moreExamples") : t("toolDocs.basicExamples")}>
           <h2 className="title-section">{detail ? t("toolDocs.moreExamples") : t("toolDocs.basicExamples")}</h2>
-          <DocExamples examples={basic} pick={pick} idPrefix="ex-basic" />
+          <DocExamples examples={basic} slug={slug} pick={pick} idPrefix="ex-basic" />
         </section>
       )}
       {advanced.length > 0 && (
         <section className="space-y-3" aria-label={t("toolDocs.advancedExamples")}>
           <h2 className="title-section">{t("toolDocs.advancedExamples")}</h2>
-          <DocExamples examples={advanced} pick={pick} idPrefix="ex-advanced" />
+          <DocExamples examples={advanced} slug={slug} pick={pick} idPrefix="ex-advanced" />
         </section>
       )}
       {empty && <EmptyState title={t("toolDocs.noExamples")} description={t("toolDocs.noExamplesHint")} />}

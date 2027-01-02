@@ -45,6 +45,8 @@ export interface CategoryCrumb {
   level: CategoryLevel;
 }
 
+export type ToolTestStatus = "SUCCESS" | "PENDING";
+
 export interface ToolSummary {
   id: string;
   code: string;
@@ -62,6 +64,8 @@ export interface ToolSummary {
   engineCode?: string | null;
   status: ToolStatus;
   usable: boolean;
+  /** Admin list only: the owner's own "previewed/tested" mark. */
+  testStatus?: ToolTestStatus;
   featured?: boolean;
   popular?: boolean;
   isNew?: boolean;

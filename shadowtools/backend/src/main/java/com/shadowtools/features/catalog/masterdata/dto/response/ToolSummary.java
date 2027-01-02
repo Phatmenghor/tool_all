@@ -2,6 +2,7 @@ package com.shadowtools.features.catalog.masterdata.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.shadowtools.enums.ToolStatus;
+import com.shadowtools.enums.ToolTestStatus;
 import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.Builder;
@@ -11,7 +12,7 @@ import lombok.extern.jackson.Jacksonized;
 /** Tool metadata returned in listings. */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Value
-@Builder
+@Builder(toBuilder = true)
 @Jacksonized
 public class ToolSummary {
 
@@ -41,6 +42,8 @@ public class ToolSummary {
     LocalDateTime updatedAt;
     String createdBy;
     String updatedBy;
+    /** Admin list only; null (omitted) everywhere else. */
+    ToolTestStatus testStatus;
 
     public boolean getUsable() {
         return usable;

@@ -11,6 +11,7 @@ import { useClientEngine } from "./hooks/use-engine";
 import { useHistoryRecorder } from "./hooks/use-history-recorder";
 import { useToolRunner } from "./hooks/use-tool-runner";
 import { useToolSession } from "./hooks/use-tool-session";
+import { formatJsonText, keepsLayout } from "./lib/auto-format";
 import { inferShape } from "./lib/infer";
 import { isSensitiveTool } from "./lib/sensitive";
 import { exampleState, starterValues, storedExamples, type ToolExample } from "./lib/examples";
@@ -105,22 +106,27 @@ function LoadedWorkspace({
   const examplePatch = useMemo(() => starterValues(detail, kh), [detail, kh]);
 
   const { setText, setValues, values } = session;
+  const fill = useCallback(
+    (example: ToolExample) => {
+      const next = exampleState(detail, example);
+      const format = shape.inputLanguage === "json" && !keepsLayout(detail.tool.slug);
+      setText(format ? formatJsonText(next.text) : next.text);
+      setValues(next.values);
+    },
+    [detail, shape.inputLanguage, setText, setValues],
+  );
   const applyExample = useCallback(
     (i: number) => {
       const ex = examples[i];
       if (!ex) return;
-      const next = exampleState(detail, ex);
-      setText(next.text);
-      setValues(next.values);
+      fill(ex);
     },
-    [detail, examples, setText, setValues],
+    [examples, fill],
   );
   // "Use in tool" on the Examples tab: fill the inputs once per request.
   useEffect(() => {
     if (!request) return;
-    const next = exampleState(detail, request.example);
-    setText(next.text);
-    setValues(next.values);
+    fill(request.example);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new request fills the inputs
   }, [request]);
   const onSample = useMemo(() => {

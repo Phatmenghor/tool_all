@@ -43,6 +43,38 @@ const detail = (over: Partial<ToolDetail["definition"]> = {}, slug = "demo-upper
   related: [],
 });
 
+describe("JSON in examples", () => {
+  const doc = (slug: string) => ({
+    ...buildFallbackDoc(detail({}, slug)),
+    examples: { basic: [{ title: { en: "One", kh: "" }, code: '{"a":[1,2]}', output: '{"id":12345678901234567890}' }], advanced: [] },
+  });
+  const shown = (slug: string) => {
+    render(
+      <I18nProvider>
+        <ExamplesPanel doc={doc(slug)} />
+      </I18nProvider>,
+    );
+  };
+
+  it("is indented, and Copy gives what is shown", async () => {
+    const writeText = vi.fn(async () => {});
+    Object.assign(navigator, { clipboard: { writeText } });
+    shown("json-demo");
+    fireEvent.click(screen.getAllByTestId("doc-copy")[0]);
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('{\n  "a": [\n    1,\n    2\n  ]\n}'));
+    fireEvent.click(screen.getAllByTestId("doc-copy")[1]);
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('{\n  "id": 12345678901234567890\n}'));
+  });
+
+  it("stays as written for a tool that depends on the exact characters", async () => {
+    const writeText = vi.fn(async () => {});
+    Object.assign(navigator, { clipboard: { writeText } });
+    shown("json-minifier");
+    fireEvent.click(screen.getAllByTestId("doc-copy")[0]);
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith('{"a":[1,2]}'));
+  });
+});
+
 describe("worked examples", () => {
   it("uses the built-in sample when the tool stores no example, and runs the real engine on it", async () => {
     const plan = planExamples(detail(), engine, [], false, labels);
