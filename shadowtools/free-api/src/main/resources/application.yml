@@ -3,7 +3,5 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-  config:
-    import: classpath:api-rate-limits.yml
   profiles:
     default: "${SPRING_PROFILES_DEFAULT:local}"

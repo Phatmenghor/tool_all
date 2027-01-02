@@ -3,6 +3,7 @@ package com.shadowtools.free.support;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.free.config.WebIntegrationProperties;
+import com.shadowtools.free.features.quotas.component.RateLimiter;
 import java.beans.ConstructorProperties;
 import java.util.Map;
 import lombok.AllArgsConstructor;
@@ -32,15 +33,15 @@ public abstract class ApiTestSupport {
     @Autowired protected WebIntegrationProperties web;
     @Autowired protected MockMvc mvc;
     @Autowired protected JdbcTemplate db;
+    @Autowired protected RateLimiter limiter;
 
     /** Removes rate-limit pressure so a test can issue many calls with one key. */
     @BeforeEach
     void relaxLimits() {
         db.update(
-                "update policy set guest_minute=1000000,guest_day=1000000,key_minute=1000000,"
-                        + "key_day=1000000,video_minute=1000000,max_keys=5,max_records=1000,"
+                "update policy set requests_per_second=1000000,max_keys=5,max_records=1000,"
                         + "maintenance=false,ecommerce=true,movie=true where id=1");
-        db.update("delete from counters");
+        limiter.reset();
     }
 
     /** One request: headers are optional, the status is asserted against the envelope. */

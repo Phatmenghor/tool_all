@@ -40,7 +40,7 @@ class SettingsEndpointsTest extends ApiTestSupport {
     @Test
     void readReturnsPolicyAndCounters() throws Exception {
         JsonNode settings = read();
-        assertThat(settings.path("policy").has("max_days")).isTrue();
+        assertThat(settings.path("policy").has("requests_per_second")).isTrue();
         assertThat(settings.has("keys")).isTrue();
         assertThat(settings.has("uploads")).isTrue();
     }
@@ -60,19 +60,17 @@ class SettingsEndpointsTest extends ApiTestSupport {
     @Test
     void saveUpdatesPolicyAndRejectsInvalidBodies() throws Exception {
         ObjectNode policy = (ObjectNode) read().path("policy").deepCopy();
-        policy.put("max_keys", 7);
+        policy.put("requests_per_second", 70);
         save(policy, web.getBridge())
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.policy.max_keys").value(7));
-        policy.put("max_keys", 5);
-        save(policy, web.getBridge()).andExpect(status().isOk());
+                .andExpect(jsonPath("$.policy.requests_per_second").value(70));
 
-        save(Map.of("max_keys", 1), web.getBridge())
+        save(Map.of("requests_per_second", 1), web.getBridge())
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errorCode").value("VALIDATION_FAILED"));
-        policy.put("max_days", 91);
+        policy.put("requests_per_second", 0);
         save(policy, web.getBridge()).andExpect(status().isBadRequest());
-        policy.put("max_days", 90);
+        policy.put("requests_per_second", 50);
         policy.put("movie", "yes");
         save(policy, web.getBridge()).andExpect(status().isBadRequest());
         policy.put("movie", true);

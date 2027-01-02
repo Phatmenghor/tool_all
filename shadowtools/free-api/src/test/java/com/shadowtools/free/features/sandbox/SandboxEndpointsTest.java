@@ -76,11 +76,20 @@ class SandboxEndpointsTest extends ApiTestSupport {
     }
 
     @Test
-    void rateLimitReturns429WithoutStackTrace() throws Exception {
+    void oneEndpointOverItsPerSecondLimitIsRefusedWhileOthersStillAnswer() throws Exception {
         var key = newKey();
-        db.update("update policy set key_minute=2 where id=1");
+        db.update("update policy set requests_per_second=1 where id=1");
+        limiter.reset();
+
+        // several calls, so that at least two of them fall within the same second
+        var statuses = new java.util.ArrayList<Integer>();
+        for (int i = 0; i < 5; i++)
+            statuses.add(
+                    mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/v1/ecommerce/products/1"))
+                            .andReturn().getResponse().getStatus());
+        org.assertj.core.api.Assertions.assertThat(statuses).contains(200, 429);
+
+        // a key changes nothing, and another endpoint has its own allowance
         call("GET", "sandbox").key(key.getSecret()).expect(200);
-        call("GET", "sandbox").key(key.getSecret()).expect(200);
-        call("GET", "sandbox").key(key.getSecret()).expect(429);
     }
 }

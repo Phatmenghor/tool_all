@@ -33,20 +33,9 @@ public class Policy {
     @Column(name = "max_keys")
     private int maxKeys;
 
-    @Column(name = "guest_minute")
-    private int guestMinute;
-
-    @Column(name = "guest_day")
-    private int guestDay;
-
-    @Column(name = "key_minute")
-    private int keyMinute;
-
-    @Column(name = "key_day")
-    private int keyDay;
-
-    @Column(name = "video_minute")
-    private int videoMinute;
+    /** Requests one address may send to one endpoint within a second. */
+    @Column(name = "requests_per_second")
+    private int requestsPerSecond;
 
     /** Whether a module ("ecommerce", "movie") is switched on; modules without a switch are always on. */
     public boolean isEnabled(String module) {

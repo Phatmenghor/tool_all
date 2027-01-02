@@ -1,69 +1,45 @@
 package com.shadowtools.free.features.quotas.component;
 
-import static com.shadowtools.free.exception.ApiException.require;
-
-import com.shadowtools.free.config.RateLimitProperties;
-import com.shadowtools.free.config.RateLimitProperties.Budget;
-import com.shadowtools.free.features.quotas.models.Counter;
-import com.shadowtools.free.features.quotas.models.CounterId;
-import com.shadowtools.free.features.quotas.repository.CounterRepository;
-import com.shadowtools.free.shared.component.DigestHasher;
-import com.shadowtools.free.shared.constant.TimeConstants;
+import com.shadowtools.free.features.quotas.repository.PolicyRepository;
 import java.time.Clock;
+import java.util.HashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import static com.shadowtools.free.exception.ApiException.require;
 
-/** Counts requests per scope and time window and refuses the ones over the limit (429). */
+/**
+ * Refuses (429) the requests of a scope over the limit within one second. Counts are kept in memory, so a flood is
+ * turned away without writing to the database; each running instance counts on its own.
+ */
 @Component
 @RequiredArgsConstructor
 public class RateLimiter {
 
-    private final CounterRepository counters;
-    private final RateLimitProperties limits;
+    private final PolicyRepository policies;
     private final Clock clock;
+    private final Map<String, Integer> hits = new HashMap<>();
+    private long second = -1;
+    private int limit;
 
-    /** Counts one request of {@code scope}; returns how many more fit in the window, or throws 429. */
-    public int consume(String scope, long duration, int limit) {
-        long start = clock.millis() / duration * duration;
-        CounterId id = new CounterId(duration + "-" + scope, start);
-
-        // The first request of a window opens a counter; later ones add to it
-        Counter counter = counters.findById(id).orElseGet(() -> open(id));
-        long next = counter.getHits() + 1;
-        require(next <= limit, 429, "RATE_LIMIT_EXCEEDED");
-        counter.setHits(next);
-        counters.save(counter);
-
-        return limit - (int) next;
-    }
-
-    /** Counts one request against the budget of its route ("GET /api/v1/..."), or the fallback budget. */
-    public int consumeRoute(String route, String scope) {
-        Budget budget = limits.getRoutes().get(route);
-        String name = route;
-        if (budget == null) {
-            name = "fallback";
-            budget = limits.getFallback();
+    /** Counts one request of {@code scope}; returns how many more fit in this second, or throws 429. */
+    public synchronized int consume(String scope) {
+        long now = clock.millis() / 1000;
+        if (now != second) {
+            // a new second starts everyone at zero and picks up a changed limit
+            limit = policies.current().getRequestsPerSecond();
+            second = now;
+            hits.clear();
         }
+        int count = hits.merge(scope, 1, Integer::sum);
+        require(count <= limit, 429, "RATE_LIMIT_EXCEEDED");
 
-        return consume("route" + DigestHasher.hash(name + ":" + scope), budget.getSeconds() * 1000L, budget.getRequests());
+        return limit - count;
     }
 
-    /** Removes counters nobody can still hit: older than a day and than the longest route window. */
-    public void prune() {
-        long longestSeconds = limits.getFallback().getSeconds();
-        for (Budget budget : limits.getRoutes().values()) {
-            longestSeconds = Math.max(longestSeconds, budget.getSeconds());
-        }
-        long retention = Math.max(TimeConstants.DAY, longestSeconds * 1000L);
-        counters.deleteOlderThan(clock.millis() - retention);
-    }
-
-    private Counter open(CounterId id) {
-        Counter counter = new Counter();
-        counter.setScopeKey(id.getScopeKey());
-        counter.setWindowStart(id.getWindowStart());
-
-        return counter;
+    /** Forgets the current second, including the limit read for it. */
+    public synchronized void reset() {
+        second = -1;
+        hits.clear();
     }
 }

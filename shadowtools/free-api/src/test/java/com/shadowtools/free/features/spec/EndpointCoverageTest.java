@@ -48,7 +48,6 @@ class EndpointCoverageTest extends ApiTestSupport {
                 if (crashed || unrouted) {
                     failures.add(method + " " + url + " -> " + response.getStatus() + " " + text);
                 }
-                db.update("delete from counters");
             }
         }
 

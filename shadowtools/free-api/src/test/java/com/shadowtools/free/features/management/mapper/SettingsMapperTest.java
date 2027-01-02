@@ -16,30 +16,24 @@ class SettingsMapperTest {
         request.setMaintenance(true);
         request.setEcommerce(false);
         request.setMovie(true);
-        request.setMaxRecords(11);
-        request.setMaxDays(12);
-        request.setMaxKeys(13);
-        request.setGuestMinute(14);
-        request.setGuestDay(15);
-        request.setKeyMinute(16);
-        request.setKeyDay(17);
-        request.setVideoMinute(18);
+        request.setRequestsPerSecond(14);
 
         return request;
     }
 
     @Test
-    void updateEntityCopiesEverySetting() {
+    void updateEntityCopiesEverySettingAndKeepsTheStorageCaps() {
         Policy policy = new Policy();
         policy.setId(1);
+        policy.setMaxKeys(5);
 
         mapper.updateEntity(request(), policy);
 
         assertThat(policy.getId()).isEqualTo(1);
+        assertThat(policy.getMaxKeys()).isEqualTo(5);
         assertThat(policy.isMaintenance()).isTrue();
         assertThat(policy.isEcommerce()).isFalse();
-        assertThat(policy.getMaxDays()).isEqualTo(12);
-        assertThat(policy.getVideoMinute()).isEqualTo(18);
+        assertThat(policy.getRequestsPerSecond()).isEqualTo(14);
     }
 
     @Test
@@ -49,7 +43,7 @@ class SettingsMapperTest {
 
         var response = mapper.toResponse(policy);
 
-        assertThat(response.getMaxKeys()).isEqualTo(13);
+        assertThat(response.getRequestsPerSecond()).isEqualTo(14);
         assertThat(response.isMovie()).isTrue();
     }
 }

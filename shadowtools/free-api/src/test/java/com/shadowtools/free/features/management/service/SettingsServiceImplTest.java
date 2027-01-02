@@ -37,7 +37,7 @@ class SettingsServiceImplTest {
     @Test
     void readReturnsThePolicyAndTheTotals() {
         Policy policy = new Policy();
-        policy.setMaxKeys(5);
+        policy.setRequestsPerSecond(5);
         when(policies.current()).thenReturn(policy);
         when(keys.count()).thenReturn(3L);
         when(keys.totalHits()).thenReturn(40L);
@@ -45,7 +45,7 @@ class SettingsServiceImplTest {
 
         var settings = service.read(request);
 
-        assertThat(settings.getPolicy().getMaxKeys()).isEqualTo(5);
+        assertThat(settings.getPolicy().getRequestsPerSecond()).isEqualTo(5);
         assertThat(settings.getKeys()).isEqualTo(3);
         assertThat(settings.getRequests()).isEqualTo(40);
         assertThat(settings.getUploads()).isEqualTo(2);
@@ -58,15 +58,14 @@ class SettingsServiceImplTest {
         when(policies.lockCurrent()).thenReturn(policy);
         when(policies.current()).thenReturn(policy);
         UpdateSettingsRequest body = new UpdateSettingsRequest();
-        body.setMaxKeys(9);
-        body.setMaxDays(7);
+        body.setRequestsPerSecond(9);
 
         service.save(request, body);
 
         ArgumentCaptor<AuditEvent> event = ArgumentCaptor.forClass(AuditEvent.class);
         verify(audit).save(event.capture());
         verify(policies).save(policy);
-        assertThat(policy.getMaxKeys()).isEqualTo(9);
+        assertThat(policy.getRequestsPerSecond()).isEqualTo(9);
         assertThat(event.getValue().getActor()).isEqualTo("admin");
         assertThat(event.getValue().getHappenedAt()).isEqualTo(5);
     }
