@@ -511,6 +511,17 @@ function walkNodes(st: State, nodes: Node[], ctx: Ctx | "free", parents: Directi
       if (n.block) walkNodes(st, n.block, "free", [...parents, n]);
       continue;
     }
+    // Without its ";" a directive takes the next line's directive as more arguments, which nginx -t refuses.
+    const swallowed = n.args.findIndex(
+      (x, i) => !x.quote && x.line > (i ? n.args[i - 1].line : n.line) && directiveFor(x.value, ctx) !== undefined,
+    );
+    if (swallowed >= 0) {
+      const before = n.args.slice(0, swallowed);
+      const text = [n.name, ...before.map((x) => x.raw)].join(" ");
+      add(st, "NGX001", "error", `Missing ";" after "${text}".`, before[before.length - 1] ?? n, n.name);
+      if (n.block) walkNodes(st, n.block, "free", [...parents, n]);
+      continue;
+    }
     if (defs.length === 0) {
       add(st, "NGX101", "warning", `Unknown directive "${n.name}".`, n, n.name);
       if (n.block) walkNodes(st, n.block, "free", [...parents, n]);

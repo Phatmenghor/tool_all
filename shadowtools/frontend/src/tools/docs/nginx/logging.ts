@@ -1135,8 +1135,8 @@ ls -l /var/log/nginx/`,
   {
     slug: "nginx-access-log-analyzer",
     overview: [
-      "Reads an nginx access log (combined, JSON lines, LEEF or any custom `log_format`) in your browser and reports requests, unique IPs, error rates, top paths, client IPs, methods, user agents, status classes, traffic over time, cache hit ratio and findings with fixes. Files up to 200 MB, `.gz` supported.",
-      "អាន nginx access log (combined, JSON lines, LEEF ឬ `log_format` ផ្ទាល់ខ្លួនណាមួយ) ក្នុងកម្មវិធីរុករក ហើយរាយការណ៍សំណើ IP ខុសគ្នា អត្រាកំហុស path កំពូល IP របស់ client method user agent ថ្នាក់ status ចរាចរណ៍តាមពេល អត្រា cache hit និងការរកឃើញជាមួយវិធីជួសជុល។ ឯកសាររហូតដល់ 200 MB គាំទ្រ `.gz`។",
+      "Reads an nginx access log (combined, JSON lines, LEEF or a custom `log_format`) in your browser and reports requests, unique IPs, 4xx and 5xx counts, bandwidth, the time span, p95 response time (when logged), top paths, client IPs, methods, user agents, status codes and findings on high error rates with fixes. Files up to 200 MB, `.gz` supported.",
+      "អាន nginx access log (combined, JSON lines, LEEF ឬ `log_format` ផ្ទាល់ខ្លួន) ក្នុងកម្មវិធីរុករក ហើយរាយការណ៍សំណើ IP ខុសគ្នា ចំនួន 4xx និង 5xx bandwidth ចន្លោះពេល ពេលឆ្លើយ p95 (ពេលមានក្នុង log) path កំពូល IP របស់ client method user agent លេខ status និងការរកឃើញអំពីអត្រាកំហុសខ្ពស់ជាមួយវិធីជួសជុល។ ឯកសាររហូតដល់ 200 MB គាំទ្រ `.gz`។",
     ],
     purpose: [
       "It answers the first questions of every incident: how much traffic, how many errors, from whom, on which paths, and is anything abnormal. It gives the overview that the specialised analyzers (status, traffic, response time, IP, upstream, suspicious) then drill into.",
@@ -1191,28 +1191,24 @@ ls -lh /tmp/access-last-hour.gz`,
           ],
         },
       ),
-      ex(["The log format that gives the richest report", "ទ្រង់ទ្រាយ log ដែលផ្តល់របាយការណ៍សម្បូរបំផុត"], TIMING_FORMAT),
+      ex(["A log format with timing fields", "ទ្រង់ទ្រាយ log ដែលមានវាលពេលវេលា"], TIMING_FORMAT),
     ],
     useCases: [
-      ["Find out which IP or bot is responsible for a traffic jump.", "រកថា IP ឬ bot ណាទទួលខុសត្រូវចំពោះការកើនឡើងចរាចរណ៍។"],
+      ["Find out which IP or user agent sends the most requests.", "រកថា IP ឬ user agent ណាផ្ញើសំណើច្រើនបំផុត។"],
       ["Check the 5xx rate after a deployment.", "ពិនិត្យអត្រា 5xx ក្រោយ deploy។"],
-      [
-        "Confirm that the cache works through the cache hit ratio (needs `upstream_cache_status`).",
-        "បញ្ជាក់ថា cache ដំណើរការតាមអត្រា cache hit (ត្រូវការ `upstream_cache_status`)។",
-      ],
     ],
     practices: [
       [
-        "Log timings (`$request_time`, upstream fields): without them the response time and upstream views stay empty.",
-        "កត់ត្រាពេលវេលា (`$request_time` វាល upstream)៖ បើគ្មាន ទិដ្ឋភាពពេលឆ្លើយ និង upstream នៅទទេ។",
+        "Log `$request_time`: without it the summary has no p95 response time.",
+        "កត់ត្រា `$request_time`៖ បើគ្មានវា សង្ខេបមិនមានពេលឆ្លើយ p95 ទេ។",
       ],
       [
         "Analyze a period with a known cause (the incident window), not a month of mixed data.",
         "វិភាគរយៈពេលដែលមានមូលហេតុស្គាល់ (ផ្ទៃពេលឧប្បត្តិហេតុ) មិនមែនទិន្នន័យលាយមួយខែ។",
       ],
       [
-        "If your site is behind a CDN, log `$http_x_forwarded_for` or use the realip module, or every IP is the CDN's.",
-        "បើគេហទំព័រអ្នកនៅក្រោយ CDN log `$http_x_forwarded_for` ឬប្រើ module realip បើមិនដូច្នេះ IP ទាំងអស់ជារបស់ CDN។",
+        "If your site is behind a CDN, configure the realip module before logging, or every IP is the CDN's.",
+        "បើគេហទំព័រអ្នកនៅក្រោយ CDN កំណត់ module realip មុនកត់ត្រា log បើមិនដូច្នេះ IP ទាំងអស់ជារបស់ CDN។",
       ],
     ],
     errors: [
@@ -1231,13 +1227,13 @@ ls -lh /tmp/access-last-hour.gz`,
         ["Some lines are skipped", "បន្ទាត់ខ្លះត្រូវបានរំលង"],
         ["Truncated lines or mixed formats (two `log_format` in one file).", "បន្ទាត់ដែលកាត់ ឬទ្រង់ទ្រាយលាយ (`log_format` ពីរក្នុងឯកសារតែមួយ)។"],
         [
-          "Check the skipped count in the summary and the first skipped sample; analyze each format separately.",
-          "ពិនិត្យចំនួនរំលងក្នុងសង្ខេប និងគំរូរំលងដំបូង; វិភាគទ្រង់ទ្រាយនីមួយៗដោយឡែក។",
+          "Check the note with the number of skipped lines; analyze each format separately.",
+          "ពិនិត្យកំណត់ចំណាំដែលបង្ហាញចំនួនបន្ទាត់រំលង; វិភាគទ្រង់ទ្រាយនីមួយៗដោយឡែក។",
         ],
       ],
       [
         ["The browser is slow with a very large file", "កម្មវិធីរុករកយឺតជាមួយឯកសារធំខ្លាំង"],
-        ["More than 200 MB or millions of distinct paths.", "លើស 200 MB ឬ path ខុសគ្នារាប់លាន។"],
+        ["A file close to the 200 MB limit, or millions of distinct paths.", "ឯកសារជិតដល់ដែនកំណត់ 200 MB ឬ path ខុសគ្នារាប់លាន។"],
         [
           "Filter first (`grep ' 5[0-9][0-9] '`, a time window) and open the smaller file.",
           "ចម្រោះមុន (`grep ' 5[0-9][0-9] '` ផ្ទៃពេល) ហើយបើកឯកសារតូចជាង។",
@@ -1247,8 +1243,8 @@ ls -lh /tmp/access-last-hour.gz`,
     security: PRIVACY_LOG,
     limitations: [
       [
-        "Counts are computed from the lines you provide, not from live traffic. IP and path tables keep up to 100000 distinct values; further requests count only in totals.",
-        "ចំនួនត្រូវបានគណនាពីបន្ទាត់ដែលអ្នកផ្តល់ មិនមែនពីចរាចរណ៍ផ្ទាល់ទេ។ តារាង IP និង path រក្សាតម្លៃខុសគ្នារហូតដល់ 100000; សំណើបន្ថែមរាប់តែក្នុងសរុប។",
+        "Counts are computed from the lines you provide, not from live traffic. IP and path tables keep up to 50000 distinct values; further requests count only in totals.",
+        "ចំនួនត្រូវបានគណនាពីបន្ទាត់ដែលអ្នកផ្តល់ មិនមែនពីចរាចរណ៍ផ្ទាល់ទេ។ តារាង IP និង path រក្សាតម្លៃខុសគ្នារហូតដល់ 50000; សំណើបន្ថែមរាប់តែក្នុងសរុប។",
       ],
     ],
     verify: [
@@ -1572,16 +1568,16 @@ server {
   {
     slug: "nginx-request-traffic-analyzer",
     overview: [
-      "Shows traffic over time from the access log: requests, bytes and errors per time bucket (UTC), the peak minute and requests per second, spikes, request methods, protocols (HTTP/1.1, HTTP/2, HTTP/3), hosts and the cache status split.",
-      "បង្ហាញចរាចរណ៍តាមពេលពី access log៖ សំណើ byte និងកំហុសក្នុងមួយ time bucket (UTC) នាទីកំពូល និងសំណើក្នុងមួយវិនាទី ការកើនឡើងភ្លាមៗ method របស់សំណើ protocol (HTTP/1.1, HTTP/2, HTTP/3) host និងការបែងចែក cache status។",
+      "Shows requests over time from the access log (UTC time buckets) and flags a sharp spike, with total bandwidth, average bytes per request, the top paths by bandwidth, request methods and protocols (HTTP/1.1, HTTP/2, HTTP/3).",
+      "បង្ហាញសំណើតាមពេលពី access log (time bucket ជា UTC) ហើយសម្គាល់ការកើនឡើងខ្លាំង ព្រមទាំង bandwidth សរុប byte មធ្យមក្នុងមួយសំណើ path កំពូលតាម bandwidth method របស់សំណើ និង protocol (HTTP/1.1, HTTP/2, HTTP/3)។",
     ],
     purpose: [
-      "Capacity planning and incident timelines need the shape of the traffic, not totals. A spike five times above the median at 02:14 explains the `504`s at 02:15. The bucket size adapts to the log's time range.",
-      "ការរៀបចំសមត្ថភាព និងបន្ទាត់ពេលឧប្បត្តិហេតុត្រូវការរូបរាងចរាចរណ៍ មិនមែនតម្លៃសរុបទេ។ ការកើនឡើងលើសមធ្យម 5 ដងនៅ 02:14 ពន្យល់ `504` នៅ 02:15។ ទំហំ bucket សម្របតាមជួរពេលវេលារបស់ log។",
+      "Capacity planning and incident timelines need the shape of the traffic, not totals. A bucket far above the average at 02:14 can explain the `504`s at 02:15. The bucket size adapts to the log's time range.",
+      "ការរៀបចំសមត្ថភាព និងបន្ទាត់ពេលឧប្បត្តិហេតុត្រូវការរូបរាងចរាចរណ៍ មិនមែនតម្លៃសរុបទេ។ bucket ដែលខ្ពស់ជាងមធ្យមឆ្ងាយនៅ 02:14 អាចពន្យល់ `504` នៅ 02:15។ ទំហំ bucket សម្របតាមជួរពេលវេលារបស់ log។",
     ],
     whenToUse: [
-      "Use it to find the busiest minute before sizing workers, to see whether errors follow traffic peaks, or to compare protocol shares before enabling HTTP/3.",
-      "ប្រើដើម្បីរកនាទីមមាញឹកបំផុតមុនកំណត់ទំហំ worker ដើម្បីមើលថាតើកំហុសតាមចំណុចកំពូលចរាចរណ៍ឬអត់ ឬប្រៀបធៀបចំណែក protocol មុនបើក HTTP/3។",
+      "Use it to find the busiest period before sizing workers, to locate a traffic spike in time, or to compare protocol shares before enabling HTTP/3.",
+      "ប្រើដើម្បីរករយៈពេលមមាញឹកបំផុតមុនកំណត់ទំហំ worker ដើម្បីរកពេលដែលចរាចរណ៍កើនឡើងភ្លាមៗ ឬប្រៀបធៀបចំណែក protocol មុនបើក HTTP/3។",
     ],
     steps: [
       [
@@ -1590,13 +1586,18 @@ server {
       ],
       ["Set `bars` for the number of time buckets in the charts (10 to 120).", "កំណត់ `bars` សម្រាប់ចំនួន time bucket ក្នុងក្រាហ្វ (10 ដល់ 120)។"],
       [
-        "Read the peak and spike findings, then the timeline table for exact numbers.",
-        "អានការរកឃើញចំណុចកំពូលនិងការកើនឡើងភ្លាមៗ បន្ទាប់មកតារាងបន្ទាត់ពេលសម្រាប់លេខពិតប្រាកដ។",
+        "Read the spike finding, then the requests over time chart and the tables.",
+        "អានការរកឃើញអំពីការកើនឡើងភ្លាមៗ បន្ទាប់មកក្រាហ្វសំណើតាមពេល និងតារាង។",
       ],
     ],
     options: [
       ...LOG_OPTIONS,
-      ["bars", ["Number of bars (time buckets) in the charts, 10 to 120.", "ចំនួនរបារ (time bucket) ក្នុងក្រាហ្វ 10 ដល់ 120។"], "40", ["10-120"]],
+      [
+        "bars",
+        ["Maximum number of bars (time buckets) in the chart, 10 to 120.", "ចំនួនរបារ (time bucket) អតិបរមាក្នុងក្រាហ្វ 10 ដល់ 120។"],
+        "40",
+        ["10-120"],
+      ],
     ],
     basic: [
       ex(
@@ -1607,29 +1608,27 @@ server {
 203.0.113.20 - - [23/Dec/2026:02:11:31 +0000] "GET /api HTTP/1.1" 502 157 "-" "curl/8.5.0"`,
         {
           lang: "text",
-          output: "[pass] No sharp traffic spikes detected: 4 requests (91.5 KB) across 2 time bucket(s).\nRequests over time (UTC): 02:10 -> 2, 02:11 -> 2\nHTTP protocols: HTTP/2.0 2 (50.0%), HTTP/1.1 2 (50.0%)",
+          output:
+            "[pass] No sharp traffic spikes detected: 4 requests (91.5 KB) across 2 time bucket(s).\nRequests over time (UTC): 02:10 -> 2, 02:11 -> 2\nHTTP protocols: HTTP/2.0 2 (50.0%), HTTP/1.1 2 (50.0%)",
         },
       ),
     ],
     advanced: [
       ex(
-        ["Add the cache status and host to the log to see cache efficiency", "បន្ថែម cache status និង host ទៅ log ដើម្បីមើលប្រសិទ្ធភាព cache"],
-        `log_format timing '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent" request_time=$request_time upstream_cache_status="$upstream_cache_status" host=$host';
-access_log /var/log/nginx/access.log timing;`,
+        ["A log format with the fields this report reads", "ទ្រង់ទ្រាយ log ដែលមានវាលដែលរបាយការណ៍នេះអាន"],
+        `log_format traffic '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent"';
+access_log /var/log/nginx/access.log traffic;`,
         {
           description: [
-            "The Cache status table and the hit ratio finding appear when `upstream_cache_status` is in the log.",
-            "តារាង Cache status និងការរកឃើញអត្រា hit លេចឡើងពេល `upstream_cache_status` នៅក្នុង log។",
+            "`$time_local` places each request on the timeline, `$request` gives the method, path and protocol, `$body_bytes_sent` gives the bandwidth.",
+            "`$time_local` ដាក់សំណើនីមួយៗលើបន្ទាត់ពេល `$request` ផ្តល់ method, path និង protocol ហើយ `$body_bytes_sent` ផ្តល់ bandwidth។",
           ],
         },
       ),
     ],
     useCases: [
-      ["Find the busiest minute of the day to size `worker_connections`.", "រកនាទីមមាញឹកបំផុតនៃថ្ងៃដើម្បីកំណត់ទំហំ `worker_connections`។"],
-      [
-        "Check that a marketing mail campaign caused the spike and that the cache absorbed it.",
-        "ពិនិត្យថាយុទ្ធនាការអ៊ីមែលផ្សព្វផ្សាយបណ្តាលឲ្យកើនឡើង ហើយ cache ស្រូបវា។",
-      ],
+      ["Find the busiest period of the day to help size `worker_connections`.", "រករយៈពេលមមាញឹកបំផុតនៃថ្ងៃ ដើម្បីជួយកំណត់ទំហំ `worker_connections`។"],
+      ["Check whether a spike matches the time of a marketing mail campaign.", "ពិនិត្យថាតើការកើនឡើងត្រូវនឹងពេលយុទ្ធនាការអ៊ីមែលផ្សព្វផ្សាយឬទេ។"],
       ["Estimate HTTP/2 and HTTP/3 adoption by protocol share.", "ប៉ាន់ស្មានការប្រើ HTTP/2 និង HTTP/3 តាមចំណែក protocol។"],
     ],
     practices: [
@@ -1648,12 +1647,12 @@ access_log /var/log/nginx/access.log timing;`,
     ],
     errors: [
       [
-        ['"The log lines have no timestamp I can read"', '"The log lines have no timestamp I can read"'],
-        ["The `log_format` has no `$time_local` or `$time_iso8601`.", "`log_format` គ្មាន `$time_local` ឬ `$time_iso8601`។"],
-        ["Add one of them to `log_format`; the report shows a ready line.", "បន្ថែមមួយក្នុងចំណោមវាទៅ `log_format`; របាយការណ៍បង្ហាញបន្ទាត់ដែលរួចរាល់។"],
+        ["A `(no timestamp)` bar appears in the chart", "របារ `(no timestamp)` លេចឡើងក្នុងក្រាហ្វ"],
+        ["Some lines have no readable `$time_local` or `$time_iso8601`.", "បន្ទាត់ខ្លះគ្មាន `$time_local` ឬ `$time_iso8601` ដែលអានបាន។"],
+        ["Add one of them to `log_format` and collect new traffic.", "បន្ថែមមួយក្នុងចំណោមវាទៅ `log_format` ហើយប្រមូលចរាចរណ៍ថ្មី។"],
       ],
       [
-        ['"The log covers less than one bucket"', '"The log covers less than one bucket"'],
+        ["The chart has only one or two bars", "ក្រាហ្វមានរបារតែមួយ ឬពីរ"],
         ["Too few lines or too short a time range.", "បន្ទាត់តិចពេក ឬជួរពេលវេលាខ្លីពេក។"],
         ["Paste a longer part of the log.", "បិទភ្ជាប់ផ្នែកវែងជាងនៃ log។"],
       ],
@@ -1692,12 +1691,12 @@ access_log /var/log/nginx/access.log timing;`,
   {
     slug: "nginx-response-time-analyzer",
     overview: [
-      "Computes mean, p50, p90, p95, p99 and maximum of `$request_time`, draws the distribution, lists the slowest paths (average and maximum, three or more requests), compares total time with `$upstream_response_time` and flags requests that hit the 60 second default timeout.",
-      "គណនា mean, p50, p90, p95, p99 និងអតិបរមានៃ `$request_time` គូរការចែកចាយ រាយ path យឺតបំផុត (មធ្យមនិងអតិបរមា សំណើបីឬច្រើន) ប្រៀបធៀបពេលសរុបជាមួយ `$upstream_response_time` ហើយសម្គាល់សំណើដែលដល់ timeout លំនាំដើម 60 វិនាទី។",
+      "Computes p50, p90, p95, p99 and maximum of `$request_time`, draws the distribution, lists the slowest paths (requests, average and maximum) and the slowest individual requests, and flags slow requests and requests that hit the 60 second default timeout.",
+      "គណនា p50, p90, p95, p99 និងអតិបរមានៃ `$request_time` គូរការចែកចាយ រាយ path យឺតបំផុត (ចំនួនសំណើ មធ្យម និងអតិបរមា) និងសំណើយឺតបំផុតនីមួយៗ ហើយសម្គាល់សំណើយឺត និងសំណើដែលដល់ timeout លំនាំដើម 60 វិនាទី។",
     ],
     purpose: [
-      "Averages hide the pain: a mean of 80 ms can come with a p99 of 8 seconds. Percentiles show what the slowest users experience and the per-path table shows where to optimise. The upstream comparison tells whether the time is spent in the application or in sending to a slow client.",
-      "មធ្យមលាក់ការឈឺចាប់៖ mean 80 ms អាចមកជាមួយ p99 8 វិនាទី។ percentile បង្ហាញអ្វីដែលអ្នកប្រើយឺតបំផុតជួប ហើយតារាងតាម path បង្ហាញកន្លែងត្រូវបង្កើនប្រសិទ្ធភាព។ ការប្រៀបធៀប upstream ប្រាប់ថាតើពេលវេលាចំណាយក្នុងកម្មវិធី ឬក្នុងការផ្ញើទៅ client យឺត។",
+      "Averages hide the pain: a mean of 80 ms can come with a p99 of 8 seconds. Percentiles show what the slowest users experience and the per-path table shows where to optimise.",
+      "មធ្យមលាក់ការឈឺចាប់៖ mean 80 ms អាចមកជាមួយ p99 8 វិនាទី។ percentile បង្ហាញអ្វីដែលអ្នកប្រើយឺតបំផុតជួប ហើយតារាងតាម path បង្ហាញកន្លែងត្រូវបង្កើនប្រសិទ្ធភាព។",
     ],
     whenToUse: [
       "Use it when users say the site is slow, before and after an optimisation, and to choose a realistic `proxy_read_timeout`. The log must contain `$request_time`.",
@@ -1721,8 +1720,8 @@ access_log /var/log/nginx/access.log timing;`,
       [
         "slowSeconds",
         [
-          'Threshold for "slow" in seconds (0.05 to 600). p95 above it and paths averaging above it become findings.',
-          'កម្រិតសម្រាប់ "យឺត" ជាវិនាទី (0.05 ដល់ 600)។ p95 លើសវា និង path ដែលមធ្យមលើសវាក្លាយជាការរកឃើញ។',
+          'Threshold for "slow" in seconds (0.05 to 600). Requests at or above it are counted in a finding, which is high severity when p95 also reaches it.',
+          'កម្រិតសម្រាប់ "យឺត" ជាវិនាទី (0.05 ដល់ 600)។ សំណើដែលស្មើ ឬលើសវាត្រូវបានរាប់ក្នុងការរកឃើញ ដែលមានកម្រិតធ្ងន់ (high) ពេល p95 ក៏ដល់វាដែរ។',
         ],
         "1",
         ["0.05-600"],
@@ -1750,14 +1749,17 @@ access_log /var/log/nginx/access.log timing;`,
     ],
     useCases: [
       ["Prove a regression: p95 jumped from 0.2 s to 1.4 s after a release.", "បង្ហាញការថយក្រោយ៖ p95 លោតពី 0.2 s ទៅ 1.4 s ក្រោយចេញផ្សាយ។"],
-      ["Find the three endpoints that cause 80% of the slow requests.", "រក endpoint បីដែលបង្កើត 80% នៃសំណើយឺត។"],
-      ["Decide a timeout from data: p99.9 plus margin, not a guess.", "សម្រេច timeout ពីទិន្នន័យ៖ p99.9 បូកកម្រិតបំរុង មិនមែនការស្មានទេ។"],
+      ["Find the endpoints with the slowest requests.", "រក endpoint ដែលមានសំណើយឺតបំផុត។"],
+      [
+        "Decide a timeout from data: p99 and the maximum plus margin, not a guess.",
+        "សម្រេច timeout ពីទិន្នន័យ៖ p99 និងអតិបរមា បូកកម្រិតបំរុង មិនមែនការស្មានទេ។",
+      ],
     ],
     practices: [
       ["Judge by p95 and p99, not the mean.", "វិនិច្ឆ័យតាម p95 និង p99 មិនមែនមធ្យមទេ។"],
       [
-        "`$request_time` includes sending to slow clients: use the upstream comparison to separate application time from network time.",
-        "`$request_time` រួមទាំងការផ្ញើទៅ client យឺត៖ ប្រើការប្រៀបធៀប upstream ដើម្បីបំបែកពេលកម្មវិធីពីពេល network។",
+        "`$request_time` includes sending to slow clients: check `$upstream_response_time` with the Upstream Response Analyzer to separate application time from network time.",
+        "`$request_time` រួមទាំងការផ្ញើទៅ client យឺត៖ ពិនិត្យ `$upstream_response_time` ដោយ Upstream Response Analyzer ដើម្បីបំបែកពេលកម្មវិធីពីពេល network។",
       ],
       [
         "Exclude uploads and downloads (`/upload`, `/download`) when judging API latency.",
@@ -1766,7 +1768,7 @@ access_log /var/log/nginx/access.log timing;`,
     ],
     errors: [
       [
-        ['"The log has no $request_time field"', '"The log has no $request_time field"'],
+        ['"No $request_time values found in this log"', '"No $request_time values found in this log"'],
         ["The default `combined` format omits it.", "ទ្រង់ទ្រាយ `combined` លំនាំដើមមិនមានវា។"],
         [
           "Add `request_time=$request_time` to `log_format` and collect new traffic.",
@@ -1774,16 +1776,16 @@ access_log /var/log/nginx/access.log timing;`,
         ],
       ],
       [
-        ["Total time far above upstream time", "ពេលសរុបខ្ពស់ជាងពេល upstream ឆ្ងាយ"],
-        ['Slow clients or large responses dominate (the finding "CLIENT_SLOW").', 'client យឺត ឬចម្លើយធំគ្របដណ្តប់ (ការរកឃើញ "CLIENT_SLOW")។'],
+        ["Request time in the log is far above the upstream time", "ពេលសំណើក្នុង log ខ្ពស់ជាងពេល upstream ឆ្ងាយ"],
+        ["Slow clients or large responses dominate.", "client យឺត ឬចម្លើយធំគ្របដណ្តប់។"],
         ["Enable gzip/Brotli, HTTP/2, a CDN; do not blame the backend.", "បើក gzip/Brotli, HTTP/2, CDN; កុំស្តីបន្ទោស backend។"],
       ],
       [
-        ["Values like `0.100, 0.200` are counted oddly", "តម្លៃដូច `0.100, 0.200` ត្រូវបានរាប់ចម្លែក"],
-        ["nginx retried on another backend; retries are comma separated.", "nginx សាកល្បងលើ backend ផ្សេង; ការសាកល្បងម្តងទៀតញែកដោយក្បៀស។"],
+        ["Upstream times are not in the report", "ពេល upstream មិនមានក្នុងរបាយការណ៍"],
+        ["This tool reads `$request_time` only.", "ឧបករណ៍នេះអានតែ `$request_time` ប៉ុណ្ណោះ។"],
         [
-          "The tool sums retries for upstream time; use the Upstream Response Analyzer for per-server numbers.",
-          "ឧបករណ៍បូកការសាកល្បងម្តងទៀតសម្រាប់ពេល upstream; ប្រើ Upstream Response Analyzer សម្រាប់លេខតាមម៉ាស៊ីន។",
+          "Use the Upstream Response Analyzer for upstream times and per-server numbers.",
+          "ប្រើ Upstream Response Analyzer សម្រាប់ពេល upstream និងលេខតាមម៉ាស៊ីន។",
         ],
       ],
     ],
@@ -1813,8 +1815,8 @@ access_log /var/log/nginx/access.log timing;`,
   {
     slug: "nginx-ip-traffic-analyzer",
     overview: [
-      "Ranks client IP addresses by requests and by bytes, shows each IP's error rate, distinct paths and user agents, groups traffic by /24 network, and flags heavy hitters, IPs whose requests mostly fail, IPs that enumerate many paths, and logs where all clients are private addresses (a proxy is hiding the real IPs). It suggests a candidate `deny` list.",
-      "តម្រៀបអាសយដ្ឋាន IP របស់ client តាមសំណើនិង byte បង្ហាញអត្រាកំហុស path ខុសគ្នា និង user agent របស់ IP នីមួយៗ ដាក់ក្រុមចរាចរណ៍តាមបណ្តាញ /24 ហើយសម្គាល់ IP ដែលផ្ញើច្រើន IP ដែលសំណើភាគច្រើនបរាជ័យ IP ដែល enumerate path ច្រើន និង log ដែល client ទាំងអស់ជាអាសយដ្ឋានឯកជន (proxy លាក់ IP ពិត)។ វាស្នើបញ្ជី `deny` បេក្ខជន។",
+      "Ranks client IP addresses by requests and shows each one's share, 4xx/5xx errors, bandwidth and top path. It flags a single IP that sends half or more of the traffic, IPs whose requests mostly fail, and logs where most clients are private addresses (a proxy is hiding the real IPs).",
+      "តម្រៀបអាសយដ្ឋាន IP របស់ client តាមចំនួនសំណើ ហើយបង្ហាញចំណែក កំហុស 4xx/5xx bandwidth និង path កំពូលរបស់ IP នីមួយៗ។ វាសម្គាល់ IP តែមួយដែលផ្ញើចរាចរណ៍ពាក់កណ្តាល ឬច្រើនជាង IP ដែលសំណើភាគច្រើនបរាជ័យ និង log ដែល client ភាគច្រើនជាអាសយដ្ឋានឯកជន (proxy លាក់ IP ពិត)។",
     ],
     purpose: [
       'Most abusive traffic comes from a few addresses. Seeing them ranked, with how they behave, turns a vague "we are being scraped" into a short list you can rate limit, block or investigate.',
@@ -1828,8 +1830,8 @@ access_log /var/log/nginx/access.log timing;`,
       ["Paste or open the access log of the busy period.", "បិទភ្ជាប់ ឬបើក access log នៃរយៈពេលមមាញឹក។"],
       ["Raise `topN` to see more addresses (default 15).", "បង្កើន `topN` ដើម្បីមើលអាសយដ្ឋានច្រើនជាង (លំនាំដើម 15)។"],
       [
-        "Read the findings, then verify each candidate before you block: shared NAT and CDN addresses carry many users.",
-        "អានការរកឃើញ បន្ទាប់មកផ្ទៀងផ្ទាត់បេក្ខជននីមួយៗមុនទប់៖ អាសយដ្ឋាន NAT រួម និង CDN មានអ្នកប្រើច្រើន។",
+        "Read the findings, then verify each address before you block: shared NAT and CDN addresses carry many users.",
+        "អានការរកឃើញ បន្ទាប់មកផ្ទៀងផ្ទាត់អាសយដ្ឋាននីមួយៗមុនទប់៖ អាសយដ្ឋាន NAT រួម និង CDN មានអ្នកប្រើច្រើន។",
       ],
       ["Apply `limit_req` first; use `deny` only for confirmed abuse.", "អនុវត្ត `limit_req` មុន; ប្រើ `deny` តែសម្រាប់ការបំពានដែលបានបញ្ជាក់។"],
     ],
@@ -1845,14 +1847,15 @@ access_log /var/log/nginx/access.log timing;`,
     directives: ["deny", "allow", "limit_req", "set_real_ip_from", "real_ip_header"],
     basic: [
       ex(
-        ["One IP that fails and enumerates", "IP មួយដែលបរាជ័យ និង enumerate"],
+        ["One IP whose requests fail", "IP មួយដែលសំណើបរាជ័យ"],
         `198.51.100.7 - - [23/Dec/2026:02:10:15 +0000] "GET /.env HTTP/1.1" 404 146 "-" "sqlmap/1.7"
 198.51.100.7 - - [23/Dec/2026:02:10:16 +0000] "GET /wp-admin HTTP/1.1" 404 146 "-" "sqlmap/1.7"
 198.51.100.7 - - [23/Dec/2026:02:10:17 +0000] "GET /admin HTTP/1.1" 404 146 "-" "sqlmap/1.7"
 203.0.113.9 - - [23/Dec/2026:02:10:18 +0000] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0"`,
         {
           lang: "text",
-          output: "[pass] Client IP distribution looks normal: 2 unique client IPs across 4 requests.\nTop client IPs:\n198.51.100.7: 3 requests (75.0%), 3 errors (4xx/5xx), top path /.env\n203.0.113.9: 1 request (25.0%), 0 errors, top path /",
+          output:
+            "[pass] Client IP distribution looks normal: 2 unique client IPs across 4 requests.\nTop client IPs:\n198.51.100.7: 3 requests (75.0%), 3 errors (4xx/5xx), top path /.env\n203.0.113.9: 1 request (25.0%), 0 errors, top path /",
         },
       ),
     ],
@@ -1884,8 +1887,8 @@ server {
       ),
     ],
     useCases: [
-      ["Identify a scraper that downloads 40% of your bandwidth.", "កំណត់អត្តសញ្ញាណ scraper ដែលទាញយក 40% នៃ bandwidth របស់អ្នក។"],
-      ["Find a /24 network that probes your login page.", "រកបណ្តាញ /24 ដែលស៊ើបទំព័រចូលគណនីរបស់អ្នក។"],
+      ["See how much bandwidth your busiest clients use.", "មើលថា client ដែលផ្ញើច្រើនបំផុតប្រើ bandwidth ប៉ុន្មាន។"],
+      ["Find the busy address that gets mostly errors on your login page.", "រកអាសយដ្ឋានមមាញឹកដែលទទួលកំហុសភាគច្រើនលើទំព័រចូលគណនីរបស់អ្នក។"],
       [
         "Detect that all requests carry the load balancer's private IP and fix `realip`.",
         "រកឃើញថាសំណើទាំងអស់មាន IP ឯកជនរបស់ load balancer ហើយជួសជុល `realip`។",
@@ -1907,20 +1910,15 @@ server {
     ],
     errors: [
       [
-        ['"Most requests come from private addresses"', '"Most requests come from private addresses"'],
+        ['"Most requests come from private / loopback IPs"', '"Most requests come from private / loopback IPs"'],
         ["nginx sits behind a proxy or load balancer and logs its address.", "nginx នៅក្រោយ proxy ឬ load balancer ហើយ log អាសយដ្ឋានរបស់វា។"],
         [
-          "Configure `set_real_ip_from` and `real_ip_header` or log `$http_x_forwarded_for`.",
-          "កំណត់ `set_real_ip_from` និង `real_ip_header` ឬ log `$http_x_forwarded_for`។",
+          "Configure `set_real_ip_from` and `real_ip_header`, then collect new traffic.",
+          "កំណត់ `set_real_ip_from` និង `real_ip_header` បន្ទាប់មកប្រមូលចរាចរណ៍ថ្មី។",
         ],
       ],
       [
-        ["IPv6 addresses are missing from the /24 table", "អាសយដ្ឋាន IPv6 បាត់ពីតារាង /24"],
-        ["The /24 grouping applies to IPv4 only.", "ការដាក់ក្រុម /24 ប្រើតែ IPv4។"],
-        ["Look at IPv6 addresses in the main IP tables.", "មើលអាសយដ្ឋាន IPv6 ក្នុងតារាង IP ចម្បង។"],
-      ],
-      [
-        ["The deny list blocked real users", "បញ្ជី deny ទប់អ្នកប្រើពិត"],
+        ["A `deny` rule blocked real users", "ច្បាប់ `deny` ទប់អ្នកប្រើពិត"],
         ["The address was a shared NAT, mobile carrier or corporate proxy.", "អាសយដ្ឋានជា NAT រួម ក្រុមហ៊ុនទូរស័ព្ទ ឬ proxy ក្រុមហ៊ុន។"],
         ["Remove the line, reload, and use `limit_req` instead.", "ដកបន្ទាត់ reload ហើយប្រើ `limit_req` ជំនួស។"],
       ],
@@ -2156,12 +2154,12 @@ server {
   {
     slug: "nginx-upstream-response-analyzer",
     overview: [
-      "Analyzes the upstream fields of the access log (`$upstream_addr`, `$upstream_status`, `$upstream_response_time`, `$upstream_connect_time`): requests, share, average, p95, maximum, 5xx and retries per backend server, requests that needed more than one backend, slow or failing backends and unbalanced load.",
-      "វិភាគវាល upstream របស់ access log (`$upstream_addr`, `$upstream_status`, `$upstream_response_time`, `$upstream_connect_time`)៖ សំណើ ចំណែក មធ្យម p95 អតិបរមា 5xx និងការសាកល្បងម្តងទៀតក្នុងមួយ backend សំណើដែលត្រូវការ backend លើសពីមួយ backend យឺត ឬបរាជ័យ និងបន្ទុកមិនស្មើគ្នា។",
+      "Analyzes the upstream fields of the access log (`$upstream_addr`, `$upstream_status`, `$upstream_response_time`): attempts, 5xx, failures before a retry, p95 and maximum response time per backend server, requests that needed more than one attempt and slow upstream responses.",
+      "វិភាគវាល upstream របស់ access log (`$upstream_addr`, `$upstream_status`, `$upstream_response_time`)៖ ចំនួនការសាកល្បង 5xx ការបរាជ័យមុនសាកល្បងម្តងទៀត ពេលឆ្លើយ p95 និងអតិបរមាក្នុងមួយ backend សំណើដែលត្រូវការការសាកល្បងលើសពីមួយដង និងចម្លើយ upstream យឺត។",
     ],
     purpose: [
-      "With several backends the question is which one hurts. One node with a 20% error rate looks like a 3% problem in the overall numbers. nginx writes retries as comma separated lists (`10.0.0.12:3000, 10.0.0.11:3000` with `504, 200`): this tool reads them correctly and counts the retry cost.",
-      "ជាមួយ backend ច្រើន សំណួរគឺ backend ណាដែលខូច។ node មួយដែលមានអត្រាកំហុស 20% មើលទៅដូចបញ្ហា 3% ក្នុងលេខសរុប។ nginx សរសេរការសាកល្បងម្តងទៀតជាបញ្ជីញែកដោយក្បៀស (`10.0.0.12:3000, 10.0.0.11:3000` ជាមួយ `504, 200`)៖ ឧបករណ៍នេះអានវាត្រឹមត្រូវ ហើយរាប់ថ្លៃនៃការសាកល្បងម្តងទៀត។",
+      "With several backends the question is which one hurts. One node with a 20% error rate looks like a 3% problem in the overall numbers. nginx writes retries as comma separated lists (`10.0.0.12:3000, 10.0.0.11:3000` with `504, 200`): this tool reads them per attempt and counts the failed ones.",
+      "ជាមួយ backend ច្រើន សំណួរគឺ backend ណាដែលខូច។ node មួយដែលមានអត្រាកំហុស 20% មើលទៅដូចបញ្ហា 3% ក្នុងលេខសរុប។ nginx សរសេរការសាកល្បងម្តងទៀតជាបញ្ជីញែកដោយក្បៀស (`10.0.0.12:3000, 10.0.0.11:3000` ជាមួយ `504, 200`)៖ ឧបករណ៍នេះអានវាតាមការសាកល្បងនីមួយៗ ហើយរាប់ការសាកល្បងដែលបរាជ័យ។",
     ],
     whenToUse: [
       "Use it with load balancers, after adding or removing backends, when `502`/`504` appear intermittently, and when one backend seems slower. The log must have the upstream fields.",
@@ -2173,7 +2171,10 @@ server {
         "បន្ថែមវាល upstream ទៅ `log_format` (Log Format Generator ជម្រើស `upstream`)។",
       ],
       ["Paste or open the log and set the slow threshold `slowSeconds` (seconds).", "បិទភ្ជាប់ ឬបើក log ហើយកំណត់កម្រិតយឺត `slowSeconds` (វិនាទី)។"],
-      ['Read the per-server table: share, p95, 5xx and "after retry".', 'អានតារាងតាមម៉ាស៊ីន៖ ចំណែក p95 5xx និង "after retry"។'],
+      [
+        'Read the per-server table: attempts, 5xx, "Failed before retry", p95 and maximum.',
+        'អានតារាងតាមម៉ាស៊ីន៖ ចំនួនការសាកល្បង 5xx "Failed before retry" p95 និងអតិបរមា។',
+      ],
       [
         "Fix the bad node or tune `max_fails`, `fail_timeout`, `proxy_next_upstream`, weights and keep-alive.",
         "ជួសជុល node មិនល្អ ឬកែ `max_fails`, `fail_timeout`, `proxy_next_upstream`, weight និង keep-alive។",
@@ -2184,8 +2185,8 @@ server {
       [
         "slowSeconds",
         [
-          "A backend whose p95 is above this many seconds is flagged (0.05 to 600).",
-          "backend ដែល p95 លើសចំនួនវិនាទីនេះត្រូវបានសម្គាល់ (0.05 ដល់ 600)។",
+          "Upstream responses taking this many seconds or more are counted as slow (0.05 to 600).",
+          "ចម្លើយ upstream ដែលចំណាយពេលចំនួនវិនាទីនេះ ឬយូរជាង ត្រូវបានរាប់ថាយឺត (0.05 ដល់ 600)។",
         ],
         "1",
         ["0.05-600"],
@@ -2238,10 +2239,13 @@ server {
     useCases: [
       ["Find the one node of five that returns most of the 5xx.", "រក node មួយក្នុងប្រាំដែលត្រឡប់ 5xx ភាគច្រើន។"],
       [
-        "Measure the cost of retries: users who waited 60 s before the second backend answered.",
-        "វាស់ថ្លៃនៃការសាកល្បងម្តងទៀត៖ អ្នកប្រើដែលរង់ចាំ 60 s មុន backend ទីពីរឆ្លើយ។",
+        "See how many requests were retried and how long each backend took (p95, maximum).",
+        "មើលថាសំណើប៉ុន្មានត្រូវសាកល្បងម្តងទៀត ហើយ backend នីមួយៗចំណាយពេលប៉ុន្មាន (p95, អតិបរមា)។",
       ],
-      ["Check the balance after changing weights or the algorithm.", "ពិនិត្យតុល្យភាពក្រោយប្តូរ weight ឬ algorithm។"],
+      [
+        "Compare the attempts per server after changing weights or the algorithm.",
+        "ប្រៀបធៀបចំនួនការសាកល្បងក្នុងមួយម៉ាស៊ីន ក្រោយប្តូរ weight ឬ algorithm។",
+      ],
     ],
     practices: [
       [
@@ -2259,7 +2263,7 @@ server {
     ],
     errors: [
       [
-        ['"The log has no upstream fields"', '"The log has no upstream fields"'],
+        ['"No upstream fields found in this log"', '"No upstream fields found in this log"'],
         [
           "`$upstream_addr`, `$upstream_response_time` and `$upstream_status` are not in `log_format`.",
           "`$upstream_addr`, `$upstream_response_time` និង `$upstream_status` មិនមានក្នុង `log_format`។",
