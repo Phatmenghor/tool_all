@@ -27,7 +27,8 @@ const RECHECK_AT = [50, 150, 300, GUARD_MS];
  */
 export function ScrollToTop() {
   useIsoLayoutEffect(() => {
-    if (window.location.hash) return;
+    // a link to a section of the page (#errors, ?tab=docs) scrolls there instead
+    if (window.location.hash || new URLSearchParams(window.location.search).has("tab")) return;
     if (Date.now() - lastPopState < 1500) return;
 
     const toTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });

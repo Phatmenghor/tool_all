@@ -146,7 +146,13 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
         </FreeApi>
       ) : (
         <>
-          <ToolWorkspace detail={d} content={content} guide={guide} faq={questions} />
+          <ToolWorkspace
+            detail={d}
+            content={content}
+            guide={guide}
+            faq={questions}
+            sideAd={<AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="sidebar" />}
+          />
           {extras}
         </>
       )}

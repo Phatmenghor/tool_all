@@ -54,38 +54,41 @@ describe("tool page tabs", () => {
     expect(parseToolTab(null)).toBe("tool");
   });
 
-  it("opens on the Tool tab with the workspace visible and no docs rendered", () => {
+  const current = () => screen.getByRole("link", { current: "location" });
+
+  it("shows the tool, documentation and examples on one page", () => {
     view();
-    expect(screen.getByRole("tab", { name: "Tool" })).toHaveAttribute("aria-selected", "true");
+    expect(current()).toHaveTextContent("Tool");
     expect(screen.getByTestId("workspace-host")).toBeVisible();
-    expect(screen.queryByTestId("tool-documentation")).not.toBeInTheDocument();
+    expect(screen.getByTestId("tool-documentation")).toBeVisible();
+    expect(screen.getByTestId("tool-examples")).toBeVisible();
   });
 
-  it("switches tabs, keeps the workspace mounted and writes ?tab= to the URL", () => {
+  it("jumps to a section and writes ?tab= to the URL", () => {
     registerDocs([sampleDoc("docs-tab-demo-tool")]);
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = scrolled;
     view();
-    fireEvent.click(screen.getByTestId("tab-docs"));
     expect(screen.getByTestId("tool-documentation")).toHaveAttribute("data-source", "registry");
-    expect(screen.getByTestId("workspace-host")).not.toBeVisible();
+    fireEvent.click(screen.getByTestId("tab-docs"));
+    expect(current()).toHaveTextContent("Documentation");
     expect(window.location.search).toBe("?tab=docs");
-    fireEvent.click(screen.getByTestId("tab-examples"));
-    expect(screen.getByTestId("tool-examples")).toBeInTheDocument();
+    expect(scrolled.mock.contexts.at(-1)).toHaveProperty("id", "tool-panel-docs");
     fireEvent.click(screen.getByTestId("tab-tool"));
     expect(window.location.search).toBe("");
-    expect(screen.getByTestId("workspace-host")).toBeVisible();
   });
 
-  it("deep-links to the Documentation tab with ?tab=docs", () => {
+  it("deep-links to the Documentation section with ?tab=docs", () => {
     search = "tab=docs";
     view();
-    expect(screen.getByRole("tab", { name: "Documentation" })).toHaveAttribute("aria-selected", "true");
+    expect(current()).toHaveTextContent("Documentation");
     expect(screen.getByTestId("tool-documentation")).toHaveAttribute("data-source", "fallback");
   });
 
-  it("gives the admin preview the same tabs as the public page", () => {
+  it("gives the admin preview the same sections as the public page", () => {
     view(true);
-    expect(screen.getByRole("tablist")).toBeInTheDocument();
-    expect(screen.queryByTestId("tool-documentation")).not.toBeInTheDocument();
+    expect(screen.getByRole("navigation")).toBeInTheDocument();
+    expect(screen.getByTestId("tool-documentation")).toBeInTheDocument();
   });
 
   const content = {
@@ -104,23 +107,18 @@ describe("tool page tabs", () => {
       </I18nProvider>,
     );
 
-  it("keeps the database guide on the Documentation tab only and says nothing twice", () => {
+  it("shows the database guide once, beside only what it leaves out", () => {
     withGuide();
-    expect(screen.getByTestId("db-guide")).not.toBeVisible();
-    fireEvent.click(screen.getByTestId("tab-docs"));
     expect(screen.getByTestId("db-guide")).toBeVisible();
     expect(screen.getByTestId("db-faq")).toBeVisible();
     expect(screen.queryByRole("heading", { name: /How to use/ })).not.toBeInTheDocument();
     // the database has no About section, so the overview stays
     expect(screen.getByRole("heading", { name: /Overview/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("tab-examples"));
-    expect(screen.getByTestId("db-guide")).not.toBeVisible();
   });
 
   it("lets hand-written documentation replace the database guide, which stays in the HTML", () => {
     registerDocs([sampleDoc("docs-tab-demo-tool", { faq: [{ question: { en: "Doc question", kh: "ក" }, answer: { en: "A", kh: "ក" } }] })]);
     withGuide();
-    fireEvent.click(screen.getByTestId("tab-docs"));
     expect(screen.getByTestId("db-guide")).not.toBeVisible();
     expect(screen.getByRole("heading", { name: /How to use/ })).toBeInTheDocument();
     expect(screen.getByTestId("db-faq")).toBeVisible();

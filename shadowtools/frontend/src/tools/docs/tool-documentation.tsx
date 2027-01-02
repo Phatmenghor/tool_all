@@ -32,7 +32,7 @@ type Pick = (t: DocText) => string;
 function Heading({ id, children }: { id: string; children: string }) {
   const { t } = useOptionalI18n();
   return (
-    <h2 id={id} className="title-section group flex scroll-mt-24 items-center gap-2">
+    <h2 id={id} className="title-section group flex scroll-mt-36 items-center gap-2">
       {children}
       <a
         href={`#${id}`}
@@ -120,23 +120,7 @@ export function ToolDocumentation({ doc: initial, source: origin = "registry", o
   if (sections.length === 0) return addendum ? null : <EmptyState title={t("toolDocs.empty")} description={t("toolDocs.emptyHint")} />;
 
   return (
-    <div
-      className={addendum ? "mx-auto w-full max-w-3xl pt-8" : "lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8"}
-      data-testid="tool-documentation"
-      data-source={source}
-    >
-      <nav aria-label={t("toolDocs.onThisPage")} className={addendum ? "hidden" : "hidden lg:block"}>
-        <ul className="sticky top-20 space-y-1 text-sm">
-          {sections.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="block rounded-md px-2 py-1 text-muted-foreground hover:bg-accent hover:text-foreground">
-                {s.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
+    <div className="mx-auto w-full max-w-3xl pt-5" data-testid="tool-documentation" data-source={source}>
       <div className="min-w-0 space-y-10">
         {source === "fallback" && !addendum && <AppAlert look="soft">{t("toolDocs.fallbackNote")}</AppAlert>}
 
