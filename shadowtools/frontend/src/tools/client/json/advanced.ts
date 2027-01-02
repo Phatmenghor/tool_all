@@ -367,7 +367,8 @@ const queryResult = (res: J[], o: Opts, extra: string[] = []) =>
 const jsonpathTool: Fn = (o) => {
   const { value } = readJson(o);
   const expr = o.str("query", "", true) ?? "";
-  const nodes = jsonPath(value, expr);
+  const limit = o.int("limit", 0, 0, 1000000);
+  const nodes = jsonPath(value, expr).slice(0, limit || undefined);
   return o.bool("paths", false)
     ? out(nodes.map((n) => n.path).join("\n") + "\n", "paths.txt", { matches: nodes.length })
     : queryResult(
@@ -385,6 +386,8 @@ const jmespathTool: Fn = (o) => {
   } catch (e) {
     throw E("INVALID_JMESPATH", `Enter a valid JMESPath expression: ${e instanceof Error ? e.message.slice(0, 160) : "not valid"}`);
   }
+  const limit = o.int("limit", 0, 0, 1000000);
+  if (limit && Array.isArray(r)) r = r.slice(0, limit);
   const j = plain((r === undefined ? null : r) as J);
   return out(dump(j, indentOf(o)) + "\n", "result.json", { matches: Array.isArray(j) ? j.length : j === null ? 0 : 1 });
 };
@@ -401,7 +404,8 @@ const pointerTool: Fn = (o) => {
           .slice(1)
           .split("/")
           .map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
-  const v = getAt(value, steps);
+  let v = getAt(value, steps);
+  if (v === undefined && o.bool("missingAsNull", false)) v = null;
   if (v === undefined) throw E("NOT_FOUND", `Nothing exists at ${ptr || "(the root)"}.`);
   const list: string[] = [];
   if (o.bool("listAll", false)) walk(value, (_x, p) => list.push(p));
@@ -411,7 +415,8 @@ const pointerTool: Fn = (o) => {
 };
 const expression: Fn = (o) => {
   const { value } = readJson(o);
-  const r = evalExpr((o.str("expression", "", true) ?? "").trim(), value);
+  const expr = (o.str("expression", "", true) ?? "").trim();
+  const r = Array.isArray(value) && o.bool("perItem", false) ? value.map((it) => evalExpr(expr, it, it)) : evalExpr(expr, value);
   return out(dump(r, indentOf(o)) + "\n", "result.json", { type: typeOf(r) });
 };
 
@@ -531,6 +536,7 @@ const patchGenerate: Fn = (o) => {
   const a = readJson(o, "input", "the original JSON").value,
     b = readJson(o, "input2", "the changed JSON").value;
   const ops = diffOps(a, b);
+  if (o.bool("testOriginal", false)) ops.unshift({ op: "test", path: "", value: a });
   return out(dump(ops as unknown as J, indentOf(o)) + "\n", "patch.json", { operations: ops.length });
 };
 const patchApply: Fn = (o) => {
@@ -539,7 +545,7 @@ const patchApply: Fn = (o) => {
   if (!Array.isArray(patch))
     throw E("INVALID_PATCH", 'A JSON Patch is a list of operations, such as [{"op":"add","path":"/a","value":1}].');
   const res = applyPatch(doc, patch as unknown as Op[]);
-  return out(dump(res, indentOf(o)) + "\n", "patched.json", { operations: patch.length });
+  return out(dump(res, indentOf(o), o.bool("sortKeys", false)) + "\n", "patched.json", { operations: patch.length });
 };
 function mergePatchApply(target: J, patch: J): J {
   if (!isObj(patch)) return patch;
@@ -570,12 +576,12 @@ const mergePatchTool: Fn = (o) => {
         else if (!deepEqual(a[k], c[k])) r[k] = mk(a[k], c[k]);
       return r;
     };
-    return out(dump(mk(doc, b), indentOf(o)) + "\n", "merge-patch.json", {}, undefined, [
+    return out(dump(mk(doc, b), indentOf(o), o.bool("sortKeys", false)) + "\n", "merge-patch.json", {}, undefined, [
       "A merge patch cannot set a value to null, because null means delete.",
     ]);
   }
   const patch = readJson(o, "patch", "the merge patch").value;
-  return out(dump(mergePatchApply(doc, patch), indentOf(o)) + "\n", "merged.json", {});
+  return out(dump(mergePatchApply(doc, patch), indentOf(o), o.bool("sortKeys", false)) + "\n", "merged.json", {});
 };
 
 // ---------------------------------------------------------------------------------------------- compare
@@ -660,9 +666,10 @@ const compareTool =
       b.value,
       (o.str("arrays", "index") ?? "index") === "key" ? (o.str("arrayKey", "id") ?? "id") : (o.str("arrays", "index") ?? "index"),
     );
+    const full = o.bool("fullValues", false);
     const short = (v: J | undefined) => {
       const s = dump(v ?? null, 0);
-      return s.length > 80 ? s.slice(0, 77) + "..." : s;
+      return !full && s.length > 80 ? s.slice(0, 77) + "..." : s;
     };
     const added = ch.filter((c) => c.kind === "added").length,
       removed = ch.filter((c) => c.kind === "removed").length,
@@ -689,6 +696,7 @@ const compareTool =
 // ---------------------------------------------------------------------------------------------- viewers
 const treeViewer: Fn = (o) => {
   const { value } = readJson(o);
+  const sortKeys = o.bool("sortKeys", false);
   const max = o.int("depth", 6, 1, 50) ?? 6;
   const lines: string[] = [];
   const go = (v: J, pad: string, label: string, d: number, last: boolean) => {
@@ -705,6 +713,7 @@ const treeViewer: Fn = (o) => {
     if (Array.isArray(v)) v.forEach((x, i) => go(x, childPad, `[${i}]`, d + 1, i === v.length - 1));
     else if (isObj(v)) {
       const ks = Object.keys(v);
+      if (sortKeys) ks.sort();
       ks.forEach((k, i) => go(v[k], childPad, k, d + 1, i === ks.length - 1));
     }
   };
@@ -735,6 +744,7 @@ const tableViewer: Fn = (o) => {
 };
 const graphViewer: Fn = (o) => {
   const { value } = readJson(o);
+  const sortKeys = o.bool("sortKeys", false);
   const LIMIT = o.int("maxNodes", 300, 10, 1000) ?? 300;
   type N = { id: number; label: string; kind: string; depth: number; parent: number; y: number };
   const nodes: N[] = [];
@@ -755,7 +765,11 @@ const graphViewer: Fn = (o) => {
       y: 0,
     });
     if (Array.isArray(v)) v.forEach((x, i) => go(x, String(i), depth + 1, id));
-    else if (isObj(v)) for (const k of Object.keys(v)) go(v[k], k, depth + 1, id);
+    else if (isObj(v)) {
+      const keys = Object.keys(v);
+      if (sortKeys) keys.sort();
+      for (const k of keys) go(v[k], k, depth + 1, id);
+    }
     return id;
   };
   go(value, "root", 0, -1);
@@ -886,6 +900,7 @@ const dataGen: Fn = (o) => {
     .filter(Boolean);
   if (!spec.length) throw E("MISSING_OPTION", "Add at least one field, such as name:name.");
   const count = o.int("count", 10, 1, 10000) ?? 10;
+  const startId = o.int("startId", 1, 0, 1000000000) ?? 1;
   const r = rng(o.int("seed", 1, 0, 2 ** 31) ?? 1);
   const defs = spec.map((s) => {
     const m = /^([^:]+):\s*(\w+)$/.exec(s);
@@ -893,12 +908,15 @@ const dataGen: Fn = (o) => {
     guardKey(m[1].trim());
     return [m[1].trim(), m[2]] as const;
   });
-  const rows = Array.from({ length: count }, (_, i) => Object.fromEntries(defs.map(([k, t]) => [k, genValue(t, r, i)])));
+  const rows = Array.from({ length: count }, (_, i) =>
+    Object.fromEntries(defs.map(([k, t]) => [k, genValue(t, r, t === "id" ? i + startId - 1 : i)])),
+  );
   return out(dump(rows, indentOf(o)) + "\n", "data.json", { rows: count }, undefined, ["All values are invented sample data."]);
 };
 const randomData: Fn = (o) => {
   const { value } = readJson(o, "input", "an example JSON");
   const count = o.int("count", 5, 1, 5000) ?? 5;
+  const startId = o.int("startId", 1, 0, 1000000000) ?? 1;
   const r = rng(o.int("seed", 1, 0, 2 ** 31) ?? 1);
   const mk = (v: J, key: string, i: number): J => {
     if (Array.isArray(v)) return v.length ? Array.from({ length: Math.max(1, v.length) }, () => mk(v[0], key, i)) : [];
@@ -906,7 +924,7 @@ const randomData: Fn = (o) => {
     const k = key.toLowerCase();
     if (typeof v === "number")
       return /id$/.test(k)
-        ? i + 1
+        ? i + startId
         : Number.isInteger(v)
           ? Math.floor(r() * Math.max(10, Math.abs(v) * 2))
           : Math.round(r() * Math.max(10, Math.abs(v) * 2) * 100) / 100;
@@ -936,7 +954,11 @@ const randomData: Fn = (o) => {
 };
 
 // ---------------------------------------------------------------------------------------------- redact / anonymize / canonical
-const keyMatch = (names: string[]) => {
+const keyMatch = (names: string[], sensitive: boolean) => {
+  if (sensitive) {
+    const exact = new Set(names);
+    return (k: string, path: string) => exact.has(k) || exact.has(path);
+  }
   const set = new Set(names.map((n) => n.toLowerCase()));
   return (k: string, path: string) => set.has(k.toLowerCase()) || set.has(path.toLowerCase());
 };
@@ -946,7 +968,7 @@ const redactor: Fn = (o) => {
     .split(/[,\n]/)
     .map((s) => s.trim())
     .filter(Boolean);
-  const hit = keyMatch(names);
+  const hit = keyMatch(names, o.bool("caseSensitive", false));
   const how = o.str("action", "replace") ?? "replace";
   let n = 0;
   const go = (v: J, path: string): J =>
@@ -980,7 +1002,7 @@ const anonymizer: Fn = (o) => {
     .split(/[,\n]/)
     .map((s) => s.trim())
     .filter(Boolean);
-  const hit = keyMatch(names);
+  const hit = keyMatch(names, o.bool("caseSensitive", false));
   const salt = o.str("salt", "") ?? "";
   let n = 0;
   const alias = (k: string, v: J): J => {
@@ -1036,6 +1058,7 @@ const pathVal = (x: J, p: string): J => {
 };
 const paginate: Fn = (o) => {
   const items = arrayOf(o);
+  if (o.bool("reverse", false)) items.reverse();
   const size = o.int("pageSize", 10, 1, 100000) ?? 10;
   const pages = Math.max(1, Math.ceil(items.length / size));
   const page = o.int("page", 1, 1, 1e9) ?? 1;
@@ -1052,6 +1075,7 @@ const groupBy: Fn = (o) => {
   const r: JObj = Object.create(null) as JObj;
   for (const it of items) {
     const g = pathVal(it, key);
+    if (g === null && o.bool("skipNull", false)) continue;
     const name = g === null ? "null" : typeof g === "object" ? dump(g, 0) : String(g);
     guardKey(name);
     if (!Array.isArray(r[name])) r[name] = [];
@@ -1063,9 +1087,10 @@ const groupBy: Fn = (o) => {
 const arrayFilter: Fn = (o) => {
   const items = arrayOf(o);
   const cond = (o.str("condition", "", true) ?? "").trim();
+  const invert = o.bool("invert", false);
   const keep = items.filter((it) => {
     const r = evalExpr(cond, it, it);
-    return !(r === null || r === false || r === 0 || r === "");
+    return invert === (r === null || r === false || r === 0 || r === "");
   });
   return out(dump(keep, indentOf(o)) + "\n", "filtered.json", { kept: keep.length, removed: items.length - keep.length }, undefined, [
     'In the condition, use field names directly, for example price > 10 && category == "book".',
@@ -1079,8 +1104,16 @@ const aggregator: Fn = (o) => {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+  const numericStrings = o.bool("numericStrings", false);
   const agg = (list: J[]): JObj => {
-    const nums = field ? list.map((x) => pathVal(x, field)).filter((v): v is number => typeof v === "number") : [];
+    const nums = field
+      ? list
+          .map((x) => {
+            const v = pathVal(x, field);
+            return numericStrings && typeof v === "string" && v.trim() && Number.isFinite(Number(v)) ? Number(v) : v;
+          })
+          .filter((v): v is number => typeof v === "number")
+      : [];
     const r: JObj = {};
     for (const op of ops) {
       if (op === "count") r.count = list.length;

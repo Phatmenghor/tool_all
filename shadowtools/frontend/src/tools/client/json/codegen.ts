@@ -18,7 +18,7 @@ const make =
 const viaRenderer = (name: string, file: string, defRoot = "Root", override: Record<string, unknown> = {}): Fn =>
   make(file, (value, o) => RENDERERS[name](makeCtx(value, new Opts({ ...o.raw, ...override }), defRoot)), defRoot);
 
-const objectLiteral = (v: J, ind: string): string => {
+const objectLiteral = (v: J, ind: string, quoteKeys: boolean): string => {
   const go = (x: J, d: number): string => {
     const pad = ind.repeat(d + 1),
       end = ind.repeat(d);
@@ -26,7 +26,7 @@ const objectLiteral = (v: J, ind: string): string => {
     if (x !== null && typeof x === "object") {
       const ks = Object.keys(x);
       return ks.length
-        ? `{\n${ks.map((k) => `${pad}${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${go((x as { [k: string]: J })[k], d + 1)}`).join(",\n")}\n${end}}`
+        ? `{\n${ks.map((k) => `${pad}${!quoteKeys && /^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${go((x as { [k: string]: J })[k], d + 1)}`).join(",\n")}\n${end}}`
         : "{}";
     }
     return JSON.stringify(x);
@@ -38,7 +38,7 @@ const javascript: Fn = (o) => {
   if ((o.str("kind", "object") ?? "object") === "object") {
     const { value } = readJson(o);
     const name = ident((o.str("rootName", "data") ?? "data") || "data", "camel", "ts", true);
-    return out(`${o.str("declaration", "const") ?? "const"} ${name} = ${objectLiteral(value, indentOpt(o))};\n`, "data.js", {}, undefined, [
+    return out(`${o.str("declaration", "const") ?? "const"} ${name} = ${objectLiteral(value, indentOpt(o), o.bool("quoteKeys", false))};\n`, "data.js", {}, undefined, [
       WARN,
     ]);
   }
@@ -66,7 +66,7 @@ const javaMain: Fn = (o) => {
 const lua: Fn = (o) => {
   const { value } = readJson(o);
   return out(
-    `local ${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "lua", true)} = ${luaLit(value, indentOpt(o))}\n`,
+    `${o.bool("local", true) ? "local " : ""}${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "lua", true)} = ${luaLit(value, indentOpt(o))}\n`,
     "data.lua",
     {},
     undefined,
@@ -76,7 +76,7 @@ const lua: Fn = (o) => {
 const perl: Fn = (o) => {
   const { value } = readJson(o);
   return out(
-    `use strict;\nuse warnings;\nuse utf8; # the string literals below are UTF-8\n\nmy $${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "perl", true)} = ${perlLit(value, indentOpt(o))};\n`,
+    `use strict;\nuse warnings;\nuse utf8; # the string literals below are UTF-8\n\n${o.bool("packageVariable", false) ? "our" : "my"} $${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "perl", true)} = ${perlLit(value, indentOpt(o))};\n`,
     "data.pl",
     {},
     undefined,
@@ -86,7 +86,7 @@ const perl: Fn = (o) => {
 const rlang: Fn = (o) => {
   const { value } = readJson(o);
   return out(
-    `${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "r", true)} <- ${rLit(value, indentOpt(o))}\n`,
+    `${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "r", true)} ${o.bool("useEquals", false) ? "=" : "<-"} ${rLit(value, indentOpt(o))}\n`,
     "data.R",
     {},
     undefined,

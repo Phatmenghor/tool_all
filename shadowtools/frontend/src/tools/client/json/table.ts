@@ -32,5 +32,13 @@ export function jsonTablePage(value: J, o: Opts) {
   const pageRows = list.slice((page - 1) * size, page * size);
   const from = list.length ? (page - 1) * size + 1 : 0;
   const to = (page - 1) * size + pageRows.length;
-  return { columns: [...columns], rows: pageRows, total: list.length, from, to, page, pages };
+  return {
+    columns: o.bool("sortKeys", false) ? [...columns].sort() : [...columns],
+    rows: pageRows,
+    total: list.length,
+    from,
+    to,
+    page,
+    pages,
+  };
 }

@@ -47,10 +47,13 @@ const countKeys = (v: J) => {
 };
 
 // ---------------------------------------------------------------------------------------------- format / validate
+const escapeUnicode = (text: string, o: Opts) =>
+  o.bool("asciiOnly", false) ? text.replace(/[^\x00-\x7f]/g, (ch) => "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0")) : text;
+
 const format: Fn = (o) => {
   const { value, warnings } = readJson(o);
   const minify = o.str("mode", "pretty") === "minify";
-  const text = minify ? dump(value, 0, o.bool("sortKeys", false)) : dump(value, indentOf(o), o.bool("sortKeys", false));
+  const text = escapeUnicode(dump(value, minify ? 0 : indentOf(o), o.bool("sortKeys", false)), o);
   return out(
     text + "\n",
     minify ? "minified.json" : "formatted.json",
@@ -116,14 +119,14 @@ const repair: Fn = (o) => {
   const summary = same
     ? note
     : `${note}\nTypical repairs: missing quotes or commas, single quotes, comments, trailing commas and unclosed brackets. Check the result before you use it - uncertain values are not guessed.`;
-  return out(dump(plain(value), indentOf(o)) + "\n", "repaired.json", { repaired: !same }, undefined, [summary]);
+  return out(dump(plain(value), indentOf(o), o.bool("sortKeys", false)) + "\n", "repaired.json", { repaired: !same }, undefined, [summary]);
 };
 
 // ---------------------------------------------------------------------------------------------- strings
 const escape: Fn = (o) => {
   const t = o.str("input", "", false, null, 5_000_000) ?? "";
   if (!t) throw E("MISSING_OPTION", "Enter some text to continue.");
-  const q = JSON.stringify(t);
+  const q = escapeUnicode(JSON.stringify(t), o);
   return out(o.bool("quotes", false) ? q : q.slice(1, -1), "escaped.txt", { characters: t.length });
 };
 const unescape: Fn = (o) => {
@@ -139,7 +142,7 @@ const unescape: Fn = (o) => {
 };
 const stringifyTool: Fn = (o) => {
   const { value, warnings } = readJson(o);
-  const s = dump(value, 0, o.bool("sortKeys", false));
+  const s = escapeUnicode(dump(value, 0, o.bool("sortKeys", false)), o);
   const text = o.str("mode", "string") === "literal" ? JSON.stringify(s) : s;
   return out(text, "stringified.txt", { characters: text.length }, undefined, warnings);
 };
@@ -153,15 +156,19 @@ const parseTool: Fn = (o) => {
   }
   const src = typeof inner === "string" ? inner : t;
   const { value } = readJson(new Opts({ input: src }));
-  return out(dump(value, indentOf(o)) + "\n", "parsed.json", { type: typeOf(value) });
+  return out(dump(value, indentOf(o), o.bool("sortKeys", false)) + "\n", "parsed.json", { type: typeOf(value) });
 };
 
 // ---------------------------------------------------------------------------------------------- sorting and cleaning
+const stringComparator = (o: Opts) =>
+  o.bool("naturalSort", false) ? new Intl.Collator(undefined, { numeric: true }).compare : (a: string, b: string) => a.localeCompare(b);
+
 const sortKeys: Fn = (o) => {
   const { value, warnings } = readJson(o);
   const desc = o.str("order", "asc") === "desc";
   const deep = o.bool("deep", true);
-  const cmp = (a: string, b: string) => (desc ? b.localeCompare(a) : a.localeCompare(b));
+  const compare = stringComparator(o);
+  const cmp = (a: string, b: string) => (desc ? compare(b, a) : compare(a, b));
   const go = (v: J, top: boolean): J =>
     Array.isArray(v)
       ? v.map((x) => go(x, false))
@@ -181,6 +188,7 @@ const sortArray: Fn = (o) => {
   if (!Array.isArray(value)) throw E("NEED_ARRAY", "This tool requires an array, such as [3, 1, 2] or a list of objects.");
   const by = (o.str("by", "") ?? "").trim();
   const desc = o.str("order", "asc") === "desc";
+  const compare = stringComparator(o);
   const pick = (x: J): J => {
     if (!by) return x;
     let cur: J = x;
@@ -195,7 +203,7 @@ const sortArray: Fn = (o) => {
       rb = rank(y);
     if (ra !== rb) return ra - rb;
     if (typeof x === "number" && typeof y === "number") return x - y;
-    if (typeof x === "string" && typeof y === "string") return x.localeCompare(y);
+    if (typeof x === "string" && typeof y === "string") return compare(x, y);
     return dump(x, 0).localeCompare(dump(y, 0));
   };
   const sorted = [...value].sort((a, b) => (desc ? -cmp(a, b) : cmp(a, b)));
@@ -208,6 +216,8 @@ const dedupe: Fn = (o) => {
   const by = (o.str("by", "") ?? "").trim();
   const seen = new Set<string>();
   const keep: J[] = [];
+  const last = o.bool("keepLast", false);
+  if (last) value.reverse();
   for (const x of value) {
     let k: J = x;
     if (by && isObj(x)) {
@@ -222,6 +232,7 @@ const dedupe: Fn = (o) => {
       keep.push(x);
     }
   }
+  if (last) keep.reverse();
   return out(dump(keep, indentOf(o)) + "\n", "unique.json", {
     before: value.length,
     after: keep.length,
@@ -234,8 +245,11 @@ const cleaner =
   (o) => {
     const { value } = readJson(o);
     let removed = 0;
+    const blank = kind === "empty" && o.bool("blankStrings", false);
     const bad = (v: J) =>
-      v === null || (kind === "empty" && (v === "" || (Array.isArray(v) && v.length === 0) || (isObj(v) && Object.keys(v).length === 0)));
+      (blank && typeof v === "string" && !v.trim()) ||
+      v === null ||
+      (kind === "empty" && (v === "" || (Array.isArray(v) && v.length === 0) || (isObj(v) && Object.keys(v).length === 0)));
     const go = (v: J): J => {
       if (Array.isArray(v)) {
         const r = v.map(go).filter((x) => {
@@ -292,7 +306,7 @@ const merge: Fn = (o) => {
   const a = readJson(o, "input", "the first JSON");
   const b = readJson(o, "input2", "the second JSON");
   const m = deepMerge(a.value, b.value, (o.str("arrays", "replace") ?? "replace") as "replace");
-  return out(dump(m, indentOf(o)) + "\n", "merged.json", {}, undefined, [...a.warnings, ...b.warnings]);
+  return out(dump(m, indentOf(o), o.bool("sortKeys", false)) + "\n", "merged.json", {}, undefined, [...a.warnings, ...b.warnings]);
 };
 
 const split: Fn = (o) => {
@@ -308,6 +322,7 @@ const split: Fn = (o) => {
     parts = [];
     for (let i = 0; i < value.length; i += size) parts.push({ name: `part-${parts.length + 1}`, value: value.slice(i, i + size) });
   }
+  if (o.bool("jsonLines", false)) return out(parts.map((p) => dump(p.value, 0) + "\n").join(""), "split.jsonl", { parts: parts.length });
   const text = parts.map((p) => `// ${p.name}\n${dump(p.value, indentOf(o))}`).join("\n\n");
   return out(text + "\n", "split.txt", { parts: parts.length });
 };
@@ -326,7 +341,7 @@ export function flatten(v: J, sep: string, arrays: boolean): JObj {
 const flattenTool: Fn = (o) => {
   const { value } = readJson(o);
   const sep = o.str("separator", ".") ?? ".";
-  return out(dump(flatten(value, sep, o.bool("arrays", true)), indentOf(o)) + "\n", "flat.json", {});
+  return out(dump(flatten(value, sep, o.bool("arrays", true)), indentOf(o), o.bool("sortKeys", false)) + "\n", "flat.json", {});
 };
 const unflattenTool: Fn = (o) => {
   const { value } = readJson(o);
@@ -352,7 +367,7 @@ const unflattenTool: Fn = (o) => {
       cur = (holder as JObj)[slot as string];
     });
   }
-  return out(dump(root, indentOf(o)) + "\n", "nested.json", {});
+  return out(dump(root, indentOf(o), o.bool("sortKeys", false)) + "\n", "nested.json", {});
 };
 
 // ---------------------------------------------------------------------------------------------- search, rename, case
@@ -362,9 +377,10 @@ const searchReplace: Fn = (o) => {
   const repl = o.str("replace", "") ?? "";
   const where = o.str("where", "values") ?? "values";
   const useRe = o.bool("regex", false);
+  const flags = o.bool("firstOnly", false) ? "" : "g";
   let re: RegExp;
   try {
-    re = new RegExp(useRe ? find : find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), o.bool("matchCase", false) ? "g" : "gi");
+    re = new RegExp(useRe ? find : find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), o.bool("matchCase", false) ? flags : flags + "i");
   } catch {
     throw E("INVALID_REGEX", "The search pattern is not a valid regular expression.");
   }
@@ -392,6 +408,7 @@ const renameKeys: Fn = (o) => {
     .map((l) => l.trim())
     .filter(Boolean);
   const map = new Map<string, string>();
+  const shallow = o.bool("topLevelOnly", false);
   for (const line of raw) {
     const m = /^(.+?)\s*(?:=|->|=>|:)\s*(.+)$/.exec(line);
     if (!m) throw E("INVALID_MAP", `"${line}" is not in the form old=new.`);
@@ -407,7 +424,7 @@ const renameKeys: Fn = (o) => {
             Object.keys(v).map((k) => {
               const n = map.get(k);
               if (n !== undefined) count++;
-              return [n ?? k, go(v[k])];
+              return [n ?? k, shallow ? v[k] : go(v[k])];
             }),
           )
         : v;
@@ -437,6 +454,7 @@ const caseTool: Fn = (o) => {
     return w.length ? style(w) : k;
   };
   const seen: string[] = [];
+  const shallow = o.bool("topLevelOnly", false);
   const go = (v: J): J => {
     if (Array.isArray(v)) return v.map(go);
     if (isObj(v)) {
@@ -444,7 +462,7 @@ const caseTool: Fn = (o) => {
       for (const k of Object.keys(v)) {
         const n = conv(k);
         if (n in r) seen.push(n);
-        r[n] = go(v[k]);
+        r[n] = shallow ? v[k] : go(v[k]);
       }
       return r;
     }
@@ -522,6 +540,7 @@ const keyCounter: Fn = (o) => {
   const { value } = readJson(o);
   const s = stats(value);
   const rows = [...s.names].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (o.bool("sortKeys", false)) rows.sort(([a], [b]) => a.localeCompare(b));
   const top = Math.min(rows.length, o.int("limit", 100, 1, 10000) ?? 100);
   const lines = [
     `Total keys: ${s.keys}`,
@@ -534,9 +553,10 @@ const keyCounter: Fn = (o) => {
 const arrayCounter: Fn = (o) => {
   const { value } = readJson(o);
   const lines: string[] = [];
+  const skipEmpty = o.bool("skipEmpty", false);
   let n = 0;
   walk(value, (x, p) => {
-    if (Array.isArray(x)) {
+    if (Array.isArray(x) && (!skipEmpty || x.length)) {
       n++;
       lines.push(`${String(x.length).padStart(6)}  ${p}`);
     }
@@ -604,6 +624,7 @@ const extractKeys: Fn = (o) => {
     }
   });
   const list = [...set];
+  if (o.bool("sortKeys", false)) list.sort();
   return out(dump(list, indentOf(o)) + "\n", "keys.json", { keys: list.length });
 };
 const extractValues: Fn = (o) => {
@@ -618,7 +639,8 @@ const extractValues: Fn = (o) => {
     walk(value, (x) => {
       if (x === null || typeof x !== "object") vals.push(x);
     });
-  return out(dump(vals, indentOf(o)) + "\n", "values.json", { values: vals.length });
+  const result = o.bool("skipNulls", false) ? vals.filter((v) => v !== null) : vals;
+  return out(dump(result, indentOf(o)) + "\n", "values.json", { values: result.length });
 };
 const filterTool: Fn = (o) => {
   const { value } = readJson(o);
@@ -664,7 +686,7 @@ const arrayToObject: Fn = (o) => {
     const k = key && isObj(x) && x[key] !== undefined ? String(x[key]) : String(i);
     if (isUnsafe(k)) throw E("UNSAFE_KEY", `The key "${k}" is not allowed.`);
     if (k in r) throw E("DUPLICATE_KEY", `Two items have the same ${key} "${k}", so they cannot become keys.`);
-    r[k] = x;
+    r[k] = o.bool("removeKey", false) && isObj(x) ? Object.fromEntries(Object.entries(x).filter(([name]) => name !== key)) : x;
   });
   return out(dump(r, indentOf(o)) + "\n", "object.json", { keys: value.length });
 };
@@ -673,7 +695,9 @@ const objectToArray: Fn = (o) => {
   if (!isObj(value)) throw E("NEED_OBJECT", 'This tool requires an object, such as {"a": 1}.');
   const kn = o.str("keyName", "key") ?? "key";
   const mode = o.str("mode", "values") ?? "values";
-  const arr: J[] = Object.keys(value).map((k) =>
+  const keys = Object.keys(value);
+  if (o.bool("sortKeys", false)) keys.sort();
+  const arr: J[] = keys.map((k) =>
     mode === "entries"
       ? { [kn]: k, value: value[k] }
       : mode === "keys"

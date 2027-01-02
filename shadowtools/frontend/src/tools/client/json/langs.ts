@@ -31,7 +31,19 @@ export const indentOpt = (o: Opts) => {
 };
 export function makeCtx(value: J, o: Opts, defaultRoot = "Root"): Ctx {
   const root = (o.str("rootName", defaultRoot) ?? defaultRoot).replace(/[^\p{L}\p{N}_]/gu, "") || defaultRoot;
-  return { m: inferModel(value, { rootName: root, dates: o.bool("dates", false) }), o, ind: indentOpt(o), root };
+  const m = inferModel(value, { rootName: root, dates: o.bool("dates", false) });
+  if (o.bool("sortFields", false)) {
+    for (const cl of m.classes) cl.fields.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  }
+  const mode = o.str("fieldMode", "infer");
+  if (mode === "required" || mode === "nullable") {
+    for (const cl of m.classes)
+      for (const f of cl.fields) {
+        f.optional = false;
+        f.nullable = mode === "nullable";
+      }
+  }
+  return { m, o, ind: indentOpt(o), root };
 }
 const rootCls = (c: Ctx): string => (c.m.root.k === "obj" ? c.m.root.name : c.m.root.k === "arr" ? "" : "");
 const need = (c: Ctx, what = "an object or a list of objects") => {
@@ -72,7 +84,7 @@ const typescript: Render = (c) => {
         const key = /^[A-Za-z_$][\w$]*$/.test(f.key) ? f.key : q(f.key);
         const base = tsType(f.type, o);
         const ty = f.nullable && nullStyle === "union" && base !== "any" && base !== "unknown" ? `${base} | null` : base;
-        return `${c.ind}${ro}${key}${f.optional || (f.nullable && nullStyle === "optional") ? "?" : ""}: ${ty}${semi}`;
+        return `${c.ind}${ro}${key}${o.bool("allOptional", false) || f.optional || (f.nullable && nullStyle === "optional") ? "?" : ""}: ${ty}${semi}`;
       })
       .join("\n");
     return asType ? `${ex}type ${cl.name} = {\n${body}\n}${semi}` : `${ex}interface ${cl.name} {\n${body}\n}`;
@@ -163,6 +175,10 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
       "jakarta.persistence.Embedded",
     ].forEach((x) => imports.add(x));
   }
+  const mode2 = o.str("fieldMode", "infer");
+  const presence = mode2 === "required" ? "@NotNull " : mode2 === "nullable" ? "@Nullable " : "";
+  if (mode2 === "required") imports.add("jakarta.validation.constraints.NotNull");
+  if (mode2 === "nullable") imports.add("jakarta.annotation.Nullable");
   const pk = (o.str("primaryKey", "") ?? "").trim();
   const blocks: string[] = [];
   c.m.classes.forEach((cl, idx) => {
@@ -181,7 +197,7 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
       const body = simple
         .map(
           (f) =>
-            `${c.ind}${pk && (f.key === pk || f.id === pk) ? `@Id\n${c.ind}` : ""}@Column(name = ${q(ident(f.key, "snake", "sql", true))})\n${c.ind}private ${javaType(f.type)} ${f.id};`,
+            `${c.ind}${pk && (f.key === pk || f.id === pk) ? `@Id\n${c.ind}` : ""}${presence ? `${presence.trim()}\n${c.ind}` : ""}@Column(name = ${q(ident(f.key, "snake", "sql", true))})\n${c.ind}private ${javaType(f.type)} ${f.id};`,
         )
         .join("\n\n");
       const skipped = fs.length - simple.length;
@@ -192,8 +208,7 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
       if (o.bool("lombok", false)) imports.add("lombok.Data");
       return;
     }
-    const v = (f: Fld) =>
-      (valid && f.type.k === "obj" ? "@Valid " : "") + (valid && !f.optional && !f.nullable && false ? "@NotNull " : "");
+    const v = (f: Fld) => (valid && f.type.k === "obj" ? "@Valid " : "") + presence;
     if (asRecord)
       blocks.push(`${visibility}record ${name}(\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}${jt(f.type)} ${f.id}`).join(",\n")}\n) {}`);
     else if (lombok)
@@ -298,7 +313,9 @@ export function pythonModels(c: Ctx, kind: "dataclass" | "pydantic" | "typeddict
   if (kind === "dataclass") imports.unshift("from dataclasses import dataclass");
   if (kind === "pydantic") imports.push("from pydantic import BaseModel, Field");
   if (kind === "typeddict") imports.push("from typing import TypedDict");
-  const blocks = [...c.m.classes].reverse().map((cl) => {
+  // The JSON tools show the main class first; other converters sharing this renderer keep dependencies first.
+  const rootFirst = c.o.bool("rootFirst", false);
+  const blocks = (rootFirst ? c.m.classes : [...c.m.classes].reverse()).map((cl) => {
     const fs = fields(cl, "snake", "python", true);
     const sorted =
       kind === "dataclass" ? [...fs.filter((f) => !f.optional && !f.nullable), ...fs.filter((f) => f.optional || f.nullable)] : fs;
@@ -316,7 +333,7 @@ export function pythonModels(c: Ctx, kind: "dataclass" | "pydantic" | "typeddict
       .join("\n");
     const head =
       kind === "dataclass"
-        ? `@dataclass\nclass ${cl.name}:`
+        ? `@dataclass${c.o.bool("frozen", false) ? "(frozen=True)" : ""}\nclass ${cl.name}:`
         : kind === "pydantic"
           ? `class ${cl.name}(BaseModel):`
           : `class ${cl.name}(TypedDict, total=False):`;
@@ -328,7 +345,8 @@ export function pythonModels(c: Ctx, kind: "dataclass" | "pydantic" | "typeddict
     kind === "dataclass" && c.m.classes.some((cl) => cl.fields.some((f) => f.key !== ident(f.key, "snake", "python", true)))
       ? "# Note: some JSON keys were renamed to valid Python names, so build objects field by field instead of passing the raw dict.\n\n"
       : "";
-  return imports.join("\n") + "\n\n\n" + note + blocks.join("\n\n\n");
+  const head = rootFirst ? ["from __future__ import annotations", "", ...imports] : imports;
+  return head.join("\n") + "\n\n\n" + note + blocks.join("\n\n\n");
 }
 
 const goType = (t: TRef, ptr: boolean): string => {
@@ -351,7 +369,7 @@ const goType = (t: TRef, ptr: boolean): string => {
   return ptr && t.k !== "arr" && t.k !== "any" ? "*" + b : b;
 };
 const go: Render = (c) => {
-  const ptr = c.o.bool("pointers", false);
+  const ptr = c.o.bool("pointers", false) || c.o.str("fieldMode", "infer") === "nullable";
   const timeUsed = c.m.classes.some((cl) => cl.fields.some((f) => JSON.stringify(f.type).includes('"date"')));
   const body = simple(
     c,
@@ -361,7 +379,7 @@ const go: Render = (c) => {
     (t, n) => goType(t, ptr && n),
     (cl) => `type ${cl.name} struct {`,
     (f, ty) => {
-      const tag = `json:${q(f.key + (f.optional ? ",omitempty" : ""))}`;
+      const tag = `json:${q(f.key + (f.optional || c.o.bool("omitEmpty", false) ? ",omitempty" : ""))}`;
       const literal = tag.includes("`") ? q(tag) : "`" + tag + "`";
       return `${c.ind}${f.id} ${ty} ${literal}`;
     },
@@ -413,7 +431,7 @@ const kotlin: Render = (c) => {
       : `${lib === "kotlinx" ? "@Serializable\n" : ""}data class ${cl.name}(\n${fields(cl, "camel", "kotlin")
           .map(
             (f) =>
-              `${c.ind}${ann(f.key)}val ${f.id}: ${ktType(f.type, f.nullable || f.optional)}${f.nullable || f.optional ? " = null" : ""}`,
+              `${c.ind}${ann(f.key)}${c.o.bool("mutable", false) ? "var" : "val"} ${f.id}: ${ktType(f.type, f.nullable || f.optional)}${f.nullable || f.optional ? " = null" : ""}`,
           )
           .join(",\n")}\n)`,
   );
@@ -446,8 +464,13 @@ const dart: Render = (c) => {
     tj = c.o.bool("toJson", true);
   return c.m.classes
     .map((cl) => {
-      const fs = fields(cl, "camel", "dart");
-      const ty = (f: Fld) => dartType(f.type, nullSafe && (f.nullable || f.optional));
+      const style = c.o.str("fieldStyle", "camel");
+      const immutable = c.o.bool("finalFields", true);
+      const mode = c.o.str("fieldMode", "infer");
+      const fs = fields(cl, style === "snake" || style === "keep" ? style : "camel", "dart").map((f) =>
+        mode === "nullable" || mode === "required" ? { ...f, optional: false, nullable: mode === "nullable" } : f,
+      );
+      const ty = (f: Fld) => dartType(f.type, (nullSafe || mode === "nullable") && (f.nullable || f.optional));
       const from = (f: Fld) => {
         const j = `json[${q(f.key)}]`;
         const nul = f.nullable || f.optional;
@@ -473,7 +496,10 @@ const dart: Render = (c) => {
             : f.type.k === "date"
               ? `${f.id}${f.nullable || f.optional ? "?" : ""}.toIso8601String()`
               : f.id;
-      return `class ${cl.name} {\n${fs.map((f) => `${c.ind}final ${ty(f)} ${f.id};`).join("\n")}\n\n${c.ind}const ${cl.name}({${fs.map((f) => `${nullSafe && !(f.nullable || f.optional) ? "required " : ""}this.${f.id}`).join(", ")}});\n${fj ? `\n${c.ind}factory ${cl.name}.fromJson(Map<String, dynamic> json) => ${cl.name}(\n${fs.map((f) => `${c.ind}${c.ind}${f.id}: ${from(f)},`).join("\n")}\n${c.ind});\n` : ""}${tj ? `\n${c.ind}Map<String, dynamic> toJson() => {\n${fs.map((f) => `${c.ind}${c.ind}${q(f.key)}: ${to(f)},`).join("\n")}\n${c.ind}};\n` : ""}}`;
+      const copy = c.o.bool("copyWith", false) && fs.length && !fs.some((f) => f.id === "copyWith")
+        ? `\n${c.ind}${cl.name} copyWith({${fs.map((f) => `${dartType(f.type, true)} ${f.id}`).join(", ")}}) => ${cl.name}(\n${fs.map((f) => `${c.ind.repeat(2)}${f.id}: ${f.id} ?? this.${f.id},`).join("\n")}\n${c.ind});\n`
+        : "";
+      return `class ${cl.name} {\n${fs.map((f) => `${c.ind}${immutable ? "final " : ""}${ty(f)} ${f.id};`).join("\n")}\n\n${c.ind}${immutable ? "const " : ""}${cl.name}({${fs.map((f) => `${(nullSafe || mode === "required") && !(f.nullable || f.optional) ? "required " : ""}this.${f.id}`).join(", ")}});\n${fj ? `\n${c.ind}factory ${cl.name}.fromJson(Map<String, dynamic> json) => ${cl.name}(\n${fs.map((f) => `${c.ind}${c.ind}${f.id}: ${from(f)},`).join("\n")}\n${c.ind});\n` : ""}${tj ? `\n${c.ind}Map<String, dynamic> toJson() => {\n${fs.map((f) => `${c.ind}${c.ind}${q(f.key)}: ${to(f)},`).join("\n")}\n${c.ind}};\n` : ""}${copy}}`;
     })
     .join("\n\n");
 };
@@ -538,7 +564,7 @@ const cpp: Render = (c) => {
   need(c);
   const body = [...c.m.classes].reverse().map((cl) => {
     const fs = fields(cl, "snake", "cpp", true);
-    return `struct ${cl.name} {\n${fs.map((f) => `${c.ind}${f.nullable || f.optional ? `std::optional<${cppType(f.type)}>` : cppType(f.type)} ${f.id};`).join("\n")}\n};\nNLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(${cl.name}, ${fs.map((f) => f.id).join(", ")})`;
+    return `struct ${cl.name} {\n${fs.map((f) => `${c.ind}${f.nullable || f.optional ? `std::optional<${cppType(f.type)}>` : cppType(f.type)} ${f.id};`).join("\n")}\n};\nNLOHMANN_DEFINE_TYPE_NON_INTRUSIVE${c.o.bool("useDefaults", true) ? "_WITH_DEFAULT" : ""}(${cl.name}, ${fs.map((f) => f.id).join(", ")})`;
   });
   return `#include <string>\n#include <vector>\n#include <optional>\n#include <nlohmann/json.hpp>\n\n// JSON keys: ${c.m.classes
     .flatMap((cl) => cl.fields.map((f) => f.key))
@@ -567,9 +593,9 @@ const phpType = (t: TRef, n: boolean): string => {
 };
 const php: Render = (c) => {
   need(c);
-  const blocks = [...c.m.classes].reverse().map((cl) => {
+  const blocks = (c.o.bool("rootFirst", false) ? c.m.classes : [...c.m.classes].reverse()).map((cl) => {
     const fs = fields(cl, "camel", "php", true);
-    return `class ${cl.name}\n{\n${fs.map((f) => `${c.ind}${f.type.k === "arr" && f.type.of.k !== "any" ? `/** @var ${f.type.of.k === "obj" ? f.type.of.name : phpType(f.type.of, false)}[] */\n${c.ind}` : ""}public ${phpType(f.type, f.nullable || f.optional)} $${f.id}${f.nullable || f.optional ? " = null" : ""};`).join("\n")}\n}`;
+    return `${c.o.bool("finalClass", false) ? "final " : ""}class ${cl.name}\n{\n${fs.map((f) => `${c.ind}${f.type.k === "arr" && f.type.of.k !== "any" ? `/** @var ${f.type.of.k === "obj" ? f.type.of.name : phpType(f.type.of, false)}[] */\n${c.ind}` : ""}public ${phpType(f.type, f.nullable || f.optional)} $${f.id}${f.nullable || f.optional ? " = null" : ""};`).join("\n")}\n}`;
   });
   return `<?php\n\ndeclare(strict_types=1);\n\n${blocks.join("\n\n")}`;
 };
@@ -598,7 +624,7 @@ const swift: Render = (c) => {
   const blocks = c.m.classes.map((cl) => {
     const fs = fields(cl, "camel", "swift");
     const keys = fs.some((f) => f.id !== f.key);
-    return `struct ${cl.name}: Codable {\n${fs.map((f) => `${c.ind}let ${f.id}: ${swType(f.type, f.nullable || f.optional)}`).join("\n")}${keys ? `\n\n${c.ind}enum CodingKeys: String, CodingKey {\n${fs.map((f) => `${c.ind}${c.ind}case ${f.id}${f.id !== f.key ? ` = ${q(f.key)}` : ""}`).join("\n")}\n${c.ind}}` : ""}\n}`;
+    return `struct ${cl.name}: Codable {\n${fs.map((f) => `${c.ind}${c.o.bool("mutable", false) ? "var" : "let"} ${f.id}: ${swType(f.type, f.nullable || f.optional)}`).join("\n")}${keys ? `\n\n${c.ind}enum CodingKeys: String, CodingKey {\n${fs.map((f) => `${c.ind}${c.ind}case ${f.id}${f.id !== f.key ? ` = ${q(f.key)}` : ""}`).join("\n")}\n${c.ind}}` : ""}\n}`;
   });
   return (
     `import Foundation\n\n${blocks.join("\n\n")}` +
@@ -631,7 +657,7 @@ const rust: Render = (c) => {
   need(c);
   const blocks = c.m.classes.map(
     (cl) =>
-      `#[derive(Debug, Serialize, Deserialize)]\npub struct ${cl.name} {\n${fields(cl, "snake", "rust", true)
+      `#[derive(Debug,${c.o.bool("clone", false) ? " Clone," : ""} Serialize, Deserialize)]\npub struct ${cl.name} {\n${fields(cl, "snake", "rust", true)
         .map(
           (f) =>
             `${c.ind}${f.id !== f.key || f.nullable || f.optional ? `#[serde(${[f.id !== f.key ? `rename = ${q(f.key)}` : "", f.optional ? 'default, skip_serializing_if = "Option::is_none"' : ""].filter(Boolean).join(", ")})]\n${c.ind}` : ""}pub ${f.id}: ${rsType(f.type, f.nullable || f.optional)},`,
@@ -733,7 +759,7 @@ const groovy: Render = (c) =>
     "camel",
     true,
     (t) => groovyType(t),
-    (cl) => `class ${cl.name} {`,
+    (cl) => `${c.o.bool("canonical", false) ? "@groovy.transform.Canonical\n" : ""}class ${cl.name} {`,
     (f, ty) => `${c.ind}${ty} ${f.id}`,
     () => "}",
   );
@@ -759,7 +785,10 @@ const vb: Render = (c) => {
       .map(
         (cl) =>
           `Public Class ${cl.name}\n${fields(cl, "pascal", "vb", true)
-            .map((f) => `${c.ind}Public Property ${f.id} As ${vbType(f.type)}`)
+            .map((f) => {
+              const optional = c.o.str("fieldMode", "infer") === "nullable" && ["int", "float", "bool"].includes(f.type.k);
+              return `${c.ind}Public Property ${f.id} As ${vbType(f.type)}${optional ? "?" : ""}`;
+            })
             .join("\n")}\nEnd Class`,
       )
       .join("\n\n")
@@ -806,7 +835,7 @@ const haskell: Render = (c) => {
       .map((cl) => {
         const fs = fields(cl, "camel", "haskell", true);
         const pre = cl.name[0].toLowerCase() + cl.name.slice(1);
-        return `data ${cl.name} = ${cl.name}\n${fs.map((f, i) => `${c.ind}${i ? "," : "{"} ${pre}${f.id[0].toUpperCase() + f.id.slice(1)} :: ${hsType(f.type, f.nullable || f.optional)}`).join("\n")}\n${c.ind}} deriving (Show, Generic)\n\ninstance FromJSON ${cl.name}\ninstance ToJSON ${cl.name}`;
+        return `data ${cl.name} = ${cl.name}\n${fs.map((f, i) => `${c.ind}${i ? "," : "{"} ${pre}${f.id[0].toUpperCase() + f.id.slice(1)} :: ${hsType(f.type, f.nullable || f.optional)}`).join("\n")}\n${c.ind}} deriving (Show,${c.o.bool("deriveEq", false) ? " Eq," : ""} Generic)\n\ninstance FromJSON ${cl.name}\ninstance ToJSON ${cl.name}`;
       })
       .join("\n\n") +
     "\n\n-- Aeson maps field names literally: use fieldLabelModifier options if the JSON keys differ from these names."
