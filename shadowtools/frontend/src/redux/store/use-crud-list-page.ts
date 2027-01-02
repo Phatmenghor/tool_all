@@ -9,7 +9,7 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { countActiveFilters, ROUTE_UI_DEFAULTS, useListUiState, type RouteUiState, type UiAction } from "@/hooks/use-list-ui-state";
 import { AppDispatch, useAppSelector } from "@/redux/store";
-import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
+import { listCacheActions } from "@/redux/store/list-cache-slice";
 import type { BaseFilters } from "@/redux/store/crud-factory";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { emptiesLaterPage } from "@/lib/list-patch";
@@ -21,8 +21,8 @@ interface ListSort {
 }
 
 interface Options<T extends { id: string }, F extends BaseFilters> {
-  /** Kept for call-site readability; the URL is `?q=<encrypted state>` on the current path. */
-  baseRoute?: string;
+  /** Language-independent name of the table ("tools", "users"): keys its last view and request, and is its data scope. */
+  listId: string;
   filters: F;
   /** The slice's initial filters: used to restore the default view and to leave defaults out of the URL. */
   defaults: F;
@@ -35,7 +35,7 @@ interface Options<T extends { id: string }, F extends BaseFilters> {
   setPageNo: ActionCreatorWithPayload<number>;
   /** Replaces all filters (the slice's `hydrateFilters`): used to restore the view stored in the URL. */
   hydrateFilters: ActionCreatorWithPayload<Partial<F>>;
-  /** Dispatches the list thunk for the given (debounced) filters. */
+  /** Dispatches the list thunk for the given (debounced) filters; return the dispatch result so a failure is retried. */
   fetchList: (filters: F, debouncedSearch: string, sort?: ListSort) => unknown;
   /** @deprecated every filter now re-triggers the fetch automatically. */
   deps?: unknown[];
@@ -61,16 +61,18 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const [, setCommitTick] = useState(0);
 
   const defaults = useMemo(() => ({ ...o.defaults, ...ROUTE_UI_DEFAULTS }) as RouteShape<F>, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // ?q= and the saved view also carry drawer / sort / modal keys: they are not filters (they would change the request key)
+  const filtersOf = (state: object) => Object.fromEntries(Object.entries(state).filter(([k]) => k in o.defaults)) as Partial<F>;
   const committedSearch = useRef<string | null>(null);
   const uiRef = useRef<ReturnType<typeof useListUiState> | null>(null);
   const { initial, write } = useEncryptedRouteState<RouteShape<F>>(defaults, (next) => {
     committedSearch.current = next.search ?? "";
-    o.dispatch(o.hydrateFilters(next as Partial<F>));
+    o.dispatch(o.hydrateFilters(filtersOf(next)));
     uiRef.current?.apply(next);
   });
 
   // without ?q= (back from a detail / preview page through a link) the table opens on its last view, kept in Redux
-  const listId = o.baseRoute ?? o.entityName;
+  const { listId } = o;
   const savedView = useAppSelector((s) => s.listCache.views[listId]) as RouteShape<F> | undefined;
   const restored = initial ?? (savedView ? ({ ...defaults, ...savedView } as RouteShape<F>) : null);
   const start = (restored ?? defaults) as RouteShape<F>;
@@ -83,7 +85,7 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const [ready, setReady] = useState(false);
   useEffect(() => {
     committedSearch.current = start.search ?? "";
-    o.dispatch(o.hydrateFilters((restored ?? {}) as Partial<F>));
+    o.dispatch(o.hydrateFilters(filtersOf(restored ?? {})));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -98,14 +100,14 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   // strict dedupe: a request is sent only when its normalized key differs from the last one that was sent (or reload() forces it)
   // the last request is kept in Redux (listCache), so a table that is left and opened again does not ask the server again
   const cachedKey = useAppSelector((s) => s.listCache.lastKeys[listId]);
-  const lastFetchedKeyRef = useRef<string | null>(isFresh(cachedKey?.at) ? cachedKey!.key : null);
-  const lastSearchRef = useRef<string | null>(isFresh(cachedKey?.at) ? (o.filters.search ?? "").trim() : null);
+  const lastFetchedKeyRef = useRef<string | null>(cachedKey ?? null);
+  const lastSearchRef = useRef((start.search ?? "").trim());
   const forceRef = useRef(false);
   const trimmedSearch = effectiveSearch.trim();
   useEffect(() => {
     if (!ready) return;
     let f = o.filters;
-    if (lastSearchRef.current !== null && lastSearchRef.current !== trimmedSearch && f.pageNo !== 1) {
+    if (lastSearchRef.current !== trimmedSearch && f.pageNo !== 1) {
       f = { ...f, pageNo: 1 };
       o.dispatch(o.setPageNo(1));
     }
@@ -115,7 +117,10 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
     forceRef.current = false;
     lastFetchedKeyRef.current = key;
     o.dispatch(listCacheActions.storeLastKey({ list: listId, key }));
-    o.fetchList(f, trimmedSearch, uiState.sort);
+    void Promise.resolve(o.fetchList(f, trimmedSearch, uiState.sort)).then((result) => {
+      const status = (result as { meta?: { requestStatus?: string } } | undefined)?.meta?.requestStatus;
+      if (status === "rejected") o.dispatch(listCacheActions.dropLastKey(listId));
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, o.dispatch, trimmedSearch, o.filters.pageNo, filterKey, sortKeyStr, reloadTick]);
 

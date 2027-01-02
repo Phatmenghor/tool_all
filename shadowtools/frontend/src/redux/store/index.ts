@@ -26,8 +26,8 @@ const store = configureStore({
   devTools: process.env.NODE_ENV !== "production",
 });
 
-// any successful data write drops the cached table pages, so lists never show stale rows
-onDataChanged(() => store.dispatch(listCacheActions.invalidateAll()));
+// a successful write drops the cached tables it leaves out of date, so lists never show stale rows
+onDataChanged((scopes) => store.dispatch(listCacheActions.invalidate(scopes)));
 
 // Export store as default (for your ClientProviders)
 export default store;

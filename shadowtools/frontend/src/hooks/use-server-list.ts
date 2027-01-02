@@ -15,7 +15,7 @@ import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { countActiveFilters, ROUTE_UI_DEFAULTS, useListUiState, type RouteUiState, type UiAction } from "@/hooks/use-list-ui-state";
 import { useStore } from "react-redux";
 import { useAppDispatch, useAppSelector, type RootState } from "@/redux/store";
-import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
+import { listCacheActions } from "@/redux/store/list-cache-slice";
 import { addToPage, clearPage, emptiesLaterPage, removeFromPage, updateInPage } from "@/lib/list-patch";
 
 export type { PagedData };
@@ -32,6 +32,8 @@ interface Options<F extends Record<string, string>> {
   idKey?: string;
   /** Last step before a request: reshape the body (e.g. one picked value into an array field). Keep it a stable reference. */
   mapParams?: (params: Record<string, unknown>) => Record<string, unknown>;
+  /** Monitoring data that grows on its own: always ask the server, even when coming back to the table. */
+  live?: boolean;
 }
 
 type Base = { search: string; pageNo: number; pageSize: number };
@@ -43,6 +45,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   idKey = "id",
   mapParams,
   listId = endpoint,
+  live = false,
 }: Options<F>) {
   const defaults = useMemo(
     () =>
@@ -97,6 +100,8 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   const page = pageState.forSearch === trimmed ? pageState.page : 1;
   const setPage = (n: number) => setPageState({ page: n, forSearch: trimmed });
   const requestId = useRef(0);
+  // the rows on screen and the request they answer, so a write can be patched into the cached page too
+  const shown = useRef<{ key: string; data: PagedData<T> } | null>(null);
 
   const activeFilterCount = countActiveFilters(filters, initialFilters ?? {});
   const uiState = useListUiState(start.ui, activeFilterCount > 0);
@@ -126,11 +131,16 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     try {
       const page = await fetchPagedList<T>(endpoint, params);
       if (id === requestId.current) {
+        const key = JSON.stringify([endpoint, params]);
+        shown.current = { key, data: page };
         setData(page);
-        dispatch(listCacheActions.storePage({ key: JSON.stringify([endpoint, params]), data: page }));
+        dispatch(listCacheActions.storePage({ key, data: page }));
       }
     } catch {
-      if (id === requestId.current) setData(null);
+      if (id === requestId.current) {
+        shown.current = null;
+        setData(null);
+      }
     } finally {
       if (id === requestId.current) setLoading(false);
     }
@@ -144,8 +154,9 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     lastFetchedKeyRef.current = paramsKey;
     // same request as one already loaded (and no data write since): show it from Redux, no new request
     const cached = reduxStore.getState().listCache.pages[paramsKey];
-    if (isFresh(cached?.at)) {
+    if (cached && !live) {
       requestId.current++;
+      shown.current = { key: paramsKey, data: cached.data as PagedData<T> };
       setData(cached.data as PagedData<T>);
       setLoading(false);
       return;
@@ -167,8 +178,15 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     if ((action === "edit" || action === "view") && (!id || !items.some((r) => rowId(r) === id))) uiRef.current?.closeUi();
   }, [loading, items, uiState.ui, rowId]);
 
-  // writes patch the loaded page: no request, no loading state (the write itself already dropped the cached pages)
-  const patch = (change: (d: PagedData<T>) => PagedData<T>) => setData((d) => (d ? change(d) : d));
+  // writes patch the loaded page: no request, no loading state. The write already dropped this table's cached pages,
+  // so the patched one is stored again and coming back shows it
+  const patch = (change: (d: PagedData<T>) => PagedData<T>) => {
+    if (!shown.current) return;
+    const next = { key: shown.current.key, data: change(shown.current.data) };
+    shown.current = next;
+    setData(next.data);
+    dispatch(listCacheActions.storePage(next));
+  };
   /** Put the row the create API returned first. */
   const addItem = (row: T) => patch((d) => addToPage(d, row, rowId));
   /** Replace a row with the one the update API returned. */

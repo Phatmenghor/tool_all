@@ -1,13 +1,16 @@
 /**
  * Remembers what every table last loaded, so leaving a table (open a detail / preview page) and coming back shows the
- * same page at once with no new request. Cleared by any data write (see lib/data-change) and after CACHE_TTL_MS.
- *  - `pages`: whole responses for tables that keep rows outside a feature slice (useServerList), by request key.
+ * same rows at once with no new request. Entries are dropped only by a write that leaves them out of date
+ * (see lib/data-change) and on sign-in / sign-out; the reload button and a browser refresh always ask the server.
+ *  - `pages`: whole responses for tables that keep rows outside a feature slice (useServerList) and for dropdowns,
+ *    by request key `[endpoint, ...]`.
  *  - `lastKeys`: the last request each Redux-backed table sent (useCrudListPage); its rows already live in its slice.
  *  - `views`: the last page / search / filters of each table (kept across invalidation: it is UI state, not data).
  */
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-
-const CACHE_TTL_MS = 5 * 60 * 1000;
+import { createSlice, isAnyOf, type PayloadAction } from "@reduxjs/toolkit";
+import { logout, resetAuthState } from "@/features/auth/store/slice/auth-slice";
+import { googleLoginService, loginService, logoutService } from "@/features/auth/store/thunks/auth-thunks";
+import type { DataScope } from "@/lib/data-change";
 
 interface CachedPage {
   data: unknown;
@@ -16,13 +19,17 @@ interface CachedPage {
 
 interface ListCacheState {
   pages: Record<string, CachedPage>;
-  lastKeys: Record<string, { key: string; at: number }>;
+  /** By list id, which is the table's scope ("tools", "users"). */
+  lastKeys: Record<string, string>;
   /** The last view (page, search, filters, sort) of each table, restored when it is opened again without ?q=. */
   views: Record<string, Record<string, unknown>>;
 }
 
 const initialState: ListCacheState = { pages: {}, lastKeys: {}, views: {} };
 const MAX_PAGES = 40;
+
+/** The scope named by a page key's endpoint. */
+const scopeOfPage = (key: string) => /\/admin\/(tools|users|roles|categories|feedback|tool-usage|settings)\b/.exec(key)?.[1];
 
 const listCacheSlice = createSlice({
   name: "listCache",
@@ -39,7 +46,11 @@ const listCacheSlice = createSlice({
       }
     },
     storeLastKey(state, action: PayloadAction<{ list: string; key: string }>) {
-      state.lastKeys[action.payload.list] = { key: action.payload.key, at: Date.now() };
+      state.lastKeys[action.payload.list] = action.payload.key;
+    },
+    /** A failed request is sent again when the table is next opened. */
+    dropLastKey(state, action: PayloadAction<string>) {
+      delete state.lastKeys[action.payload];
     },
     storeView(state, action: PayloadAction<{ list: string; view: Record<string, unknown> }>) {
       state.views[action.payload.list] = action.payload.view;
@@ -48,11 +59,29 @@ const listCacheSlice = createSlice({
       state.pages = {};
       state.lastKeys = {};
     },
+    /** Drops what a write left out of date; `null` drops everything. Unrecognized keys are dropped too. */
+    invalidate(state, action: PayloadAction<DataScope[] | null>) {
+      const scopes: string[] | null = action.payload;
+      const stale = (scope: string | undefined) => !scopes || !scope || scopes.includes(scope);
+      for (const key of Object.keys(state.pages)) if (stale(scopeOfPage(key))) delete state.pages[key];
+      for (const list of Object.keys(state.lastKeys)) if (stale(list)) delete state.lastKeys[list];
+    },
+  },
+  // another user must never see these rows
+  extraReducers: (b) => {
+    b.addMatcher(
+      isAnyOf(
+        logout,
+        resetAuthState,
+        logoutService.fulfilled,
+        logoutService.rejected,
+        loginService.fulfilled,
+        googleLoginService.fulfilled,
+      ),
+      () => initialState,
+    );
   },
 });
 
 export const listCacheActions = listCacheSlice.actions;
 export default listCacheSlice.reducer;
-
-/** A cached entry is used only while it is younger than CACHE_TTL_MS. */
-export const isFresh = (at: number | undefined) => at !== undefined && Date.now() - at < CACHE_TTL_MS;

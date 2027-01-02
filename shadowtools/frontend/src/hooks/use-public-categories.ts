@@ -5,19 +5,29 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/context/i18n-provider";
 import { fetchPublicCategories } from "@/features/categories/services/public-category.service";
 import type { CategorySummary } from "@/features/categories";
+import { useOptionCache } from "@/hooks/use-option-cache";
 
 export function usePublicCategories() {
   const { locale } = useI18n();
-  const [categories, setCategories] = useState<CategorySummary[]>([]);
-  const [loading, setLoading] = useState(true);
+  // the key names the admin categories, so editing a category drops it
+  const cache = useOptionCache<CategorySummary[]>("/api/v1/admin/categories/public-options");
+  const [categories, setCategories] = useState<CategorySummary[]>(() => cache.read(locale) ?? []);
+  const [loading, setLoading] = useState(() => !cache.read(locale));
   const request = useRef(0);
 
   const search = useCallback(
     async (query = "") => {
       const id = ++request.current;
+      const cached = query ? undefined : cache.read(locale);
+      if (cached) {
+        setCategories(cached);
+        setLoading(false);
+        return;
+      }
       setLoading(true);
       try {
         const list = await fetchPublicCategories({ level: 0, search: query || undefined }, locale);
+        if (!query) cache.write(list, locale);
         if (id === request.current) setCategories(list);
       } catch {
         if (id === request.current) setCategories([]);
@@ -25,7 +35,7 @@ export function usePublicCategories() {
         if (id === request.current) setLoading(false);
       }
     },
-    [locale],
+    [cache, locale],
   );
 
   useEffect(() => {

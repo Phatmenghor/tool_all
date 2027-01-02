@@ -363,7 +363,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
   // Response interceptor
   axiosInstance.interceptors.response.use(
     (response: AxiosResponse): AxiosResponse => {
-      if (isDataWrite(response.config.method, response.config.url)) notifyDataChanged();
+      if (isDataWrite(response.config.method, response.config.url)) notifyDataChanged(response.config.url);
       // Get request metadata with ID
       const { startTime, requestId } = response.config.metadata || {
         startTime: Date.now(),

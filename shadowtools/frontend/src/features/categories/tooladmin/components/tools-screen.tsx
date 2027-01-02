@@ -65,6 +65,7 @@ export function ToolsScreen() {
 
   useAdminCategoryTree();
   const page = useCrudListPage<ToolSummary, typeof filters>({
+    listId: "tools",
     filters,
     defaults: TOOL_DEFAULT_FILTERS,
     pagination,

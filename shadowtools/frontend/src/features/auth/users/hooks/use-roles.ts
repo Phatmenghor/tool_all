@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import * as rolesService from "../services/roles.service";
 import type { RoleModel, RolePayload } from "../store/models/type/roles-type";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { useOptionCache } from "@/hooks/use-option-cache";
 import { removeRow, replaceRow, upsertRow } from "@/lib/list-patch";
 
 export type { RoleModel, RolePayload } from "../store/models/type/roles-type";
@@ -14,20 +15,23 @@ const roleId = (r: RoleModel) => r.id;
 /** Loads roles once and exposes mutations that patch the loaded list. */
 export function useRoles() {
   const { t } = useOptionalI18n();
-  const [roles, setRoles] = useState<RoleModel[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const cache = useOptionCache<RoleModel[]>("/api/v1/admin/roles");
+  const [roles, setRoles] = useState<RoleModel[]>(() => cache.read() ?? []);
+  const [isLoading, setIsLoading] = useState(() => !cache.read());
 
   const refresh = useCallback(async () => {
     try {
-      setRoles(await rolesService.fetchRoles());
+      const all = await rolesService.fetchRoles();
+      cache.write(all);
+      setRoles(all);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [cache]);
 
   useEffect(() => {
-    refresh().catch(() => setIsLoading(false));
-  }, [refresh]);
+    if (!cache.read()) refresh().catch(() => setIsLoading(false));
+  }, [cache, refresh]);
 
   const createRole = async (payload: RolePayload) => {
     const row = await rolesService.createRole(payload);

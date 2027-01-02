@@ -52,7 +52,7 @@ export function ToolUsageScreen() {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { categories } = usePublicCategories();
-  const list = useServerList<ToolUsageLogResponse, Filters>({ endpoint: ENDPOINT, filters: DEFAULTS, mapParams });
+  const list = useServerList<ToolUsageLogResponse, Filters>({ endpoint: ENDPOINT, filters: DEFAULTS, mapParams, live: true });
   const [deleting, setDeleting] = useState<ToolUsageLogResponse | null>(null);
   const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
   const editing = list.ui.action === "edit" ? (list.items.find((x) => x.id === list.ui.id) ?? null) : null;

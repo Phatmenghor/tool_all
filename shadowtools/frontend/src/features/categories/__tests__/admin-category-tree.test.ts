@@ -47,7 +47,7 @@ describe("admin category tree loading", () => {
     expect(store.getState().admin.tree).toEqual(TREE);
   });
 
-  it("loads again after a write, here or in another tab, and after the TTL", async () => {
+  it("loads again after a category write, here or in another tab, and never only because time passed", async () => {
     const { load, settle } = setup();
     await settle();
     load();
@@ -61,7 +61,14 @@ describe("admin category tree loading", () => {
     await settle();
     load();
     expect(fetchTree).toHaveBeenCalledTimes(3);
-    await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+    await vi.advanceTimersByTimeAsync(60 * 60 * 1000);
+    load();
+    notifyDataChanged("/api/v1/admin/tools/t1/test-status");
+    await settle();
+    load();
+    expect(fetchTree).toHaveBeenCalledTimes(3);
+    notifyDataChanged("/api/v1/admin/categories/update");
+    await settle();
     load();
     expect(fetchTree).toHaveBeenCalledTimes(4);
   });

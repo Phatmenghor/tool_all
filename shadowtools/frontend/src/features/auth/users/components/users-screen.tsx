@@ -40,6 +40,7 @@ export function UsersScreen() {
   );
 
   const page = useCrudListPage<AdminUserResponseModel, UserFilters>({
+    listId: "users",
     filters,
     defaults: USER_DEFAULT_FILTERS,
     hydrateFilters,
