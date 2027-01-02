@@ -37,5 +37,19 @@ export function formatJsonText(text: string): string {
   return out;
 }
 
+/** A JSON object or array on one line, keeping its numbers and keys exactly; anything else comes back unchanged. */
+export function compactJsonText(text: string): string {
+  return /^\s*[{[]/.test(text) ? compact(text) : text;
+}
+
+const compact = (text: string): string => {
+  try {
+    JSON.parse(text);
+  } catch {
+    return text;
+  }
+  return text.replace(STRING_OR_SPACE, (_, string: string | undefined) => string ?? "");
+};
+
 /** Text as a tool's example shows it. */
 export const showJson = (slug: string, text: string): string => (keepsLayout(slug) ? text : formatJsonText(text));

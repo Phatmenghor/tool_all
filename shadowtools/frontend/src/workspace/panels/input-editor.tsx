@@ -1,9 +1,11 @@
 "use client";
 
 /* One text input: the code editor, an empty-state card with a sample and file upload, and the usual header actions. */
-import { Braces, Eraser, FileUp, Minimize2, Sparkles } from "lucide-react";
+import { Braces, Check, Copy, Download, Eraser, FileUp, Minimize2, Sparkles } from "lucide-react";
 import { AppButton, AppFileInput } from "@/components/custom";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { copyText } from "@/components/shared/common/copy-text";
+import { saveBlobAs } from "@/lib/download";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { formatJsonText } from "../lib/auto-format";
@@ -58,11 +60,34 @@ export function InputEditor({
   const tooLong = value.length > maxChars;
   const parsed = isJson ? tryParseJson(value) : null;
   const pasted = useRef(false);
+  const [copied, setCopied] = useState(false);
   const tidy = (text: string) => (isJson && autoFormat && text.length <= maxChars ? formatJsonText(text) : text);
 
   const reformat = (indent: number | undefined) => {
     if (!parsed?.ok) return;
     onChange(JSON.stringify(parsed.value, null, indent));
+  };
+
+  const loadSample = () => {
+    const previous = value;
+    if (onSample) onSample();
+    else onChange(tidy(sample ?? ""));
+    // the sample replaces what was typed, so it can be taken back
+    if (previous) toast(t("studio.sampleLoaded"), { action: { label: t("studio.undo"), onClick: () => onChange(previous) } });
+  };
+
+  const copy = async () => {
+    if (!(await copyText(value))) return;
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  };
+
+  const download = () => {
+    try {
+      saveBlobAs(new Blob([value], { type: "text/plain;charset=utf-8" }), `${id}.${isJson ? "json" : "txt"}`);
+    } catch (failed) {
+      toast.error(failed instanceof Error ? failed.message : t("studio.copyFailed"));
+    }
   };
 
   const onFile = async (f: File | undefined) => {
@@ -86,23 +111,29 @@ export function InputEditor({
       hideHeader={hideHeader}
       testId={`input-pane-${id}`}
       actions={
-        empty && !disabled && (sample !== undefined || onSample) ? (
-          <PaneButton
-            icon={<Sparkles />}
-            onClick={() => (onSample ? onSample() : onChange(tidy(sample ?? "")))}
-            testId="input-try-sample"
-            className="[@container(min-width:20rem)]:[&>span]:not-sr-only"
-          >
-            {t("studio.sample")}
+        <>
+          {!disabled && (sample !== undefined || onSample) && (
+            <PaneButton
+              icon={<Sparkles />}
+              onClick={loadSample}
+              testId="input-try-sample"
+              className="[@container(min-width:35rem)]:[&>span]:not-sr-only"
+            >
+              {t("studio.sample")}
+            </PaneButton>
+          )}
+          <PaneButton icon={copied ? <Check /> : <Copy />} onClick={() => void copy()} disabled={empty} testId="input-copy">
+            {copied ? t("workspace.copied") : t("workspace.copy")}
           </PaneButton>
-        ) : !hideUpload && !empty ? (
-          <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload">
-            {t("studio.upload")}
-          </PaneButton>
-        ) : null
+        </>
       }
       secondaryActions={
         <>
+          {!hideUpload && (
+            <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload-header">
+              {t("studio.upload")}
+            </PaneButton>
+          )}
           {isJson && (
             <>
               <PaneButton icon={<Braces />} onClick={() => reformat(2)} disabled={!parsed?.ok || disabled} testId="input-format">
@@ -113,6 +144,9 @@ export function InputEditor({
               </PaneButton>
             </>
           )}
+          <PaneButton icon={<Download />} onClick={download} disabled={empty} testId="input-download">
+            {t("workspace.download")}
+          </PaneButton>
           <PaneButton icon={<Eraser />} onClick={() => onChange("")} disabled={empty || disabled} testId="input-clear">
             {t("studio.clear")}
           </PaneButton>

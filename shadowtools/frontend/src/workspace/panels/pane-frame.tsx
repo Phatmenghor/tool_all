@@ -2,7 +2,7 @@
 
 /* Pane frame: one header (title left, actions and full screen right) over its content. */
 import { localizeCategoryText } from "@/i18n/category-text";
-import { Ellipsis } from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -39,7 +39,7 @@ export function PaneFrame({
   useEffect(() => {
     const element = header.current;
     if (!hasSecondaryActions || !element || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(([entry]) => setNarrow(entry.contentRect.width < 420));
+    const observer = new ResizeObserver(([entry]) => setNarrow(entry.contentRect.width < 480));
     observer.observe(element);
     return () => observer.disconnect();
   }, [hideHeader, hasSecondaryActions]);
@@ -72,7 +72,7 @@ export function PaneFrame({
                 (narrow || overflowOpen ? (
                   <AppPopover open={overflowOpen} onOpenChange={setOverflowOpen}>
                     <AppPopoverTrigger asChild>
-                      <PaneButton icon={<Ellipsis />} aria-label={overflowLabel} className="[&>span]:sr-only">
+                      <PaneButton icon={<EllipsisVertical />} aria-label={overflowLabel} className="[&>span]:sr-only">
                         {overflowLabel}
                       </PaneButton>
                     </AppPopoverTrigger>
@@ -85,7 +85,8 @@ export function PaneFrame({
                     </AppPopoverContent>
                   </AppPopover>
                 ) : (
-                  <div className="flex justify-end gap-0.5">{secondaryActions}</div>
+                  // icons only until the header has room for every label
+                  <div className="flex justify-end gap-0.5 [@container(max-width:54rem)]:[&_button>span]:sr-only">{secondaryActions}</div>
                 ))}
               {canZoom && <PaneZoomButton label={title} zoomed={zoomed} onToggle={zoom.toggle} />}
             </div>

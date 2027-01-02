@@ -2,7 +2,7 @@
 
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
 import { copyText } from "@/components/shared/common/copy-text";
-import { AlertTriangle, Braces, Check, Copy, Download, Loader2, Wand2 } from "lucide-react";
+import { AlertTriangle, Braces, Check, Copy, Download, Loader2, Minimize2, Wand2 } from "lucide-react";
 import { useCallback, useId, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppDownloadMenu, AppTabPanels, AppTabs } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
@@ -12,7 +12,7 @@ import { saveBlobAs } from "@/lib/download";
 import { showToast } from "@/components/shared/common/show-toast";
 import { cn } from "@/lib/utils";
 import type { ClientToolOutput } from "@/tools/types";
-import { formatJsonText, keepsLayout } from "../lib/auto-format";
+import { compactJsonText, formatJsonText, keepsLayout } from "../lib/auto-format";
 import { lineDiff, toTable, tryParseJson } from "../lib/json-views";
 import { outputLabelOf } from "../lib/labels";
 import { resultText } from "../lib/send-to";
@@ -71,8 +71,8 @@ export function ResultPane({
   const { output, error, running, stale } = runner;
   const [chosen, setChosen] = useState<View | null>(null);
   const [copied, setCopied] = useState(false);
-  // shown indented at once, except where the one-line form is the point (a minifier)
-  const [formatted, setFormatted] = useState(() => !keepsLayout(detail.tool.slug));
+  // null until the visitor presses Format or Minify
+  const [layout, setLayout] = useState<"format" | "minify" | null>(null);
 
   const text = output?.text;
   // An image result with a report (size, source…) still has to show the picture, not only the numbers.
@@ -82,11 +82,18 @@ export function ResultPane({
   // One-line JSON (a minifier or canonicalizer) can be read indented; Copy and Download keep the exact result.
   const indented = useMemo(() => (hasText && !text!.trim().includes("\n") ? formatJsonText(text!) : text), [hasText, text]);
   // A curl command is written over several lines; it can also be read as one.
-  const oneLine = useMemo(
-    () => (hasText && text!.startsWith("curl ") && text!.includes(" \\\n") ? text!.replace(/ \\\n\s*/g, " ") : null),
-    [hasText, text],
-  );
-  const canFormat = indented !== text || oneLine !== null;
+  const isCurl = hasText && text!.startsWith("curl ");
+  // shown indented at once, except where the one-line form is the point (a minifier)
+  const shown =
+    layout === "format"
+      ? formatJsonText(text ?? "")
+      : layout === "minify"
+        ? isCurl
+          ? text!.replace(/ \\\n\s*/g, " ")
+          : compactJsonText(text ?? "")
+        : keepsLayout(detail.tool.slug)
+          ? text
+          : indented;
   const table = useMemo(() => (parsed.ok ? toTable(parsed.value) : null), [parsed]);
   const sourceText = shape.inputs[0] ? session.inputText(shape.inputs[0].id) : "";
   const diff = useMemo(() => {
@@ -129,12 +136,13 @@ export function ResultPane({
   const setView = setChosen;
 
   const copy = useCallback(async () => {
-    const value = resultText(output);
+    // the exact result, unless the visitor asked for another layout
+    const value = layout && hasText ? shown! : resultText(output);
     if (!value) return;
     if (!(await copyText(value))) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
-  }, [output]);
+  }, [output, layout, hasText, shown]);
 
   const reportStyle = useMemo(() => reportStyleFor(tool.slug), [tool.slug]);
   const useDevView =
@@ -142,51 +150,69 @@ export function ResultPane({
   const fileOnly = Boolean(output?.file) && !hasText;
   const downloadName = output?.file?.name ?? engine.downloadFilename ?? `${tool.slug}.${parsed.ok ? "json" : "txt"}`;
 
-  const downloadMenu =
-    output && !fileOnly ? (
-      <AppDownloadMenu
-        text={resultText(output)}
-        data={report}
-        filename={downloadName}
-        title={tool.name}
-        size="sm"
-        variant="ghost"
-        iconOnlyMobile
-        className="[@container(max-width:35rem)]:[&>span]:sr-only"
-        data-testid="result-download-menu"
-      />
-    ) : null;
-  const primaryAction =
-    hasText || (report && !fileOnly) ? (
-      <PaneButton icon={copied ? <Check /> : <Copy />} onClick={() => void copy()} testId="result-copy">
-        {copied ? t("workspace.copied") : t("workspace.copy")}
-      </PaneButton>
-    ) : fileOnly && output ? (
-      <PaneButton
-        icon={<Download />}
-        testId="result-download"
-        onClick={() => {
-          const blob = toBlob(output);
-          if (blob) {
-            try {
-              saveBlobAs(blob, downloadName);
-            } catch (failed) {
-              showToast.error(failed instanceof Error ? failed.message : t("studio.copyFailed"));
-            }
-          }
-        }}
-      >
-        {t("workspace.download")}
-      </PaneButton>
-    ) : (
-      downloadMenu
-    );
-  const formatButton = output && canFormat && view === "result" && (
-    <PaneButton icon={<Braces />} onClick={() => setFormatted((on) => !on)} testId="result-format">
-      {t(!formatted ? "studio.format" : oneLine !== null ? "studio.oneLine" : "studio.view.raw")}
+  const canCopy = hasText || Boolean(report && !fileOnly);
+  const downloadFile = () => {
+    const blob = output && toBlob(output);
+    if (!blob) return;
+    try {
+      saveBlobAs(blob, downloadName);
+    } catch (failed) {
+      showToast.error(failed instanceof Error ? failed.message : t("studio.copyFailed"));
+    }
+  };
+  // Buttons that do not apply yet stay in place, greyed out; their test ids say so.
+  const primaryAction = fileOnly ? (
+    <PaneButton icon={<Download />} testId="result-download" onClick={downloadFile}>
+      {t("workspace.download")}
+    </PaneButton>
+  ) : (
+    <PaneButton
+      icon={copied ? <Check /> : <Copy />}
+      onClick={() => void copy()}
+      disabled={!canCopy}
+      testId={canCopy ? "result-copy" : "result-copy-off"}
+    >
+      {copied ? t("workspace.copied") : t("workspace.copy")}
     </PaneButton>
   );
-  const actions = output ? <>{(hasText || (report && !fileOnly)) && downloadMenu}</> : null;
+  const canLayout = view === "result" && (isCurl || (hasText && parsed.ok));
+  const layoutActions = (shape.outputLanguage === "json" || canLayout) && (
+    <>
+      <PaneButton
+        icon={<Braces />}
+        onClick={() => setLayout("format")}
+        disabled={!canLayout}
+        testId={canLayout ? "result-format" : "result-format-off"}
+      >
+        {t("studio.format")}
+      </PaneButton>
+      <PaneButton
+        icon={<Minimize2 />}
+        onClick={() => setLayout("minify")}
+        disabled={!canLayout}
+        testId={canLayout ? "result-minify" : "result-minify-off"}
+      >
+        {t("studio.minify")}
+      </PaneButton>
+    </>
+  );
+  const downloadAction = fileOnly ? null : output && canCopy ? (
+    <AppDownloadMenu
+      text={resultText(output)}
+      data={report}
+      filename={downloadName}
+      title={tool.name}
+      size="sm"
+      variant="ghost"
+      iconOnlyMobile
+      className="[@container(max-width:54rem)]:[&>span]:sr-only"
+      data-testid="result-download-menu"
+    />
+  ) : (
+    <PaneButton icon={<Download />} disabled testId="result-download-off">
+      {t("workspace.download")}
+    </PaneButton>
+  );
 
   const hasTabs = Boolean(output) && views.length > 1;
   const tabs = hasTabs && (
@@ -283,7 +309,7 @@ export function ResultPane({
         <DiffView lines={diff} />
       ) : (
         <CodeView
-          text={formatted ? indented! : (oneLine ?? text!)}
+          text={shown!}
           language={shape.outputLanguage}
           aria-label={label ?? outputLabelOf(engine, locale, t)}
           data-testid="result-code"
@@ -296,13 +322,13 @@ export function ResultPane({
   return (
     <PaneFrame
       label={label ?? outputLabelOf(engine, locale, t)}
-      actions={
+      actions={primaryAction}
+      secondaryActions={
         <>
-          {formatButton}
-          {primaryAction}
+          {layoutActions}
+          {downloadAction}
         </>
       }
-      secondaryActions={actions}
       testId="result-pane"
       hideHeader={hideHeader}
     >

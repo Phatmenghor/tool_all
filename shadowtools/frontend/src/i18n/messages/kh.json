@@ -1292,6 +1292,8 @@
   },
   "studio": {
     "oneLine": "មួយបន្ទាត់",
+    "sampleLoaded": "បានដាក់គំរូហើយ",
+    "undo": "មិនធ្វើវិញ",
     "showOptions": "បង្ហាញជម្រើស",
     "hideOptions": "លាក់ជម្រើស",
     "resizeOptions": "ប្ដូរទំហំផ្ទាំងជម្រើស",

@@ -1292,6 +1292,8 @@
   },
   "studio": {
     "oneLine": "One line",
+    "sampleLoaded": "Sample loaded",
+    "undo": "Undo",
     "showOptions": "Show options",
     "hideOptions": "Hide options",
     "resizeOptions": "Resize options",
