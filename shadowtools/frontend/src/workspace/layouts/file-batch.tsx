@@ -16,6 +16,7 @@ import { ResultPane } from "../panels/result-pane";
 import { RunBar } from "../panels/run-bar";
 import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
+import { useOptionsColumn } from "../shell/options-column";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 
 /** Local files are read in the tab; this cap keeps very large files from freezing it. */
@@ -26,6 +27,9 @@ export function FileBatchLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, screen, previewMode } = props;
   const { t, locale } = useOptionalI18n();
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
+  // a tool with its own input panel keeps its options inside it
+  const side = useOptionsColumn(props);
+  const options = screen?.panels?.input ? null : side;
 
   const rules = shape.files!;
   const { tool, definition } = detail;
@@ -75,7 +79,7 @@ export function FileBatchLayout(props: LayoutProps) {
                 />
               )}
               {/* Required options stay visible so a file tool is never blocked by something hidden in a popover. */}
-              {shape.inlineFields.length > 0 && (
+              {!options && shape.inlineFields.length > 0 && (
                 <OptionsForm
                   fields={shape.inlineFields}
                   values={session.values}
@@ -106,7 +110,8 @@ export function FileBatchLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={tool.slug}
       title={tool.name}
-      toolbar={<ToolbarControls {...props} />}
+      toolbar={<ToolbarControls {...props} optionsBeside={Boolean(options)} />}
+      options={options}
       input={input}
       output={output}
       inputLabel={t("studio.files")}

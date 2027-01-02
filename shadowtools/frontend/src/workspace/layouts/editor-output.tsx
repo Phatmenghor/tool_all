@@ -13,6 +13,7 @@ import { ResultPane } from "../panels/result-pane";
 import { RunBar } from "../panels/run-bar";
 import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
+import { useOptionsColumn } from "../shell/options-column";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { MAX_TEXT } from "../hooks/use-tool-runner";
 
@@ -37,6 +38,7 @@ export function EditorOutputLayout(props: LayoutProps) {
   const dbPlaceholder = (kh && ws?.inputPlaceholderKh?.trim() ? ws.inputPlaceholderKh : ws?.inputPlaceholderEn?.trim()) || null;
 
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
+  const options = useOptionsColumn(props);
 
   const inputLabel = (i: number) => {
     const spec = shape.inputs[i];
@@ -75,7 +77,7 @@ export function EditorOutputLayout(props: LayoutProps) {
       {assist}
       {/* One scroll area: on a short screen many fields must not squeeze the input out from under the Run bar. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-        {shape.inlineFields.length > 0 && (
+        {!options && shape.inlineFields.length > 0 && (
           <div className="shrink-0 border-b border-border/60 p-3 [container-type:inline-size]" data-testid="inline-fields">
             <OptionsForm
               fields={shape.inlineFields}
@@ -124,7 +126,8 @@ export function EditorOutputLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={detail.tool.slug}
       title={detail.tool.name}
-      toolbar={<ToolbarControls {...props} />}
+      toolbar={<ToolbarControls {...props} optionsBeside={Boolean(options)} />}
+      options={options}
       input={input}
       output={CustomOutput ? CustomOutput(props) : <ResultPane {...props} />}
       inputLabel={t("studio.input")}

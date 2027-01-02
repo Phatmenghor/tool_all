@@ -34,18 +34,15 @@ interface Props {
   footer?: ReactNode;
 }
 
-/** Popover that holds a tool's option fields. */
-export function OptionsPopover({ fields, summary, basicNames, values, onChange, onReset, changedCount, disabled, footer }: Props) {
+/** The option fields with "more options", reset and any extra content: the popover's body, and the column beside the panes. */
+export function OptionsPanel({ fields, summary, basicNames, values, onChange, onReset, changedCount, disabled, footer, onDone }: Props & { onDone?: () => void }) {
   const { t } = useOptionalI18n();
-  const mobile = useMediaQuery(MOBILE_QUERY);
-  const [open, setOpen] = useState(false);
-  const titleId = useId();
 
   const visible = useMemo(() => fields.filter((f) => !isFieldHidden(f, fields, values)), [fields, values]);
   const basic = visible.filter((f) => basicNames.includes(f.name));
   const more = visible.filter((f) => !basicNames.includes(f.name));
   // Keep the form's own field order inside each group.
-  const body = (
+  return (
     <div className="space-y-4" data-testid="options-body">
       {summary && <p className="break-words text-xs text-muted-foreground">{summary}</p>}
       <div className="[&>div]:!grid-cols-1">
@@ -75,13 +72,25 @@ export function OptionsPopover({ fields, summary, basicNames, values, onChange, 
         >
           {t("studio.reset")}
         </AppButton>
-        <AppButton type="button" size="sm" onClick={() => setOpen(false)} data-testid="options-done">
-          {t("studio.done")}
-        </AppButton>
+        {onDone && (
+          <AppButton type="button" size="sm" onClick={onDone} data-testid="options-done">
+            {t("studio.done")}
+          </AppButton>
+        )}
       </div>
       {footer}
     </div>
   );
+}
+
+/** Popover that holds a tool's option fields. */
+export function OptionsPopover(props: Props) {
+  const { summary, changedCount } = props;
+  const { t } = useOptionalI18n();
+  const mobile = useMediaQuery(MOBILE_QUERY);
+  const [open, setOpen] = useState(false);
+  const titleId = useId();
+  const body = <OptionsPanel {...props} onDone={() => setOpen(false)} />;
 
   const trigger = (
     <AppButton

@@ -33,6 +33,8 @@ interface Props {
   toolbar: ReactNode;
   input: ReactNode;
   output: ReactNode;
+  /** A column of options to the right of the panes (wide screens). */
+  options?: ReactNode;
   inputLabel: string;
   outputLabel: string;
   status: ReactNode;
@@ -53,6 +55,7 @@ export function WorkspaceShell({
   toolbar,
   input,
   output,
+  options,
   inputLabel,
   outputLabel,
   status,
@@ -111,6 +114,8 @@ export function WorkspaceShell({
       className={cn(
         "flex min-h-0 scroll-mt-20 flex-col overflow-hidden border border-border bg-card text-card-foreground outline-none",
         focus ? "h-full border-0" : cn(frameSize, "rounded-2xl"),
+        // a public tool page lets the frame out of the text column to the full width of the window
+        !focus && !previewMode && "lg:mx-[calc(50%-50vw+1rem)]",
       )}
     >
       <header
@@ -185,14 +190,21 @@ export function WorkspaceShell({
           </div>
         </>
       ) : (
-        <ResizablePanels
-          first={input}
-          second={output}
-          split={layout.split}
-          onSplit={(split) => setLayout({ split })}
-          stacked={stacked}
-          label={t("studio.resize")}
-        />
+        <div className="flex min-h-0 flex-1">
+          <ResizablePanels
+            first={input}
+            second={output}
+            split={layout.split}
+            onSplit={(split) => setLayout({ split })}
+            stacked={stacked}
+            label={t("studio.resize")}
+          />
+          {options && (
+            <aside aria-label={t("studio.options")} className="w-72 shrink-0 overflow-y-auto border-l border-border/60">
+              {options}
+            </aside>
+          )}
+        </div>
       )}
 
       <footer

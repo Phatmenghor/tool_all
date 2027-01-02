@@ -32,11 +32,27 @@ const noSubscribe = () => () => {};
 const headerSlot = () => document.getElementById(TOOL_HEADER_ACTIONS_ID);
 const noSlot = () => null;
 
-/** Options, remember and reset controls above the input. */
-export function ToolbarControls({ detail, shape, session, runner, previewMode }: LayoutProps) {
-  const { t, locale } = useOptionalI18n();
+/** "Remember my options", offered on public tool pages only and never for sensitive tools. */
+export function RememberOptions({ detail, previewMode }: Pick<LayoutProps, "detail" | "previewMode">) {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const remember = useAppSelector((s) => (s as unknown as Root).workspace.remember);
+  const { slug, categorySlug, subcategorySlug } = detail.tool;
+  if (previewMode || isSensitiveTool(slug, categorySlug, subcategorySlug)) return null;
+  return (
+    <AppCheckboxField
+      inline
+      label={t("studio.remember")}
+      checked={remember}
+      onChange={(on) => dispatch(workspaceActions.setRemember(on))}
+      data-testid="remember-options"
+    />
+  );
+}
+
+/** Options, remember and reset controls above the input. `optionsBeside`: the options have their own column instead. */
+export function ToolbarControls({ detail, shape, session, runner, previewMode, optionsBeside }: LayoutProps & { optionsBeside?: boolean }) {
+  const { t, locale } = useOptionalI18n();
   const [shared, setShared] = useState(false);
   const sensitive = isSensitiveTool(detail.tool.slug, detail.tool.categorySlug, detail.tool.subcategorySlug);
   const chips = optionSummary(shape.optionFields, session.values, locale, 3, t("studio.on"), t("studio.off"));
@@ -64,7 +80,7 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
 
   return (
     <>
-      {shape.optionFields.length > 0 && (
+      {!optionsBeside && shape.optionFields.length > 0 && (
         <OptionsPopover
           fields={shape.optionFields}
           summary={chips.join(" · ")}
@@ -74,17 +90,7 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
           onReset={session.resetOptions}
           changedCount={session.changedCount}
           disabled={runner.running && !shape.live}
-          footer={
-            !sensitive && !previewMode ? (
-              <AppCheckboxField
-                inline
-                label={t("studio.remember")}
-                checked={remember}
-                onChange={(on) => dispatch(workspaceActions.setRemember(on))}
-                data-testid="remember-options"
-              />
-            ) : null
-          }
+          footer={<RememberOptions detail={detail} previewMode={previewMode} />}
         />
       )}
       {!previewMode &&
