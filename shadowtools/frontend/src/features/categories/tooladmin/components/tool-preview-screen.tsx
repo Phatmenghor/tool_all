@@ -77,9 +77,8 @@ export function ToolPreviewScreen() {
   const tr = preview.translations?.[lang];
   const displayName = tr?.name?.trim() || tool.name;
   const displayShortDesc = tr?.shortDescription?.trim() || tool.shortDescription;
-  const guide = (
-    <ToolDetailsSection locale={lang} definition={detail.definition} content={preview.content as unknown as ToolContentPayload} />
-  );
+  const content = preview.content as unknown as ToolContentPayload;
+  const part = (name: "guide" | "faq") => <ToolDetailsSection locale={lang} definition={detail.definition} content={content} part={name} />;
 
   return (
     <div className="space-y-5 px-2 sm:space-y-6">
@@ -139,13 +138,10 @@ export function ToolPreviewScreen() {
               initialOp={entry.get("op") ?? undefined}
               embedded
             >
-              {guide}
+              <ToolDetailsSection locale={lang} definition={detail.definition} content={content} />
             </FreeApiScreen>
           ) : (
-            <>
-              <ToolWorkspace key={tool.slug} detail={detail} previewMode />
-              {guide}
-            </>
+            <ToolWorkspace key={tool.slug} detail={detail} content={content} guide={part("guide")} faq={part("faq")} previewMode />
           )}
         </div>
       </I18nPreviewScope>

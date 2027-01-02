@@ -85,7 +85,7 @@ export function InputEditor({
             icon={<Sparkles />}
             onClick={() => (onSample ? onSample() : onChange(sample ?? ""))}
             testId="input-try-sample"
-            className="[&>span]:not-sr-only"
+            className="[@container(min-width:20rem)]:[&>span]:not-sr-only"
           >
             {t("studio.sample")}
           </PaneButton>

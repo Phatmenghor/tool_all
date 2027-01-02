@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { BarList, ChartCard, SegmentedBar } from "@/components/admin/charts";
+import { BarList, ChartCard } from "@/components/admin/charts";
 import { niceScale, topRoundedBar } from "@/components/admin/charts/chart-utils";
 
 describe("chart helpers", () => {
@@ -30,25 +30,12 @@ describe("ChartCard", () => {
   });
 });
 
-describe("BarList and SegmentedBar", () => {
+describe("BarList", () => {
   it("shows an empty state and the values", () => {
     const { rerender } = render(<BarList items={[]} emptyText="Nothing" />);
     expect(screen.getByText("Nothing")).toBeInTheDocument();
     rerender(<BarList items={[{ key: "a", label: "merge-pdf", value: 12 }]} />);
     expect(screen.getByText("merge-pdf")).toBeInTheDocument();
     expect(screen.getByText("12")).toBeInTheDocument();
-  });
-  it("labels each segment with its count and share", () => {
-    render(
-      <SegmentedBar
-        segments={[
-          { key: "a", label: "Live", value: 3, color: "red" },
-          { key: "b", label: "Planned", value: 1, color: "blue" },
-        ]}
-      />,
-    );
-    expect(screen.getByText("Live")).toBeInTheDocument();
-    expect(screen.getByText("75%")).toBeInTheDocument();
-    expect(screen.getByRole("img")).toHaveAttribute("aria-label", "Live 3, Planned 1");
   });
 });

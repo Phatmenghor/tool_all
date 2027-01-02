@@ -3060,7 +3060,7 @@ http {
             "ការរកឃើញធម្មតាសម្រាប់ input នេះ៖ គ្មាន gzip គ្មាន HTTP/2 `worker_connections` ទាប គ្មាន `keepalive` របស់ upstream គ្មាន sendfile។",
           ],
           output:
-            "Performance score 62/100 (grade D)\n[medium] No gzip compression ... fix: gzip on; gzip_types ...\n[medium] HTTP/2 is not enabled ... fix: http2 on;",
+            "Score 75/100 (grade C)\n[MEDIUM] Compression is off. Fix: Enable gzip on; with gzip_types and gzip_comp_level 5.\n[LOW] HTTP/2 is not enabled. Fix: Add http2 on;.\n...",
         },
       ),
     ],

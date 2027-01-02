@@ -1,4 +1,4 @@
-/* Tool guide: one readable column under the workspace, rendered 100% from the backend database (content.sections + content.faqs, EN / KH).
+/* Tool guide: one readable column on the Documentation tab, rendered 100% from the backend database (content.sections + content.faqs, EN / KH).
  * How to use + supported formats are always visible; every other section starts open and each FAQ starts closed; all are collapsible
  * (rendered in the HTML either way, so SEO / JSON-LD are unaffected). Nothing is generated on the frontend: a tool with no content renders nothing.
  * Server Component; only the disclosure widget (GuideCollapsible) is a client component. */
@@ -43,6 +43,8 @@ interface ToolDetailsSectionProps {
   locale: Locale;
   definition: ToolDefinitionJson;
   content: ToolContentPayload;
+  /** Render only the questions, or everything but them; both when not set. */
+  part?: "guide" | "faq";
 }
 
 /** KH when it is non-blank, otherwise EN. */
@@ -66,16 +68,16 @@ const isHowTo = (s: ToolSectionItem) => s.sectionKey === "how_to_use" || s.secti
 const isPrivacy = (s: ToolSectionItem) => s.sectionKey === "privacy" || s.sectionType === "PRIVACY";
 
 /** Guide, formats, limits and FAQ block of a tool page. */
-export function ToolDetailsSection({ locale, definition, content }: ToolDetailsSectionProps) {
+export function ToolDetailsSection({ locale, definition, content, part }: ToolDetailsSectionProps) {
   const t = translator(locale);
   const isKh = locale === "kh";
 
-  const sections = [...(content.sections ?? [])].filter((s) => s.visible !== false).sort(bySort);
-  const faqs = [...(content.faqs ?? [])].filter((f) => f.active !== false).sort(bySort);
+  const sections = part === "faq" ? [] : [...(content.sections ?? [])].filter((s) => s.visible !== false).sort(bySort);
+  const faqs = part === "guide" ? [] : [...(content.faqs ?? [])].filter((f) => f.active !== false).sort(bySort);
   const howTo = sections.find(isHowTo);
   const privacy = sections.find(isPrivacy);
   const extra = sections.filter((s) => s !== howTo && s !== privacy);
-  const pills = formatPills(definition);
+  const pills = part === "faq" ? { input: [], output: [] } : formatPills(definition);
   /** Guide text in the page language; the Khmer text has its English option names swapped for the Khmer labels. */
   const pairs = isKh ? guideLabelPairs(t, definition) : null;
   const guideHtml = (kh?: string | null, en?: string | null) => {

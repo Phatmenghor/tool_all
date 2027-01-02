@@ -6,6 +6,10 @@ export interface ToolLayoutPrefs {
   split: number;
   stacked: boolean;
   focus: boolean;
+  /** The options column was closed with its button (it is open until then). */
+  optionsHidden?: boolean;
+  /** Width of the options column in px, once dragged. */
+  optionsWidth?: number;
 }
 
 export type OptionPrimitive = string | number | boolean;

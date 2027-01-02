@@ -63,7 +63,6 @@ export interface ToolUsageStats {
   totalViews: number;
   viewsToday: number;
   views7d: number;
-  views30d: number;
   viewsInWindow: number;
   registeredViews: number;
   guestViews: number;

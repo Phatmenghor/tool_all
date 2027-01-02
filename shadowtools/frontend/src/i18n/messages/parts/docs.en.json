@@ -37,7 +37,21 @@
     "empty": "No documentation yet",
     "emptyHint": "This tool does not have a written guide yet.",
     "noExamples": "No examples yet",
-    "noExamplesHint": "Open the Tool tab and use the built-in sample instead.",
-    "fallbackNote": "This guide is built from the tool's description, steps and FAQs."
+    "noExamplesHint": "This tool has no built-in sample. Open the Tool tab and enter your own data.",
+    "fallbackNote": "This guide is built from the tool's description, steps and FAQs.",
+    "exampleSample": "Sample",
+    "exampleDefaults": "Default settings",
+    "useInTool": "Use in tool",
+    "inputLabel": "Input",
+    "settingsLabel": "Settings",
+    "outputLabel": "Output",
+    "runExample": "Run this example",
+    "running": "Running the example…",
+    "moreExamples": "More examples",
+    "needsFile": "This tool works on your own file, so no result is shown here. Add a file on the Tool tab.",
+    "sendsData": "Running this example sends its input to our server.",
+    "runFailed": "This example could not be run here",
+    "noOutput": "This example produced no output.",
+    "truncated": "Only the beginning of the output is shown."
   }
 }

@@ -1174,7 +1174,7 @@ ls -l /var/log/nginx/`,
           "ទ្រង់ទ្រាយ combined បូកវាល key=value `request_time=`, `upstream_response_time=`, `upstream_addr=` និង `upstream_status=`។ បន្ទាត់ 502 បង្ហាញការសាកល្បង upstream ម្តងទៀត (`504, 200`)។",
         ],
         output:
-          "requests 3 | unique IPs 2 | errors 5xx 1 (33.3%)\nfinding [critical] 1 server errors (33.3%): upstream failed or timed out ...",
+          "requests 3 | unique IPs 2 | errors 5xx 1\n[high] Elevated 5xx server error rate (33.3%): 1 of 3 requests returned 5xx server errors.",
       }),
     ],
     advanced: [
@@ -1331,7 +1331,7 @@ ls -lh /tmp/access-last-hour.gz`,
         {
           lang: "text",
           output:
-            "[critical] bind() ... failed (98) ...\n[high] connect() failed (111: Connection refused) while connecting to upstream\n[high] upstream timed out (110) ...\n[medium] an upstream response is buffered to a temporary file",
+            "[critical] Address already in use\n[high] Upstream connection refused\n[high] Upstream read timeout\n[info] Upstream response buffered to disk",
         },
       ),
     ],
@@ -1470,7 +1470,7 @@ sudo grep "$(date +%Y/%m/%d)" /var/log/nginx/error.log | grep -E '\\[(crit|error
         {
           lang: "text",
           output:
-            "[critical] 504 Gateway Timeout: 1 requests (25.0%) cause: The upstream did not answer within proxy_read_timeout (default 60 s).\n[high] 502 Bad Gateway: 1 requests (25.0%) ...",
+            "[high] 1 × HTTP 502 Bad Gateway (25.0%): The upstream refused, reset or sent an invalid response.\n[high] 1 × HTTP 504 Gateway Timeout (25.0%): The upstream did not answer in time (proxy_read_timeout).\n[low] 1 × HTTP 404 Not Found (25.0%): No such resource: wrong path, root/alias mistake, missing try_files.",
         },
       ),
     ],
@@ -1607,7 +1607,7 @@ server {
 203.0.113.20 - - [23/Dec/2026:02:11:31 +0000] "GET /api HTTP/1.1" 502 157 "-" "curl/8.5.0"`,
         {
           lang: "text",
-          output: "peak minute 23/Dec/2026 02:11 UTC: 2 requests\nprotocols: HTTP/2.0 2, HTTP/1.1 2\nerrors per minute chart: 02:11 -> 2",
+          output: "[pass] No sharp traffic spikes detected: 4 requests (91.5 KB) across 2 time bucket(s).\nRequests over time (UTC): 02:10 -> 2, 02:11 -> 2\nHTTP protocols: HTTP/2.0 2 (50.0%), HTTP/1.1 2 (50.0%)",
         },
       ),
     ],
@@ -1737,7 +1737,7 @@ access_log /var/log/nginx/access.log timing;`,
         {
           lang: "text",
           output:
-            "p50 0.012 s | p95 60.0 s | p99 60.0 s | max 60.0 s\n[high] Requests reached ~60 seconds: proxy_read_timeout default\n[medium] /api/items averages 1.2 s",
+            "p50 2.410 s | p95 60.00 s | p99 60.00 s | max 60.00 s\n[high] 1 request(s) hit the ~60 s default timeout\n[high] 2 request(s) exceeded 1 s (66.7%)\nSlowest endpoints: /api/orders max 60.00 s; /api/items avg 1.211 s, max 2.410 s",
         },
       ),
     ],
@@ -1852,7 +1852,7 @@ access_log /var/log/nginx/access.log timing;`,
 203.0.113.9 - - [23/Dec/2026:02:10:18 +0000] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0"`,
         {
           lang: "text",
-          output: "Top IPs: 198.51.100.7 (3 requests, 100% errors)\nCandidate deny list (review first!):\ndeny 198.51.100.7;",
+          output: "[pass] Client IP distribution looks normal: 2 unique client IPs across 4 requests.\nTop client IPs:\n198.51.100.7: 3 requests (75.0%), 3 errors (4xx/5xx), top path /.env\n203.0.113.9: 1 request (25.0%), 0 errors, top path /",
         },
       ),
     ],
@@ -2200,7 +2200,7 @@ server {
         {
           lang: "text",
           output:
-            "[high] 1 requests needed more than one upstream (50.0%)\n10.0.0.11:3000: 2 requests, p95 0.010 s\nThe first attempt on 10.0.0.12:3000 timed out (504) after 60 s",
+            "[high] 1 upstream attempt(s) returned 5xx\n[medium] 1 request(s) retried across multiple upstream attempts\n[medium] 1 upstream response(s) exceeded 1 s\n10.0.0.11:3000: 2 attempts, 0 5xx, p95 10 ms\n10.0.0.12:3000: 1 attempt, 1 5xx, 1 failed before retry, p95 60.00 s",
         },
       ),
     ],
@@ -2371,7 +2371,7 @@ server {
         {
           lang: "text",
           output:
-            "[high] SQL injection: 1 request(s)\n[high] Path traversal: 1 request(s)\n[medium] Scanner or attack tool user agent: 2 request(s) (sqlmap)\n[medium] Probe for sensitive files: /.env (404, failed)",
+            "[high] SQL injection attempt (1 hit)\n[high] Path traversal attempt (1 hit)\n[medium] Sensitive file or backup probe (1 hit)\n[medium] Security scanner User-Agent (2 hits)",
         },
       ),
     ],

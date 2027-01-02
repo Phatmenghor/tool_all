@@ -1,5 +1,5 @@
 /**
- * Tool usage logs - admin meta state: the overview stats shown on the dashboard and above the list.
+ * Tool usage logs - admin meta state: the overview stats shown on the dashboard.
  * The list itself goes through useServerList (cached in listCache).
  */
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
@@ -10,12 +10,21 @@ interface ToolUsageState {
   stats: ToolUsageStats | null;
   isStatsLoading: boolean;
   statsError: string | null;
+  /** Latest stats request: an older answer (another window) is dropped. */
+  statsRequestId: string | null;
   /** Dashboard window and the test-record switch (default: real traffic only). */
   days: number;
   includeTest: boolean;
 }
 
-const initialState: ToolUsageState = { stats: null, isStatsLoading: false, statsError: null, days: 30, includeTest: false };
+const initialState: ToolUsageState = {
+  stats: null,
+  isStatsLoading: false,
+  statsError: null,
+  statsRequestId: null,
+  days: 30,
+  includeTest: false,
+};
 
 const toolUsageSlice = createSlice({
   name: "toolUsage",
@@ -29,15 +38,18 @@ const toolUsageSlice = createSlice({
     },
   },
   extraReducers: (b) => {
-    b.addCase(fetchToolUsageStatsService.pending, (s) => {
+    b.addCase(fetchToolUsageStatsService.pending, (s, a) => {
       s.isStatsLoading = true;
-      s.statsError = null;
+      s.statsRequestId = a.meta.requestId;
     })
       .addCase(fetchToolUsageStatsService.fulfilled, (s, a) => {
+        if (s.statsRequestId !== a.meta.requestId) return;
         s.isStatsLoading = false;
+        s.statsError = null;
         s.stats = a.payload;
       })
       .addCase(fetchToolUsageStatsService.rejected, (s, a) => {
+        if (s.statsRequestId !== a.meta.requestId) return;
         s.isStatsLoading = false;
         s.statsError = (a.payload as string) || "Could not load the usage statistics";
       });

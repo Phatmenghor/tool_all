@@ -29,6 +29,7 @@ import type { LayoutProps } from "../../lib/types";
 import { MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
 import { BatchResults } from "../../panels/batch-results";
 import { PaneButton, PaneFrame } from "../../panels/pane-frame";
+import { PaneZoom } from "../../panels/pane-zoom";
 import { ArchiveTree } from "../../viewers/archive-tree";
 import { CodeView } from "../../viewers/code-view";
 import { TableView } from "../../viewers/table-view";
@@ -510,16 +511,21 @@ export function CsvOutput(props: LayoutProps) {
 
   if (zipFile) {
     return (
-      <div className="flex h-full min-h-0 flex-col bg-background" data-testid="result-pane">
-        <AppTabs
-          look="tint"
-          value={zipTab}
-          onValueChange={setZipTab}
-          items={[
-            { value: "contents", label: t("filews.contents"), "data-testid": "output-tab-contents" },
-            { value: "result", label: t("studio.output"), "data-testid": "output-tab-result" },
-          ]}
-        />
+      <PaneZoom
+        label={label}
+        testId="result-pane"
+        tabs={
+          <AppTabs
+            look="tint"
+            value={zipTab}
+            onValueChange={setZipTab}
+            items={[
+              { value: "contents", label: t("filews.contents"), "data-testid": "output-tab-contents" },
+              { value: "result", label: t("studio.output"), "data-testid": "output-tab-result" },
+            ]}
+          />
+        }
+      >
         <StatChips chips={SPLIT_CHIPS} meta={out.json} />
         {runner.stale ? (
           <p
@@ -539,7 +545,7 @@ export function CsvOutput(props: LayoutProps) {
             </PaneFrame>
           )}
         </div>
-      </div>
+      </PaneZoom>
     );
   }
 

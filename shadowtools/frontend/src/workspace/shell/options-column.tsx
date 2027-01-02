@@ -5,16 +5,17 @@ import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useMediaQuery } from "../hooks/use-media-query";
 import type { LayoutProps } from "../lib/types";
-import { RememberOptions } from "../panels/toolbar";
 import { OptionsPanel } from "./options-popover";
 
 /** Narrower than this, the options stay above the input and behind the Options button. */
-export const OPTIONS_BESIDE_QUERY = "(min-width: 1024px)";
+const OPTIONS_BESIDE_QUERY = "(min-width: 1024px)";
+/** The admin preview shares the window with the admin navigation, so it needs a wider one. */
+const PREVIEW_OPTIONS_BESIDE_QUERY = "(min-width: 1280px)";
 
 /** Whether this tool's options get the column, and what goes in it. */
-export function useOptionsColumn({ detail, shape, session, runner, previewMode }: LayoutProps) {
+export function useOptionsColumn({ shape, session, runner, previewMode }: LayoutProps) {
   const { t } = useOptionalI18n();
-  const wide = useMediaQuery(OPTIONS_BESIDE_QUERY);
+  const wide = useMediaQuery(previewMode ? PREVIEW_OPTIONS_BESIDE_QUERY : OPTIONS_BESIDE_QUERY);
   const disabled = runner.running && !shape.live;
   if (!wide || !(shape.inlineFields.length + shape.optionFields.length)) return null;
   return (
@@ -37,7 +38,6 @@ export function useOptionsColumn({ detail, shape, session, runner, previewMode }
         onReset={session.resetOptions}
         changedCount={session.changedCount}
         disabled={disabled}
-        footer={<RememberOptions detail={detail} previewMode={previewMode} />}
       />
     </div>
   );

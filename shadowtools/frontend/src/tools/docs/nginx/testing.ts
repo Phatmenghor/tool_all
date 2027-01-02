@@ -1737,7 +1737,7 @@ nginx -v`,
       ex(
         ["Three typical rules", "ច្បាប់ធម្មតាបី"],
         `rewrite ^/old/(.*)$ /new/$1 permanent;
-rewrite ^/blog/([0-9]{4})/([0-9]{2})/(.*)$ /posts/$1-$2/$3 last;
+rewrite "^/blog/([0-9]{4})/([0-9]{2})/(.*)$" /posts/$1-$2/$3 last;
 rewrite ^/download/(.*)$ /files/$1 break;`,
         {
           verify: false,

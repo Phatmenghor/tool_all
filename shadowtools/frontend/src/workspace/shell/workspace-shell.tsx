@@ -1,7 +1,7 @@
 "use client";
 
 /* The frame every tool shares: a slim top bar, two resizable panes (tabs on a phone), a status bar and a Focus mode that fills the screen. */
-import { ArrowLeft, Columns2, Maximize2, Rows2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Columns2, Maximize2, Rows2, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useCallback, useId, useRef, type ReactNode } from "react";
 import { AppDialog, AppDialogContent, AppDialogTitle, AppIconButton, AppTabs } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -11,6 +11,7 @@ import { useMobileResult, useResultInView } from "../hooks/use-mobile-result";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
 import { useToolLayout } from "../state/hooks";
 import { dataPlace } from "../lib/server-backed";
+import { OptionsAside } from "./options-aside";
 import { ResizablePanels } from "./resizable-panels";
 
 /**
@@ -159,6 +160,17 @@ export function WorkspaceShell({
               {layout.stacked ? <Columns2 aria-hidden="true" /> : <Rows2 aria-hidden="true" />}
             </AppIconButton>
           )}
+          {options && !mobile && !single && (
+            <AppIconButton
+              label={t(layout.optionsHidden ? "studio.showOptions" : "studio.hideOptions")}
+              className="h-[var(--control-sm)] w-[var(--control-sm)]"
+              onClick={() => setLayout({ optionsHidden: !layout.optionsHidden })}
+              aria-expanded={!layout.optionsHidden}
+              data-testid="options-toggle"
+            >
+              <SlidersHorizontal aria-hidden="true" />
+            </AppIconButton>
+          )}
           {!previewMode && !focus && (
             <AppIconButton
               ref={opener}
@@ -199,10 +211,15 @@ export function WorkspaceShell({
             stacked={stacked}
             label={t("studio.resize")}
           />
-          {options && (
-            <aside aria-label={t("studio.options")} className="w-72 shrink-0 overflow-y-auto border-l border-border/60">
+          {options && !layout.optionsHidden && (
+            <OptionsAside
+              label={t("studio.options")}
+              resizeLabel={t("studio.resizeOptions")}
+              width={layout.optionsWidth}
+              onWidth={(optionsWidth) => setLayout({ optionsWidth })}
+            >
               {options}
-            </aside>
+            </OptionsAside>
           )}
         </div>
       )}

@@ -78,4 +78,12 @@ describe("tool usage slice", () => {
     s = reducer(s, fetchToolUsageStatsService.rejected(null, "r", undefined, "boom"));
     expect(s.statsError).toBe("boom");
   });
+
+  it("drops the answer of an older request, so a quick window change is not overwritten", () => {
+    let s = reducer(undefined, fetchToolUsageStatsService.pending("old", undefined));
+    s = reducer(s, fetchToolUsageStatsService.pending("new", undefined));
+    s = reducer(s, fetchToolUsageStatsService.fulfilled({ days: 7 } as never, "new", undefined));
+    s = reducer(s, fetchToolUsageStatsService.fulfilled({ days: 30 } as never, "old", undefined));
+    expect(s.stats).toMatchObject({ days: 7 });
+  });
 });

@@ -82,8 +82,48 @@ describe("tool page tabs", () => {
     expect(screen.getByTestId("tool-documentation")).toHaveAttribute("data-source", "fallback");
   });
 
-  it("does not add tabs to the admin preview", () => {
+  it("gives the admin preview the same tabs as the public page", () => {
     view(true);
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.getByRole("tablist")).toBeInTheDocument();
+    expect(screen.queryByTestId("tool-documentation")).not.toBeInTheDocument();
+  });
+
+  const content = {
+    sections: [{ id: "s", sectionKey: "how_to_use", sectionType: "STEPS", titleEn: "How to use", bodyHtmlEn: "<ol><li>Go.</li></ol>" }],
+    faqs: [{ id: "f", questionEn: "Is it free?", answerHtmlEn: "<p>Yes.</p>" }],
+  };
+  const withGuide = () =>
+    render(
+      <I18nProvider initialLocale="en">
+        <ToolWorkspace
+          detail={detail}
+          content={content}
+          guide={<p data-testid="db-guide">Guide</p>}
+          faq={<p data-testid="db-faq">FAQ</p>}
+        />
+      </I18nProvider>,
+    );
+
+  it("keeps the database guide on the Documentation tab only and says nothing twice", () => {
+    withGuide();
+    expect(screen.getByTestId("db-guide")).not.toBeVisible();
+    fireEvent.click(screen.getByTestId("tab-docs"));
+    expect(screen.getByTestId("db-guide")).toBeVisible();
+    expect(screen.getByTestId("db-faq")).toBeVisible();
+    expect(screen.queryByRole("heading", { name: /How to use/ })).not.toBeInTheDocument();
+    // the database has no About section, so the overview stays
+    expect(screen.getByRole("heading", { name: /Overview/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("tab-examples"));
+    expect(screen.getByTestId("db-guide")).not.toBeVisible();
+  });
+
+  it("lets hand-written documentation replace the database guide, which stays in the HTML", () => {
+    registerDocs([sampleDoc("docs-tab-demo-tool", { faq: [{ question: { en: "Doc question", kh: "ក" }, answer: { en: "A", kh: "ក" } }] })]);
+    withGuide();
+    fireEvent.click(screen.getByTestId("tab-docs"));
+    expect(screen.getByTestId("db-guide")).not.toBeVisible();
+    expect(screen.getByRole("heading", { name: /How to use/ })).toBeInTheDocument();
+    expect(screen.getByTestId("db-faq")).toBeVisible();
+    expect(screen.queryByText("Doc question")).not.toBeInTheDocument();
   });
 });

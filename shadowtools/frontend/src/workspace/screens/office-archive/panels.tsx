@@ -24,6 +24,7 @@ import type { LayoutProps } from "../../lib/types";
 import { MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
 import { BatchResults } from "../../panels/batch-results";
 import { PaneButton, PaneFrame } from "../../panels/pane-frame";
+import { PaneZoom } from "../../panels/pane-zoom";
 import { ResultPane, type ExtraView } from "../../panels/result-pane";
 import { ArchiveTree } from "../../viewers/archive-tree";
 import { CodeView } from "../../viewers/code-view";
@@ -654,13 +655,18 @@ export function OfficeArchiveOutput({ mode, ...props }: LayoutProps & { mode: Of
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-background" data-testid="file-tools-output" data-result-pane>
-      <AppTabs
-        look="tint"
-        value={active}
-        onValueChange={setTab}
-        items={tabs.map((x) => ({ value: x.id, label: x.label, "data-testid": `output-tab-${x.id}` }))}
-      />
+    <PaneZoom
+      label={outputLabelOf(engine, locale, t)}
+      testId="file-tools-output"
+      tabs={
+        <AppTabs
+          look="tint"
+          value={active}
+          onValueChange={setTab}
+          items={tabs.map((x) => ({ value: x.id, label: x.label, "data-testid": `output-tab-${x.id}` }))}
+        />
+      }
+    >
       {active === "result" && sizeStrip}
       <div className="min-h-0 flex-1">
         {active === "contents" && inputZip && <ArchiveTree blob={inputZip} name={inputZip.name} />}
@@ -685,6 +691,6 @@ export function OfficeArchiveOutput({ mode, ...props }: LayoutProps & { mode: Of
         {active === "result" && resultBody}
       </div>
       <FilePreviewModal target={preview} onClose={() => setPreview(null)} />
-    </div>
+    </PaneZoom>
   );
 }

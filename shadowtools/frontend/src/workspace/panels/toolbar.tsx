@@ -8,7 +8,6 @@ import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import {
-  AppCheckboxField,
   AppIconButton,
   AppDropdownMenu as DropdownMenu,
   AppDropdownMenuContent as DropdownMenuContent,
@@ -32,25 +31,7 @@ const noSubscribe = () => () => {};
 const headerSlot = () => document.getElementById(TOOL_HEADER_ACTIONS_ID);
 const noSlot = () => null;
 
-/** "Remember my options", offered on public tool pages only and never for sensitive tools. */
-export function RememberOptions({ detail, previewMode }: Pick<LayoutProps, "detail" | "previewMode">) {
-  const { t } = useOptionalI18n();
-  const dispatch = useAppDispatch();
-  const remember = useAppSelector((s) => (s as unknown as Root).workspace.remember);
-  const { slug, categorySlug, subcategorySlug } = detail.tool;
-  if (previewMode || isSensitiveTool(slug, categorySlug, subcategorySlug)) return null;
-  return (
-    <AppCheckboxField
-      inline
-      label={t("studio.remember")}
-      checked={remember}
-      onChange={(on) => dispatch(workspaceActions.setRemember(on))}
-      data-testid="remember-options"
-    />
-  );
-}
-
-/** Options, remember and reset controls above the input. `optionsBeside`: the options have their own column instead. */
+/** Options and reset controls above the input. `optionsBeside`: the options have their own column instead. */
 export function ToolbarControls({ detail, shape, session, runner, previewMode, optionsBeside }: LayoutProps & { optionsBeside?: boolean }) {
   const { t, locale } = useOptionalI18n();
   const [shared, setShared] = useState(false);
@@ -90,7 +71,6 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode, o
           onReset={session.resetOptions}
           changedCount={session.changedCount}
           disabled={runner.running && !shape.live}
-          footer={<RememberOptions detail={detail} previewMode={previewMode} />}
         />
       )}
       {!previewMode &&
@@ -156,9 +136,9 @@ function HistoryMenu(props: HistoryProps) {
 /** Recent runs of this tool, as menu items. */
 function HistoryItems({ slug, onRestore, canRestore }: HistoryProps) {
   const { t, locale } = useOptionalI18n();
+  const dispatch = useAppDispatch();
   const formatDate = (at: number) =>
     new Date(at).toLocaleString(locale === "kh" ? "km-KH" : "en-US", { dateStyle: "medium", timeStyle: "short" });
-  const dispatch = useAppDispatch();
   const all = useAppSelector((s) => (s as unknown as Root).workspace.history);
   const items = all.filter((h) => h.slug === slug);
   return (

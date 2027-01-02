@@ -595,16 +595,16 @@ if ($http_user_agent ~* "(bot|crawl;)") { return 403; }`,
       ex(
         ["A typo and a missing semicolon", "ពាក្យវាយខុស និង semicolon បាត់"],
         `server {
-    listen 80
     server_name example.com;
     proxy_passs http://127.0.0.1:3000;
+    listen 80
 }`,
         {
           description: [
-            "Expected findings: NGX001 Missing semicolon (line 2), NGX101 Unknown directive `proxy_passs` (line 4).",
-            "លទ្ធផលរំពឹង៖ NGX001 Missing semicolon (បន្ទាត់ 2), NGX101 Unknown directive `proxy_passs` (បន្ទាត់ 4)។",
+            "Expected findings: NGX001 Missing semicolon (line 4), NGX101 Unknown directive `proxy_passs` (line 3).",
+            "លទ្ធផលរំពឹង៖ NGX001 Missing semicolon (បន្ទាត់ 4), NGX101 Unknown directive `proxy_passs` (បន្ទាត់ 3)។",
           ],
-          output: "Errors: 2 | Warnings: 0",
+          output: "INVALID: 1 error(s), 1 warning(s)\n3:5  WARNING NGX101  Unknown directive \"proxy_passs\".\n4:5  ERROR   NGX001  Missing \";\" after \"listen 80\".",
           verify: false,
         },
       ),
@@ -881,7 +881,7 @@ server { listen 80; server_name example.com; location / { proxy_pass http://app;
 server { listen 80; listen 443 ssl; server_name example.com; location / { proxy_pass http://app:8080; } }`,
         {
           output:
-            "added   server[example.com 80] > listen 443 ssl\nchanged server[example.com 80] > location / > proxy_pass\n        - http://app\n        + http://app:8080",
+            "+ main > server[example.com 80] > listen 443 ssl\n~ main > server[example.com 80] > location / > proxy_pass\n    was: http://app\n    now: http://app:8080",
           verify: false,
         },
       ),

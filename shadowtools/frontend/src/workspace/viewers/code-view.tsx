@@ -1,7 +1,7 @@
 "use client";
 
 /* Read-only code view with line numbers and syntax tint. Only the visible lines are drawn, so a result of a hundred thousand lines scrolls smoothly. */
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AppButton, AppTextarea } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -48,12 +48,16 @@ interface Props {
   errorLine?: number | null;
   wrap?: boolean;
   className?: string;
+  /** Buttons shown in the header row beside the plain-text switch. */
+  actions?: ReactNode;
+  /** Take the height of the content (inside a parent that caps it) instead of filling a fixed box. */
+  fit?: boolean;
   "aria-label"?: string;
   "data-testid"?: string;
 }
 
 /** Read-only highlighted code view. */
-export function CodeView({ text, language = "text", errorLine, className, "aria-label": ariaLabel, ...rest }: Props) {
+export function CodeView({ text, language = "text", errorLine, className, actions, fit, "aria-label": ariaLabel, ...rest }: Props) {
   const { t } = useOptionalI18n();
   const plainLabel = t("categoryText.plain_text");
   const [plain, setPlain] = useState(false);
@@ -82,20 +86,17 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
   const complete = total <= OVERSCAN;
 
   return (
-    <div className={cn("flex h-full min-h-0 flex-col", className)} data-testid={rest["data-testid"] ?? "code-view"}>
-      <AppButton
-        type="button"
-        variant="ghost"
-        size="sm"
-        className="shrink-0 self-end"
-        aria-pressed={plain}
-        onClick={() => setPlain((current) => !current)}
-      >
-        {plainLabel}
-      </AppButton>
+    <div className={cn("flex min-h-0 flex-col", fit ? "flex-auto" : "h-full", className)} data-testid={rest["data-testid"] ?? "code-view"}>
+      <div className="flex shrink-0 items-center justify-end gap-1">
+        <AppButton type="button" variant="ghost" size="sm" aria-pressed={plain} onClick={() => setPlain((current) => !current)}>
+          {plainLabel}
+        </AppButton>
+        {actions}
+      </div>
       {plain && (
         <AppTextarea
           aria-label={ariaLabel ? `${ariaLabel} · ${plainLabel}` : plainLabel}
+          rows={fit ? lines.length + 1 : undefined}
           className="code-surface min-h-0 flex-1 resize-none font-mono text-[15px] leading-[26px] md:text-[15px]"
           value={text}
           readOnly
@@ -112,7 +113,10 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
         aria-label={ariaLabel}
         tabIndex={0}
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-        className="code-surface relative min-h-0 flex-1 overflow-auto font-mono text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className={cn(
+          "code-surface relative min-h-0 overflow-auto font-mono text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+          fit ? "flex-auto" : "flex-1",
+        )}
       >
         <div style={wrap ? undefined : { height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
           <div style={{ transform: `translateY(${first * LINE_HEIGHT}px)` }}>

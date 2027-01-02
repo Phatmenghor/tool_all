@@ -4,7 +4,6 @@
 import { AlertTriangle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppSkeleton } from "@/components/custom";
-import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ToolDetail } from "@/features/categories";
 import type { ClientTool } from "@/tools/types";
@@ -14,10 +13,8 @@ import { useToolRunner } from "./hooks/use-tool-runner";
 import { useToolSession } from "./hooks/use-tool-session";
 import { inferShape } from "./lib/infer";
 import { isSensitiveTool } from "./lib/sensitive";
-import { exampleOptions } from "./lib/example-values";
+import { exampleState, starterValues, storedExamples, type ToolExample } from "./lib/examples";
 import { loadFamilySamples, type FamilyExample } from "./lib/family-samples";
-import { SAMPLES } from "./screens/calc-units-color-qr/family-input";
-import { mergeDefaults } from "./lib/options";
 import type { LayoutProps } from "./lib/types";
 import { EditorOutputLayout } from "./layouts/editor-output";
 import { FileBatchLayout } from "./layouts/file-batch";
@@ -28,10 +25,12 @@ import "./screens";
 export interface ToolWorkspaceHostProps {
   detail: ToolDetail;
   previewMode?: boolean;
+  /** An example chosen on the Examples tab; a new object fills the inputs again. */
+  request?: { example: ToolExample } | null;
 }
 
 /** Loads a tool's screen and renders it inside the workspace shell. */
-export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspaceHostProps) {
+export function ToolWorkspaceHost({ detail, previewMode = false, request }: ToolWorkspaceHostProps) {
   const { engine, error } = useClientEngine(detail.tool.engineCode || detail.tool.slug);
   if (error) {
     return (
@@ -42,7 +41,7 @@ export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspace
     );
   }
   if (!engine) return <WorkspaceSkeleton />;
-  return <LoadedWorkspace key={detail.tool.slug} detail={detail} engine={engine} previewMode={previewMode} />;
+  return <LoadedWorkspace key={detail.tool.slug} detail={detail} engine={engine} previewMode={previewMode} request={request} />;
 }
 
 /** Placeholder shown while the workspace loads. */
@@ -66,11 +65,20 @@ function WorkspaceSkeleton() {
   );
 }
 
-function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: ToolDetail; engine: ClientTool; previewMode: boolean }) {
+function LoadedWorkspace({
+  detail,
+  engine: loaded,
+  previewMode,
+  request,
+}: {
+  detail: ToolDetail;
+  engine: ClientTool;
+  previewMode: boolean;
+  request?: ToolWorkspaceHostProps["request"];
+}) {
   const { locale, t } = useOptionalI18n();
   const kh = locale === "kh";
-  const { tool, definition, presetOptions } = detail;
-  const fields = useMemo(() => definition.options ?? [], [definition.options]);
+  const { tool } = detail;
   const screen = useMemo(() => getToolScreen(tool.slug, tool.categorySlug), [tool.slug, tool.categorySlug]);
   const shape = useMemo(() => inferShape(detail, loaded, screen), [detail, loaded, screen]);
   const engine = useMemo(() => (shape.live && !loaded.liveRun ? { ...loaded, liveRun: true } : loaded), [loaded, shape.live]);
@@ -85,7 +93,6 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
   }, [session.files.length, shape.files, t]);
   const runner = useToolRunner(detail, engine, shape, session, missingFiles);
 
-  const ws = definition.workspace;
   const [familySamples, setFamilySamples] = useState<FamilyExample[]>([]);
   useEffect(() => {
     let live = true;
@@ -94,38 +101,28 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
       live = false;
     };
   }, [detail.tool.slug, kh]);
-  const examples = useMemo(() => {
-    const db = (ws?.examples ?? []).filter((e) => e && (e.text || e.options));
-    if (db.length > 0)
-      return db.map((e) => ({
-        label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label,
-        text: e.text,
-        options: e.options as Record<string, unknown> | undefined,
-      }));
-    const own = (engine.examples ?? []) as { label: string; text: string; options?: Record<string, unknown> }[];
-    return own.length > 0 ? own : familySamples;
-  }, [ws, kh, engine, familySamples]);
-
-  const examplePatch = useMemo(() => {
-    // Starter values for generators whose fields have no example of their own (vCard, Wi-Fi, barcode).
-    const patch: OptionValues = { ...SAMPLES[detail.tool.slug] };
-    for (const f of fields) {
-      const ex = kh && f.exampleKh?.trim() ? f.exampleKh : f.example;
-      if (ex !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password")) patch[f.name] = ex;
-    }
-    return patch;
-  }, [detail.tool.slug, fields, kh]);
+  const examples = useMemo(() => storedExamples(detail, engine, familySamples, kh), [detail, engine, familySamples, kh]);
+  const examplePatch = useMemo(() => starterValues(detail, kh), [detail, kh]);
 
   const { setText, setValues, values } = session;
   const applyExample = useCallback(
     (i: number) => {
       const ex = examples[i];
       if (!ex) return;
-      setText(ex.text);
-      setValues(mergeDefaults(fields, exampleOptions(fields, presetOptions, ex)));
+      const next = exampleState(detail, ex);
+      setText(next.text);
+      setValues(next.values);
     },
-    [examples, fields, presetOptions, setText, setValues],
+    [detail, examples, setText, setValues],
   );
+  // "Use in tool" on the Examples tab: fill the inputs once per request.
+  useEffect(() => {
+    if (!request) return;
+    const next = exampleState(detail, request.example);
+    setText(next.text);
+    setValues(next.values);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new request fills the inputs
+  }, [request]);
   const onSample = useMemo(() => {
     if (examples.length > 0) return () => applyExample(0);
     if (Object.keys(examplePatch).length > 0) return () => setValues({ ...values, ...examplePatch });

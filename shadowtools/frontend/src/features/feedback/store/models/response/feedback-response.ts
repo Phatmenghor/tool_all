@@ -42,8 +42,6 @@ export interface FeedbackStats {
   byStatus: Record<FeedbackStatus, number>;
   avgRating: number | null;
   ratingCount: number;
-  ratingDistribution: Record<string, number>;
   daily30d: { date: string; count: number }[];
-  topTools: { toolSlug: string; toolName: string; count: number; avgRating: number | null }[];
   recent: FeedbackResponseModel[];
 }

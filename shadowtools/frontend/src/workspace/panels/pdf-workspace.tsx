@@ -28,6 +28,7 @@ import { PagesBigPreview } from "../viewers/pages-big-preview";
 import { PagesFilesGrid } from "../viewers/pages-files-grid";
 import { PagesPicker, type PagesPickerFile } from "../viewers/pages-picker";
 import { PaneFrame } from "./pane-frame";
+import { PaneZoom } from "./pane-zoom";
 import { PHONE_PRIMARY_ACTION } from "./run-bar";
 import { PdfOptionsPanel } from "./pdf-options-panel";
 import { PdfResultsPanel } from "./pdf-results-panel";
@@ -482,37 +483,44 @@ export function PdfWorkspace(props: LayoutProps) {
 
   const activeTab = b.results.length > 0 ? tab : "pages";
   const output = (
-    <div className="flex h-full min-h-0 flex-col bg-background" data-testid="result-pane" ref={rightRef}>
-      <AppTabs
-        look="tint"
-        aria-label={t("pdfws.pagesAndResult")}
-        panelIdPrefix={tabsId}
-        value={activeTab}
-        onValueChange={(value) => setPageView({ results: b.results, tab: value })}
-        items={[
-          { value: "pages", label: t("pdfws.pages"), "data-testid": "right-tab-pages" },
-          {
-            value: "result",
-            label: b.results.length > 0 ? `${t("studio.output")} (${b.results.length})` : t("studio.output"),
-            disabled: b.results.length === 0,
-            "data-testid": "right-tab-result",
-          },
-        ]}
-      />
-      <AppTabPanels idPrefix={tabsId} values={["pages", "result"]} activeValue={activeTab} className="relative min-h-0 flex-1">
-        {activeTab === "result" ? (
-          <PdfResultsPanel
-            results={b.results}
-            sources={sources}
-            zipping={b.zipping}
-            onDownloadAll={() => void b.downloadAll()}
-            onError={b.setError}
+    <div className="h-full min-h-0" ref={rightRef}>
+      <PaneZoom
+        label={t("pdfws.pagesAndResult")}
+        testId="result-pane"
+        tabs={
+          <AppTabs
+            look="tint"
+            aria-label={t("pdfws.pagesAndResult")}
+            panelIdPrefix={tabsId}
+            value={activeTab}
+            onValueChange={(value) => setPageView({ results: b.results, tab: value })}
+            items={[
+              { value: "pages", label: t("pdfws.pages"), "data-testid": "right-tab-pages" },
+              {
+                value: "result",
+                label: b.results.length > 0 ? `${t("studio.output")} (${b.results.length})` : t("studio.output"),
+                disabled: b.results.length === 0,
+                "data-testid": "right-tab-result",
+              },
+            ]}
           />
-        ) : (
-          pagesBody
-        )}
-      </AppTabPanels>
-      <FilePreviewModal target={viewFile} onClose={() => setViewFile(null)} />
+        }
+      >
+        <AppTabPanels idPrefix={tabsId} values={["pages", "result"]} activeValue={activeTab} className="relative min-h-0 flex-1">
+          {activeTab === "result" ? (
+            <PdfResultsPanel
+              results={b.results}
+              sources={sources}
+              zipping={b.zipping}
+              onDownloadAll={() => void b.downloadAll()}
+              onError={b.setError}
+            />
+          ) : (
+            pagesBody
+          )}
+        </AppTabPanels>
+        <FilePreviewModal target={viewFile} onClose={() => setViewFile(null)} />
+      </PaneZoom>
     </div>
   );
 

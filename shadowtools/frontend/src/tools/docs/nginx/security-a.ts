@@ -79,7 +79,7 @@ x-powered-by: Express`,
         {
           lang: "text",
           output:
-            "HSTS_SHORT (max-age too short), CSP_MISSING, XCTO_MISSING, XFO_MISSING, REFERRER_MISSING, SERVER_VERSION (version visible), X_POWERED_BY",
+            "CSP_MISSING, HSTS_SHORT (max-age too short), XCTO_MISSING, XFO_MISSING, HSTS_NO_SUBDOMAINS, REFERRER_MISSING, PERMISSIONS_MISSING, SERVER_VERSION (version visible), X_POWERED_BY",
           description: [
             "Typical findings for this response: short HSTS max-age, missing CSP / X-Content-Type-Options / X-Frame-Options / Referrer-Policy, version leak in `Server`, `X-Powered-By` present.",
             "លទ្ធផលធម្មតាសម្រាប់ការឆ្លើយតបនេះ៖ HSTS max-age ខ្លី CSP / X-Content-Type-Options / X-Frame-Options / Referrer-Policy បាត់ ការលេចកំណែក្នុង `Server` មាន `X-Powered-By`។",
@@ -547,7 +547,7 @@ server {
           lang: "nginx",
           verify: false,
           output:
-            "S002 high Obsolete TLS versions (TLSv1 TLSv1.1)\nS013 high alias path traversal (/files vs /srv/files/)\nS005 medium Directory listing is on\nS003 medium HSTS missing\nS001 medium nginx version is visible\nScore: lower than 50, grade F",
+            "Score 33/100 (grade F)\n[HIGH] Obsolete TLS versions (TLSv1, TLSv1.1)\n[HIGH] alias path traversal (/files with alias /srv/files/)\n[MEDIUM] Directory listing is on\n[MEDIUM] HSTS missing\n[MEDIUM] nginx version is visible\n...",
         },
       ),
     ],

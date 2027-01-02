@@ -18,6 +18,12 @@ import type { DocExample, DocLocale, DocSource, DocText, ToolDoc } from "./types
 export interface ToolDocumentationProps {
   doc: ToolDoc;
   source?: DocSource;
+  /** Section ids left out because the page already shows that content elsewhere. */
+  omit?: readonly string[];
+  /** Also left out while the doc is the built-in one: the database guide above says it. */
+  covered?: readonly string[];
+  /** Called when the hand-written documentation is what is shown. */
+  onWritten?: () => void;
 }
 
 type Pick = (t: DocText) => string;
@@ -67,7 +73,7 @@ function Bullets({ items, pick }: { items: readonly DocText[]; pick: Pick }) {
 }
 
 /** The full documentation view of one tool. */
-export function ToolDocumentation({ doc: initial, source: origin = "registry" }: ToolDocumentationProps) {
+export function ToolDocumentation({ doc: initial, source: origin = "registry", omit, covered, onWritten }: ToolDocumentationProps) {
   const doc = useToolDoc(initial);
   const source = doc === initial ? origin : "registry";
   const { t, locale } = useOptionalI18n();
@@ -94,8 +100,12 @@ export function ToolDocumentation({ doc: initial, source: origin = "registry" }:
       { id: "links", title: t("toolDocs.links"), show: doc.links.length > 0 },
       { id: "related", title: t("toolDocs.related"), show: doc.related.length > 0 },
     ];
-    return list.filter((s) => s.show);
-  }, [doc, t]);
+    const hidden = [...(omit ?? []), ...(source === "fallback" ? (covered ?? []) : [])];
+    return list.filter((s) => s.show && !hidden.includes(s.id));
+  }, [doc, t, omit, covered, source]);
+  useEffect(() => {
+    if (source === "registry") onWritten?.();
+  }, [source, onWritten]);
   const title = (id: string) => sections.find((s) => s.id === id)?.title ?? id;
   const has = (id: string) => sections.some((s) => s.id === id);
 
@@ -105,11 +115,17 @@ export function ToolDocumentation({ doc: initial, source: origin = "registry" }:
     if (hash) document.getElementById(hash)?.scrollIntoView({ block: "start" });
   }, []);
 
-  if (sections.length === 0) return <EmptyState title={t("toolDocs.empty")} description={t("toolDocs.emptyHint")} />;
+  // With sections left out the page already has a guide above: only add what is left, in the same column.
+  const addendum = Boolean(covered?.length) && source === "fallback";
+  if (sections.length === 0) return addendum ? null : <EmptyState title={t("toolDocs.empty")} description={t("toolDocs.emptyHint")} />;
 
   return (
-    <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8" data-testid="tool-documentation" data-source={source}>
-      <nav aria-label={t("toolDocs.onThisPage")} className="hidden lg:block">
+    <div
+      className={addendum ? "mx-auto w-full max-w-3xl pt-8" : "lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8"}
+      data-testid="tool-documentation"
+      data-source={source}
+    >
+      <nav aria-label={t("toolDocs.onThisPage")} className={addendum ? "hidden" : "hidden lg:block"}>
         <ul className="sticky top-20 space-y-1 text-sm">
           {sections.map((s) => (
             <li key={s.id}>
@@ -122,7 +138,7 @@ export function ToolDocumentation({ doc: initial, source: origin = "registry" }:
       </nav>
 
       <div className="min-w-0 space-y-10">
-        {source === "fallback" && <AppAlert look="soft">{t("toolDocs.fallbackNote")}</AppAlert>}
+        {source === "fallback" && !addendum && <AppAlert look="soft">{t("toolDocs.fallbackNote")}</AppAlert>}
 
         {has("overview") && (
           <section className="space-y-2">

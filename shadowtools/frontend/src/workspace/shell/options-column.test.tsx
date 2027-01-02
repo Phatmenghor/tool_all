@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WorkspaceShell } from "./workspace-shell";
 
@@ -35,6 +35,15 @@ describe("options column and page width", () => {
     const column = screen.getByRole("complementary", { name: "Options" });
     expect(column).toHaveTextContent("settings");
     expect(panes.compareDocumentPosition(column) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it("is open until hidden with its button, and resizes with the arrow keys", () => {
+    render(frame(false, "settings"));
+    const toggle = screen.getByTestId("options-toggle");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(toggle);
+    expect(dispatch).toHaveBeenLastCalledWith(expect.objectContaining({ payload: { slug: "demo", patch: { optionsHidden: true } } }));
+    fireEvent.keyDown(screen.getByRole("separator", { name: "Resize options" }), { key: "ArrowLeft" });
+    expect(dispatch).toHaveBeenLastCalledWith(expect.objectContaining({ payload: { slug: "demo", patch: { optionsWidth: 304 } } }));
   });
   it("fills the window on a public page, not in the admin preview", () => {
     const { rerender } = render(frame(false));

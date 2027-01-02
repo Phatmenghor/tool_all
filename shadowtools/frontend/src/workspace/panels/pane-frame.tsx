@@ -1,14 +1,18 @@
 "use client";
 
-/* Pane frame with a thin header, plus the small action button used in pane headers. */
+/* Pane frame: one header (title left, actions and full screen right) over its content. */
 import { localizeCategoryText } from "@/i18n/category-text";
 import { Ellipsis } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { forwardRef, useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { AppButton, AppPopover, AppPopoverContent, AppPopoverTrigger } from "@/components/custom";
+import { AppPopover, AppPopoverContent, AppPopoverTrigger } from "@/components/custom";
+import { PaneButton } from "./pane-button";
+import { PANE_ZOOMED_CLASS, PaneZoomButton, PaneZoomOwned, usePaneZoom } from "./pane-zoom";
 
-/** One pane: a thin header (label left, actions right) over its content. */
+export { PaneButton };
+
+/** One pane: a thin header (label left, actions right) over its content, with a full-screen toggle. */
 export function PaneFrame({
   label,
   actions,
@@ -41,16 +45,28 @@ export function PaneFrame({
   }, [hideHeader, hasSecondaryActions]);
 
   const overflowLabel = t("studio.paneActions", { pane: label });
+  const title = localizeCategoryText(t, label);
+  const owned = useContext(PaneZoomOwned);
+  const zoom = usePaneZoom();
+  const canZoom = !owned && !hideHeader;
+  const zoomed = canZoom && zoom.zoomed;
   return (
-    <div className={cn("flex h-full min-h-0 flex-col bg-editor", className)} data-testid={testId}>
+    <div
+      ref={zoom.ref}
+      className={cn("flex h-full min-h-0 flex-col bg-editor", className, zoomed && PANE_ZOOMED_CLASS)}
+      data-testid={testId}
+      data-zoomed={zoomed || undefined}
+    >
       {!hideHeader && (
         <div
           ref={header}
           className="flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-border bg-toolbar px-2 py-1 [container-type:inline-size] sm:px-3"
         >
-          <h3 className="min-w-0 break-words text-sm font-semibold text-heading">{localizeCategoryText(t, label)}</h3>
-          {(actions || secondaryActions) && (
-            <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-0.5">
+          <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-heading" title={title}>
+            {title}
+          </h3>
+          {(actions || secondaryActions || canZoom) && (
+            <div className="flex shrink-0 items-center justify-end gap-0.5">
               {actions}
               {secondaryActions &&
                 (narrow || overflowOpen ? (
@@ -69,38 +85,16 @@ export function PaneFrame({
                     </AppPopoverContent>
                   </AppPopover>
                 ) : (
-                  <div className="flex flex-wrap justify-end gap-0.5">{secondaryActions}</div>
+                  <div className="flex justify-end gap-0.5">{secondaryActions}</div>
                 ))}
+              {canZoom && <PaneZoomButton label={title} zoomed={zoomed} onToggle={zoom.toggle} />}
             </div>
           )}
         </div>
       )}
-      <div className="relative min-h-0 flex-1">{children}</div>
+      <div className="relative min-h-0 flex-1">
+        <PaneZoomOwned.Provider value={owned || !hideHeader}>{children}</PaneZoomOwned.Provider>
+      </div>
     </div>
   );
 }
-
-/** Small icon-and-label button used in pane headers. The label hides on narrow screens and in narrow panes, but stays for screen readers. */
-export const PaneButton = forwardRef<
-  HTMLButtonElement,
-  { icon: ReactNode; children: ReactNode; testId?: string; pressed?: boolean } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">
->(function PaneButton({ icon, children, testId, pressed, className, ...rest }, ref) {
-  return (
-    <AppButton
-      bare
-      ref={ref}
-      type="button"
-      aria-pressed={pressed}
-      data-testid={testId}
-      title={typeof children === "string" ? children : undefined}
-      {...rest}
-      className={cn(
-        "inline-flex min-h-[var(--control-sm)] shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-secondary-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-selected aria-pressed:text-selected-foreground coarse:min-h-[var(--touch-target)] motion-reduce:transition-none [&_svg]:h-4 [&_svg]:w-4",
-        className,
-      )}
-    >
-      {icon}
-      <span className="sr-only sm:not-sr-only [@container(max-width:440px)]:sr-only">{children}</span>
-    </AppButton>
-  );
-});

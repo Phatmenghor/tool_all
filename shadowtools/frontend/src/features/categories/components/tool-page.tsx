@@ -95,12 +95,16 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
     ...trail,
     { name: tool.name, href: path },
   ];
+  const guide = <ToolDetailsSection locale={locale} definition={definition} content={content} part="guide" />;
+  const questions = <ToolDetailsSection locale={locale} definition={definition} content={content} part="faq" />;
+  const freeApi = tool.slug === "free-api" || tool.slug === "free-movie-api";
   // Everything under the tool itself. The Free API shows it in its right column, beside the endpoint list.
   const extras = (
     <>
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />
 
-      <ToolDetailsSection locale={locale} definition={definition} content={content} />
+      {/* The Free API has no tabs, so its guide stays under the tool. */}
+      {freeApi && <ToolDetailsSection locale={locale} definition={definition} content={content} />}
 
       <div className="pt-6 lg:pt-8 min-[1920px]:pt-12">
         <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
@@ -136,13 +140,13 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
       />
 
       <ToolOpenTracker slug={tool.slug} name={tool.name} enabled={tool.subcategorySlug !== "security-tools"} />
-      {tool.slug === "free-api" || tool.slug === "free-movie-api" ? (
+      {freeApi ? (
         <FreeApi tab={tool.slug === "free-movie-api" ? "movie" : ""} kh={locale === "kh"}>
           {extras}
         </FreeApi>
       ) : (
         <>
-          <ToolWorkspace detail={d} content={content} />
+          <ToolWorkspace detail={d} content={content} guide={guide} faq={questions} />
           {extras}
         </>
       )}

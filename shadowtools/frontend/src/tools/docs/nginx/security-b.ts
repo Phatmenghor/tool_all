@@ -1115,7 +1115,7 @@ Set-Cookie: theme=dark; Max-Age=31536000; SameSite=None`,
         {
           lang: "text",
           output:
-            "PHPSESSID: COOKIE_NO_SECURE, COOKIE_NO_HTTPONLY, COOKIE_NO_SAMESITE\n__Host-sid: COOKIE_OK (flags look good)\ntheme: COOKIE_NONE_NO_SECURE (SameSite=None needs Secure), COOKIE_LONG_LIFE",
+            "PHPSESSID: COOKIE_NO_SECURE, COOKIE_NO_HTTPONLY, COOKIE_NO_SAMESITE\n__Host-sid: COOKIE_OK (flags look good)\ntheme: COOKIE_NONE_NO_SECURE (SameSite=None without Secure), COOKIE_NO_SECURE, COOKIE_NO_HTTPONLY",
         },
       ),
     ],

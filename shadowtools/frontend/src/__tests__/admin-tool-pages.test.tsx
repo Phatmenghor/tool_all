@@ -52,7 +52,9 @@ vi.mock("@/features/categories/tooladmin/store/thunks/tooladmin-thunks", () => (
 vi.mock("@/utils/axios", () => ({
   axiosClientWithAuth: { get: vi.fn(async () => ({ data: { data: preview } })), put: vi.fn(), delete: vi.fn() },
 }));
-vi.mock("@/components/tools/tool-workspace", () => ({ ToolWorkspace: () => <div data-testid="workspace" /> }));
+vi.mock("@/components/tools/tool-workspace", () => ({
+  ToolWorkspace: ({ guide }: { guide?: React.ReactNode }) => <div data-testid="workspace">{guide}</div>,
+}));
 
 describe("Admin tool pages", () => {
   beforeEach(() => {

@@ -159,6 +159,7 @@ export function ResultPane({
         size="sm"
         variant="ghost"
         iconOnlyMobile
+        className="[@container(max-width:35rem)]:[&>span]:sr-only"
         data-testid="result-download-menu"
       />
     ) : null;
