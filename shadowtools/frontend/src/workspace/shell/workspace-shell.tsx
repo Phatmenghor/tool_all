@@ -13,11 +13,15 @@ import { useToolLayout } from "../state/hooks";
 import { dataPlace } from "../lib/server-backed";
 import { ResizablePanels } from "./resizable-panels";
 
-/** Height of the tool frame. On a phone the page header sits above it, so a shorter frame keeps its Run bar inside the first screen. */
-export function workspaceFrameSize(compact: boolean): string {
-  return compact
-    ? "h-[min(34rem,calc(100dvh-12rem))] min-h-[24rem] max-md:h-[min(30rem,calc(100dvh-17rem))] max-md:min-h-[19rem]"
-    : "h-[calc(100dvh-12rem)] min-h-[24rem]";
+/**
+ * Height of the tool frame: a whole screen under the site header, and half a screen more when input and result are stacked,
+ * so each keeps a usable height. On a phone the page header sits above it, so a compact frame stays shorter and its Run bar
+ * is inside the first screen.
+ */
+export function workspaceFrameSize(compact: boolean, stacked = false): string {
+  if (stacked) return "h-[calc(150dvh-var(--header-height))] min-h-[60rem]";
+  const full = "h-[calc(100dvh-var(--header-height)-1.5rem)] min-h-[36rem]";
+  return compact ? `${full} max-md:h-[min(30rem,calc(100dvh-17rem))] max-md:min-h-[19rem]` : full;
 }
 
 export type MobilePane = "input" | "output";
@@ -75,9 +79,8 @@ export function WorkspaceShell({
     result: completedResult,
     onShowResult: () => onMobilePane("output"),
   });
-  const frameSize = workspaceFrameSize(Boolean(compact));
-
   const stacked = layout.stacked && !mobile;
+  const frameSize = workspaceFrameSize(Boolean(compact), stacked && !single);
 
   const tabbed = mobile && !single;
   const mobileTabs = tabbed && (

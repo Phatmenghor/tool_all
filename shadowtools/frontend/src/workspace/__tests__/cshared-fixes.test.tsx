@@ -33,6 +33,8 @@ describe("phone layout helpers", () => {
   it("shortens the compact frame on a phone so the Run bar stays in the first screen", () => {
     expect(workspaceFrameSize(true)).toContain("max-md:h-[min(30rem,calc(100dvh-17rem))]");
     expect(workspaceFrameSize(false)).not.toContain("max-md");
+    // stacked panes (desktop only) get more than one screen between them
+    expect(workspaceFrameSize(true, true)).toContain("150dvh");
   });
   it("detects a title cut after two lines as well as one cut sideways", () => {
     expect(isTitleClipped({ scrollWidth: 100, scrollHeight: 40, clientHeight: 40 }, { clientWidth: 100 })).toBe(false);
