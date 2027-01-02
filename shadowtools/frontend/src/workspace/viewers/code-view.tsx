@@ -63,7 +63,13 @@ export function CodeView({ text, language = "text", errorLine, className, action
   const [plain, setPlain] = useState(false);
   const lines = useMemo(() => text.split("\n"), [text]);
   const tint = text.length <= HIGHLIGHT_LIMIT && language !== "text";
-  const wrap = lines.length <= WRAP_LINES && text.length <= WRAP_CHARS && !(language === "text" && isColumnLayout(lines));
+  // Source code keeps one row per line and scrolls sideways: wrapping would cut names and imports in the middle.
+  const wrap =
+    language !== "code" &&
+    language !== "typescript" &&
+    lines.length <= WRAP_LINES &&
+    text.length <= WRAP_CHARS &&
+    !(language === "text" && isColumnLayout(lines));
   const ref = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [height, setHeight] = useState(400);
